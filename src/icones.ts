@@ -9,6 +9,8 @@ const LUCIDE: Record<string, string> = {
   encomendas: 'truck',
   exposicoes: 'calendar',
   galeria: 'layout-grid',
+  comparador: 'columns-2',
+  misturador: 'droplets',
   precificador: 'gem',
   atelier: 'paintbrush',
   diario: 'book-open',

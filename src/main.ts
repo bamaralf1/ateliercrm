@@ -366,6 +366,8 @@ const cloudSync = new CloudSync(dataStore);
 const encomendasView = new EncomendasView(dataStore, router);
 const exposicoesView = new ExposicoesView(dataStore, router);
 const financeiroView = new FinanceiroView(dataStore, router);
+const comparadorView = new ComparadorView(dataStore, router);
+const misturadorView = new MisturadorView(dataStore, router);
 const configuracoesView = new ConfiguracoesView(dataStore, router);
 const exportImportView = new ExportImportView(dataStore, router);
 /* eslint-enable @typescript-eslint/no-unused-vars */
@@ -387,6 +389,8 @@ router.registrarInstancia('verificar', certificadosView);
 router.registrarInstancia('encomendas', encomendasView);
 router.registrarInstancia('exposicoes', exposicoesView);
 router.registrarInstancia('financeiro', financeiroView);
+router.registrarInstancia('comparador', comparadorView);
+router.registrarInstancia('misturador', misturadorView);
 router.registrarInstancia('configuracoes', configuracoesView);
 router.registrarInstancia('exportar', exportImportView);
 
@@ -563,6 +567,8 @@ if (typeof module !== 'undefined' && module.exports) {
     EncomendasView,
     ExposicoesView,
     FinanceiroView,
+    ComparadorView,
+    MisturadorView,
     ConfiguracoesView,
     ExportImportView,
     ImageLightbox,

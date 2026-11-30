@@ -3,7 +3,7 @@
 const SIDEBAR_GRUPOS = [
   { titulo: '', rotas: ['dashboard'] },
   { titulo: 'Gestão', rotas: ['catalogo', 'clientes', 'vendas', 'certificados', 'encomendas'] },
-  { titulo: 'Criativo', rotas: ['diario', 'galeriaVirtual', 'referencias', 'exposicoes'] },
+  { titulo: 'Criativo', rotas: ['diario', 'galeriaVirtual', 'referencias', 'exposicoes', 'comparador', 'misturador'] },
   { titulo: 'Negócios', rotas: ['precificador', 'financeiro', 'rede', 'atelier'] },
   { titulo: 'Sistema', rotas: ['configuracoes', 'exportar'] },
 ];
@@ -28,6 +28,8 @@ export class Router {
       encomendas:   { rotulo: 'Encomendas',   icone: ICONES.encomendas, render: () => encomendasView.render(), aposRender: () => encomendasView.aposRenderizar() },
       exposicoes:   { rotulo: 'Exposições',   icone: ICONES.exposicoes, render: () => exposicoesView.render(), aposRender: () => exposicoesView.aposRenderizar() },
       galeriaVirtual:{ rotulo: 'Galeria Virtual',icone: ICONES.galeria, render: () => galeriaVirtualView.render(), aposRender: () => galeriaVirtualView.aposRenderizar() },
+      comparador:   { rotulo: 'Comparador',   icone: ICONES.comparador, render: () => comparadorView.render(), aposRender: () => comparadorView.aposRenderizar() },
+      misturador:   { rotulo: 'Misturador',   icone: ICONES.misturador, render: () => misturadorView.render(), aposRender: () => misturadorView.aposRenderizar() },
       precificador: { rotulo: 'Precificador', icone: ICONES.precificador, render: () => precificadorView.render(), aposRender: () => precificadorView.aposRenderizar() },
       atelier:      { rotulo: 'Atelier',      icone: ICONES.atelier, render: () => atelierView.render(), aposRender: () => atelierView.aposRenderizar() },
       diario:       { rotulo: 'Diário',      icone: ICONES.diario, render: () => diarioView.render(), aposRender: () => diarioView.aposRenderizar() },

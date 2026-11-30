@@ -19,7 +19,7 @@ describe('Router', () => {
   test('rotas possui todas as chaves esperadas', () => {
     const esperadas = ['dashboard', 'portal', 'verificar', 'catalogo', 'clientes', 'vendas', 'certificados',
       'referencias', 'encomendas', 'exportar', 'exposicoes', 'galeriaVirtual', 'precificador',
-      'atelier', 'diario', 'rede', 'financeiro', 'configuracoes'];
+      'atelier', 'diario', 'rede', 'financeiro', 'configuracoes', 'comparador', 'misturador'];
     expect(Object.keys(router.rotas).sort()).toEqual(esperadas.sort());
   });
 

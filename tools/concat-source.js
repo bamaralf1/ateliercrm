@@ -35,6 +35,8 @@ const ORDER = [
   'views/export-import-view.ts',
   'views/exposicoes-view.ts',
   'views/financeiro-view.ts',
+  'views/comparador-view.ts',
+  'views/misturador-view.ts',
   'views/configuracoes-view.ts',
   'cloud-sync.ts',
   'remote-sync.ts',

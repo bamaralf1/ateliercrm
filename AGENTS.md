@@ -324,3 +324,18 @@ CRM para artistas visuais: catálogo de obras, clientes, vendas, certificados, c
   - Textura de tela via SVG `<pattern>` (não repeating-linear-gradient) ✓
   - Iluminação assimétrica (luz alto-esquerda, sombra baixo-direita) ✓
   - Parallax no hover (imagem e moldura se movem em velocidades diferentes) ✓
+
+### Comparador de Pintura + Misturador de Tintas (V29) — duas ferramentas de ateliê embutidas
+- **Pedido**: incorporar como views nativas duas páginas autônomas (`Ateliê · Comparador de pintura a óleo.html` e `Misturador de Tintas a Óleo.html`), preservando 100% da funcionalidade e vestindo o design "Museo Renacimiento" do CRM.
+- **Views novas**: `ComparadorView` (`src/views/comparador-view.ts`) e `MisturadorView` (`src/views/misturador-view.ts`), ambas em `BaseView`, registradas no `Router` e no grupo **Criativo** da sidebar (ícones Lucide `columns-2` e `droplets`).
+- **Comparador** (`comparador`): upload/arraste das duas fotos (referência × tela), 4 modos (lado a lado, cortina, valores, diferenças), zoom/pan/pinça, grade 3×3, k-means para paletas, mapa de diferenças, análise de 9 regiões com nota 0–100 e diagnóstico em acertos/erros/dicas, cópia de hex.
+- **Misturador** (`misturador`): catálogo de **52 pigmentos** (código + cor), mistura Kubelka-Munk, solver de receitas de 2–3 tintas, amostragem de cor por clique na foto, extração de paleta por k-means, estudo de valores (3/5 tons), calibração de força/cobertura, tintas próprias e receitas salvas (copiar/apagar).
+- **Persistência própria** (sem migração de schema): chaves `ateliercrm.misturador:paleta`, `:calibracao`, `:proprias`, `:receitas` via helpers `_lerLocal`/`_salvarLocal`.
+- **Performance do solver**: poda do espaço de busca para os 16 pigmentos mais próximos em Lab no caso de 3 tintas; array de resultados limitado (ordena/trunca a cada 40k testes, teto 400).
+- **Qualidade da paleta**: k-means da foto trocado de sementes por índice para **farthest-first (maximin)** + deduplicação de hex — antes uma foto chapada devolvia 5 tons idênticos.
+- **Contadores ao vivo**: `#mxNumPigmentos/#mxNumPaleta/#mxNumReceitas` são atualizados por `_atualizarResumo()` (add de tinta própria, toggle/bulk da paleta, salvar/apagar receita) sem re-render da view.
+- **CSS**: partial novo `src/styles/_premium-v28.scss` (importado por último em `style.scss`, depois do `_premium-v27`), tudo escopado em `body[data-view="comparador"]` / `body[data-view="misturador"]` para não vazar para as demais views. Reaproveita tokens de moldura/ouro/gesso do V25/V27: painéis emoldurados, títulos Cinzel, botões-placa, campos pergaminho; `@media` de 900/700/520px e guards de `prefers-reduced-motion`/`[data-high-contrast]`.
+- **Palco do comparador**: fundo do `cmp-view` passou de preto (`frame-wood` + `#000`) para mistura com `--bg` (76–88%) — evita o bloco quase preto no tema Clean e mantém o tom de cavalete nos três temas.
+- **Pipeline**: `views/comparador-view.ts` e `views/misturador-view.ts` adicionados ao `ORDER` do `tools/concat-source.js`; instâncias + `registrarInstancia` + exports em `main.ts`; `router.test.js` atualizado com as duas rotas.
+- **Testes**: suite nova `__tests__/criativo-views.test.js` (render das duas views, catálogo >30 pigmentos, k-means com cores distintas) — **15/15 suítes, 204/204 testes**.
+- **Validado no browser (dev 3000)**: rotas na sidebar, comparador com duas fotos sintéticas (nota 96, paletas, histograma, 9 regiões), 4 modos + grade, misturador com foto de 3 cores (amostragem `#f2d36b`, extração de 6 tons distintos), receita ΔE 3.3, salvar/copiar receita, tinta própria persistida e contadores atualizando; temas Dourado/Escuro/Clean sem erros no console; `vite build` OK.
