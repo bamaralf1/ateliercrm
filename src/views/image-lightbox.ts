@@ -15,6 +15,7 @@ export class ImageLightbox {
     this.touchStartScale = 1;
     this.swipeStartX = 0;
     this.swipeStartY = 0;
+    this.swipeStartTime = 0;
     this.isSwiping = false;
     this.autoPlayTimer = null;
     this.autoPlayInterval = 3500;
@@ -227,6 +228,9 @@ export class ImageLightbox {
     };
     tempImg.src = img.src;
 
+    // Preload adjacent images for smoother navigation
+    this._preloadAdjacentes();
+
     const parts = [];
     if (img.title) parts.push(img.title);
     if (img.subtitle) parts.push(img.subtitle);
@@ -399,6 +403,7 @@ export class ImageLightbox {
         this.dragOffset = { x: this.offsetX, y: this.offsetY };
         this.swipeStartX = e.touches[0].clientX;
         this.swipeStartY = e.touches[0].clientY;
+        this.swipeStartTime = Date.now();
         this.isDragging = true;
         this.isSwiping = this.scale <= 1;
       } else if (e.touches.length === 2) {
@@ -437,8 +442,15 @@ export class ImageLightbox {
 
     this._onTouchEnd = (e) => {
       if (this.isSwiping && this.scale <= 1) {
-        const dx = this.swipeStartX - (e.changedTouches[0]?.clientX || this.swipeStartX);
-        if (Math.abs(dx) > 60) {
+        const endX = e.changedTouches[0]?.clientX || this.swipeStartX;
+        const endTime = Date.now();
+        const dx = this.swipeStartX - endX;
+        const dt = endTime - this.swipeStartTime;
+        const velocity = dt > 0 ? Math.abs(dx) / dt : 0;
+        const swipeThreshold = 50;
+        const velocityThreshold = 0.3; // px/ms
+        const shouldNavigate = Math.abs(dx) > swipeThreshold || velocity > velocityThreshold;
+        if (shouldNavigate) {
           this.navigate(dx > 0 ? 1 : -1);
           this.offsetX = 0;
           this.offsetY = 0;
