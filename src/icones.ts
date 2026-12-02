@@ -19,6 +19,7 @@ const LUCIDE: Record<string, string> = {
   configuracoes: 'settings',
   exportar: 'file-output',
   consignacao: 'building-2',
+  pipeline: 'target',
   portal: 'external-link',
   // Ações comuns
   novo: 'plus',

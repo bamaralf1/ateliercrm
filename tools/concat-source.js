@@ -38,6 +38,7 @@ const ORDER = [
   'views/comparador-view.ts',
   'views/misturador-view.ts',
   'views/consignacao-view.ts',
+  'views/pipeline-view.ts',
   'views/configuracoes-view.ts',
   'cloud-sync.ts',
   'remote-sync.ts',
