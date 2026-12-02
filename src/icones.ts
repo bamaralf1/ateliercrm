@@ -18,6 +18,7 @@ const LUCIDE: Record<string, string> = {
   financeiro: 'chart-line',
   configuracoes: 'settings',
   exportar: 'file-output',
+  consignacao: 'building-2',
   portal: 'external-link',
   // Ações comuns
   novo: 'plus',

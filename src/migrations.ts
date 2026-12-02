@@ -68,6 +68,23 @@ export const MIGRACIONS: Migration[] = [
       // PIN hash — a migração real é async e feita no construtor do DataStore
       // Esta versão marca que o schema suporta PIN hasheado
     }
+  },
+  {
+    version: 6,
+    up: (dados) => {
+      // Migração: novos collections Core Art Business + CRM
+      ['consignacoes', 'logisticaEnvios', 'leads', 'oportunidades', 'automacoes', 'fidelidade'].forEach(n => {
+        if (!dados[n]) dados[n] = [];
+      });
+      // Vendas: add estagio pipeline
+      if (dados.vendas && dados.vendas.length > 0 && !dados.vendas[0].estagio) {
+        dados.vendas.forEach((v: any) => {
+          v.estagio = v.estagio || (v.status === 'paga' ? 'fechado_ganho' : 'proposta');
+        });
+      }
+      // Clientes: add fidelidade reference
+      if (dados.fidelidade === undefined) dados.fidelidade = [];
+    }
   }
 ];
 

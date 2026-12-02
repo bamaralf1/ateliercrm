@@ -4,7 +4,7 @@ const SIDEBAR_GRUPOS = [
   { titulo: '', rotas: ['dashboard'] },
   { titulo: 'Gestão', rotas: ['catalogo', 'clientes', 'vendas', 'certificados', 'encomendas'] },
   { titulo: 'Criativo', rotas: ['diario', 'galeriaVirtual', 'referencias', 'exposicoes', 'comparador', 'misturador'] },
-  { titulo: 'Negócios', rotas: ['precificador', 'financeiro', 'rede', 'atelier'] },
+  { titulo: 'Negócios', rotas: ['precificador', 'financeiro', 'consignacao', 'rede', 'atelier'] },
   { titulo: 'Sistema', rotas: ['configuracoes', 'exportar'] },
 ];
 
@@ -36,7 +36,8 @@ export class Router {
       rede:         { rotulo: 'Rede',         icone: ICONES.rede, render: () => redeView.render(), aposRender: () => redeView.aposRenderizar() },
       financeiro:   { rotulo: 'Financeiro',   icone: ICONES.financeiro, render: () => financeiroView.render(), aposRender: () => financeiroView.aposRenderizar() },
       configuracoes:{ rotulo: 'Configurações',icone: ICONES.configuracoes, render: () => configuracoesView.render(), aposRender: () => configuracoesView.aposRenderizar() },
-      exportar:     { rotulo: 'Exportar/Importar', icone: ICONES.exportar, render: () => exportImportView.render(), aposRender: () => exportImportView.aposRenderizar() }
+      exportar:     { rotulo: 'Exportar/Importar', icone: ICONES.exportar, render: () => exportImportView.render(), aposRender: () => exportImportView.aposRenderizar() },
+      consignacao:  { rotulo: 'Consignações',   icone: ICONES.consignacao, render: () => consignacaoView.render(), aposRender: () => consignacaoView.aposRenderizar() }
     };
   }
 

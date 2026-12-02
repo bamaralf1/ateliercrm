@@ -370,6 +370,7 @@ const exposicoesView = new ExposicoesView(dataStore, router);
 const financeiroView = new FinanceiroView(dataStore, router);
 const comparadorView = new ComparadorView(dataStore, router);
 const misturadorView = new MisturadorView(dataStore, router);
+const consignacaoView = new ConsignacaoView(dataStore, router);
 const configuracoesView = new ConfiguracoesView(dataStore, router);
 const exportImportView = new ExportImportView(dataStore, router);
 /* eslint-enable @typescript-eslint/no-unused-vars */
@@ -393,6 +394,7 @@ router.registrarInstancia('exposicoes', exposicoesView);
 router.registrarInstancia('financeiro', financeiroView);
 router.registrarInstancia('comparador', comparadorView);
 router.registrarInstancia('misturador', misturadorView);
+router.registrarInstancia('consignacao', consignacaoView);
 router.registrarInstancia('configuracoes', configuracoesView);
 router.registrarInstancia('exportar', exportImportView);
 

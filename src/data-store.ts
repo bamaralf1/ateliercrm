@@ -49,6 +49,13 @@ export class DataStore {
       entradasDiario: [],
       etapasProcesso: [],
       portais: [],
+      // --- NOVOS ---
+      consignacoes: [],
+      logisticaEnvios: [],
+      leads: [],
+      oportunidades: [],
+      automacoes: [],
+      fidelidade: [],
       config: {
         artista: { nome: 'Meu Ateliê', email: '', telefone: '', assinatura: '' },
         tema: 'dourado',
@@ -229,6 +236,40 @@ export class DataStore {
     this.dados.eventos = [
       { id: 'evt_ex_1', nome: 'SP-Arte 2026', tipo: 'feira', dataInscricao: '2025-10-01', dataEvento: '2026-04-15', dataFim: '2026-04-19', status: 'inscrito', resultado: '', investimento: 3500, retorno: 0, documentacao: ['Portfolio.pdf', 'Release'], obrasEnviadas: ['obra_ex_1', 'obra_ex_5'], notas: 'Maior feira de arte da América Latina.' },
       { id: 'evt_ex_2', nome: 'Edital Funarte Artes Visuais 2026', tipo: 'edital', dataInscricao: '2025-11-15', dataEvento: '2026-06-01', dataFim: '2026-12-31', status: 'pesquisando', investimento: 0, retorno: 0, documentacao: [], obrasEnviadas: [], notas: 'Edital federal para circulação de exposição.' }
+    ];
+
+    // --- NOVOS: Consignações ---
+    this.dados.consignacoes = [
+      { id: 'consig_ex_1', galeriaId: 'cont_ex_1', galeriaNome: 'Galeria Martins & Associados', obraIds: ['obra_ex_1'], dataInicio: '2025-07-01', dataFim: '2026-01-01', percentualGaleria: 40, status: 'em_galeria', contratoUrl: '', notas: 'Obra em exposição na sala principal', criadoEm: '2025-07-01T10:00:00.000Z', atualizadoEm: '2025-07-01T10:00:00.000Z' }
+    ];
+
+    // --- NOVOS: Logística ---
+    this.dados.logisticaEnvios = [
+      { id: 'log_ex_1', vendaId: 'venda_ex_1', transportadora: 'Correios', servico: 'Sedex 10', codigoRastreio: 'BR123456789BR', valorFrete: 85, valorSeguro: 42.5, dataEnvio: '2025-08-15', dataEntregaPrevista: '2025-08-18', dataEntregaReal: '2025-08-17', status: 'entregue', etiquetaPdf: '', dimensoesEmbalagem: { altura: 50, largura: 70, profundidade: 10, peso: 3.5 }, criadoEm: '2025-08-15T09:00:00.000Z', atualizadoEm: '2025-08-17T14:30:00.000Z' }
+    ];
+
+    // --- NOVOS: Leads ---
+    this.dados.leads = [
+      { id: 'lead_ex_1', nome: 'Juliana Ferreira', email: 'juliana.fer@email.com', telefone: '(11) 99999-1111', origem: 'instagram', status: 'qualificado', valorEstimado: 4500, obraInteresseId: 'obra_ex_4', responsavel: 'Ateliê', tags: ['colecionadora', 'aquarela'], observacoes: 'Seguiu o perfil, curtiu 3 posts de aquarela', dataPrimeiroContato: '2025-09-10T14:00:00.000Z', dataUltimaAtualizacao: '2025-09-15T10:00:00.000Z', criadoEm: '2025-09-10T14:00:00.000Z' },
+      { id: 'lead_ex_2', nome: 'Carlos Eduardo', email: 'carlos.edu@email.com', telefone: '(21) 98888-2222', origem: 'site', status: 'proposta', valorEstimado: 8500, obraInteresseId: 'obra_ex_5', responsavel: 'Ateliê', tags: ['escultura', 'escritorio'], observacoes: 'Busca escultura para hall de entrada', dataPrimeiroContato: '2025-09-05T09:00:00.000Z', dataUltimaAtualizacao: '2025-09-18T16:00:00.000Z', criadoEm: '2025-09-05T09:00:00.000Z' }
+    ];
+
+    // --- NOVOS: Oportunidades ---
+    this.dados.oportunidades = [
+      { id: 'opp_ex_1', leadId: 'lead_ex_1', clienteId: null, obraId: 'obra_ex_4', titulo: 'Ipê Amarelo - Juliana Ferreira', valor: 620, probabilidade: 75, estagio: 'proposta', proximaAcao: 'Enviar certificado e condições de pagamento', dataProximaAcao: '2025-09-20', perdidoMotivo: null, perdidoDetalhes: null, criadoEm: '2025-09-10T14:00:00.000Z', atualizadoEm: '2025-09-15T10:00:00.000Z', fechadoEm: null },
+      { id: 'opp_ex_2', leadId: 'lead_ex_2', clienteId: null, obraId: 'obra_ex_5', titulo: 'Forma em Repouso - Carlos Eduardo', valor: 5400, probabilidade: 45, estagio: 'negociacao', proximaAcao: 'Apresentar opções de parcelamento', dataProximaAcao: '2025-09-22', perdidoMotivo: null, perdidoDetalhes: null, criadoEm: '2025-09-05T09:00:00.000Z', atualizadoEm: '2025-09-18T16:00:00.000Z', fechadoEm: null }
+    ];
+
+    // --- NOVOS: Automações ---
+    this.dados.automacoes = [
+      { id: 'auto_ex_1', nome: 'Boas-vindas Novo Lead', gatilho: 'novo_lead', template: '<p>Olá {{nome}},</p><p>Obrigado pelo interesse no meu trabalho! Em breve entrarei em contato.</p><p>Atenciosamente,<br>{{artista}}</p>', assunto: 'Obrigado pelo contato — {{artista}}', delayDias: 0, delayHoras: 1, ativo: true, criadoEm: '2025-01-15T10:00:00.000Z', ultimaExecucao: null },
+      { id: 'auto_ex_2', nome: 'Pós-Venda 7 dias', gatilho: 'pos_venda', template: '<p>Olá {{clienteNome}},</p><p>Espero que esteja gostando da {{obraTitulo}}! Gostaria de saber sua opinião.</p><p>Abraços,<br>{{artista}}</p>', assunto: 'Como está a {{obraTitulo}}?', delayDias: 7, delayHoras: 0, ativo: true, criadoEm: '2025-01-15T10:00:00.000Z', ultimaExecucao: null },
+      { id: 'auto_ex_3', nome: 'Aniversário Cliente', gatilho: 'aniversario', template: '<p>Feliz aniversário, {{clienteNome}}! 🎨</p><p>Como presente, 10% de desconto na próxima aquisição.</p><p>Com carinho,<br>{{artista}}</p>', assunto: 'Feliz Aniversário! 🎂', delayDias: 0, delayHoras: 9, ativo: true, criadoEm: '2025-01-15T10:00:00.000Z', ultimaExecucao: null }
+    ];
+
+    // --- NOVOS: Fidelidade ---
+    this.dados.fidelidade = [
+      { clienteId: 'cli_ex_1', pontos: 1250, nivel: 'ouro', historico: [ { data: '2025-08-15', tipo: 'compra', pontos: 850, descricao: 'Compra: Jardim das Aquarelas' }, { data: '2025-09-01', tipo: 'indicacao', pontos: 200, descricao: 'Indicação: Juliana Ferreira' }, { data: '2025-09-10', tipo: 'compartilhamento', pontos: 200, descricao: 'Compartilhou portfolio no Instagram' } ], criadoEm: '2025-08-15T10:00:00.000Z', atualizadoEm: '2025-09-10T10:00:00.000Z' }
     ];
   }
 
