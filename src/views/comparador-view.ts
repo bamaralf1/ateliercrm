@@ -913,6 +913,22 @@ export class ComparadorView extends BaseView {
     });
     y += 8;
 
+    // Mapa de calor de diferenças (heatmap)
+    if (this.difUrl) {
+      if (y > pageH - 60) { doc.addPage(); y = margin; }
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(11);
+      doc.setTextColor(30);
+      doc.text('Mapa de Diferenças', margin, y);
+      y += 6;
+      doc.addImage(this.difUrl, 'PNG', margin, y, pageW - margin * 2, 45);
+      y += 50;
+      doc.setFontSize(8);
+      doc.setTextColor(100);
+      doc.text('Laranja: sua pintura mais clara  |  Azul: sua pintura mais escura  |  Magenta: mesmo valor, cor diferente', margin, y);
+      y += 8;
+    }
+
     // Erros, acertos, dicas
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(11);

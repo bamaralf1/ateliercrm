@@ -726,7 +726,19 @@ export class DashboardView extends BaseView {
     const grid = document.getElementById('widgetsGrid');
     if (!grid) return;
     let dragging = null;
+    let dragStartY = 0;
+    let dragStartIndex = 0;
 
+    const getCardAt = (y) => {
+      const cards = grid.querySelectorAll('.widget-card');
+      for (const card of cards) {
+        const rect = card.getBoundingClientRect();
+        if (y >= rect.top && y <= rect.bottom) return card;
+      }
+      return null;
+    };
+
+    // Mouse drag (existing)
     grid.addEventListener('dragstart', (e) => {
       const card = e.target.closest('.widget-card');
       if (!card) return;
@@ -759,6 +771,57 @@ export class DashboardView extends BaseView {
       const ids = Array.from(grid.querySelectorAll('.widget-card')).map(el => el.dataset.widget);
       this.widgetOrdem = ids;
       this.salvarOrdemWidgets();
+    });
+
+    // Touch drag (mobile support)
+    grid.addEventListener('touchstart', (e) => {
+      const handle = e.target.closest('.widget-drag-handle');
+      if (!handle) return;
+      const card = handle.closest('.widget-card');
+      if (!card) return;
+      dragging = card;
+      dragStartY = e.touches[0].clientY;
+      const cards = Array.from(grid.querySelectorAll('.widget-card'));
+      dragStartIndex = cards.indexOf(card);
+      card.classList.add('dragging');
+      e.preventDefault(); // prevent scroll
+    }, { passive: false });
+
+    grid.addEventListener('touchmove', (e) => {
+      if (!dragging) return;
+      const y = e.touches[0].clientY;
+      const delta = y - dragStartY;
+      dragging.style.transform = `translateY(${delta}px)`;
+      dragging.style.zIndex = '100';
+      dragging.style.opacity = '0.8';
+
+      // Find target card at current position
+      const target = getCardAt(y);
+      if (target && target !== dragging) {
+        const cards = Array.from(grid.querySelectorAll('.widget-card'));
+        const targetIndex = cards.indexOf(target);
+        if (targetIndex !== dragStartIndex) {
+          if (targetIndex < dragStartIndex) {
+            grid.insertBefore(dragging, target);
+          } else {
+            grid.insertBefore(dragging, target.nextSibling);
+          }
+          dragStartIndex = targetIndex;
+        }
+      }
+      e.preventDefault();
+    }, { passive: false });
+
+    grid.addEventListener('touchend', (e) => {
+      if (!dragging) return;
+      dragging.classList.remove('dragging');
+      dragging.style.transform = '';
+      dragging.style.zIndex = '';
+      dragging.style.opacity = '';
+      const ids = Array.from(grid.querySelectorAll('.widget-card')).map(el => el.dataset.widget);
+      this.widgetOrdem = ids;
+      this.salvarOrdemWidgets();
+      dragging = null;
     });
   }
 
