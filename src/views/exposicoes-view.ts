@@ -35,10 +35,10 @@ export class ExposicoesView extends BaseView {
             <label for="selectAllExp">Todos</label>
           </div>
           <div class="toggle-visualizacao">
-            <button id="btnListaExp" class="${this.modo === 'lista' ? 'ativo' : ''}" title="Tabela">☰ Lista</button>
-            <button id="btnGridExp" class="${this.modo === 'grid' ? 'ativo' : ''}" title="Cards">▦ Cards</button>
+            <button id="btnListaExp" class="${this.modo === 'lista' ? 'ativo' : ''}" title="Tabela"><i data-lucide="list"></i> Lista</button>
+            <button id="btnGridExp" class="${this.modo === 'grid' ? 'ativo' : ''}" title="Cards"><i data-lucide="layout-grid"></i> Cards</button>
           </div>
-          <button class="btn-gradient" id="btnNovaExposicao">✚ Nova Exposicao</button>
+          <button class="btn-gradient" id="btnNovaExposicao"><i data-lucide="plus"></i> Nova Exposição</button>
         </div>
       </div>
       <div class="kpi-grid expo-kpis stagger-in">
@@ -135,8 +135,8 @@ export class ExposicoesView extends BaseView {
         <span class="bulk-info">${this.selecionados.size} exposição${this.selecionados.size === 1 ? '' : 'ões'} selecionada${this.selecionados.size === 1 ? '' : 's'}</span>
         <div class="bulk-buttons">
           <button class="btn-secundario" id="bulkExportExp"><i data-lucide="file-text"></i> Exportar</button>
-          <button class="btn-secundario btn-danger" id="bulkExcluirExp">🗑 Excluir</button>
-          <button class="btn-secundario" id="bulkCancelarExp">✕ Cancelar</button>
+          <button class="btn-secundario btn-danger" id="bulkExcluirExp"><i data-lucide="trash-2"></i> Excluir</button>
+          <button class="btn-secundario" id="bulkCancelarExp"><i data-lucide="x"></i> Cancelar</button>
         </div>
       </div>
     `;
@@ -172,7 +172,7 @@ export class ExposicoesView extends BaseView {
   abrirFormExposicao(existente) {
     const e = existente || {};
     abrirModal(`
-      <h3>${e.id ? '<i data-lucide="pen"></i> Editar' : '✚ Nova'} Exposicao</h3>
+      <h3>${e.id ? '<i data-lucide="pen"></i> Editar' : '<i data-lucide="plus"></i> Nova'} Exposicao</h3>
       <form id="formExposicao">
         <div class="campo-form"><label>Nome *</label><input type="text" id="expoNome" value="${sanitizarHTML(e.nome || '')}" required aria-label="Nome da exposição" style="padding:8px;border:1px solid var(--border);border-radius:6px;font-size:0.85rem;width:100%;background:var(--bg);color:var(--text);"></div>
         <div class="campo-form" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">

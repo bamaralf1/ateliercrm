@@ -91,10 +91,58 @@ export function rotuloStatus(status) {
   return mapa[status] || 'Disponível';
 }
 
-export function gerarImagemPlaceholder(cor, emoji) {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400">
-    <rect width="400" height="400" fill="${cor}"/>
-    <text x="50%" y="50%" font-size="130" text-anchor="middle" dominant-baseline="central">${emoji}</text>
+export function gerarImagemPlaceholder(cor, semente = '') {
+  // Lavagem pictórica determinística: manchas de tinta, véu de verniz e grão
+  // de tela. Substitui o antigo emoji centralizado dos exemplos de catálogo.
+  const hex = String(cor || '#8a6a48').replace('#', '');
+  const full = hex.length === 3 ? hex.split('').map(c => c + c).join('') : hex.padEnd(6, '0').slice(0, 6);
+  const canais = [0, 2, 4].map(i => parseInt(full.slice(i, i + 2), 16) || 0);
+  const misturar = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+  const rgb = c => `rgb(${c[0]},${c[1]},${c[2]})`;
+  const claro = misturar(canais, [248, 240, 224], 0.62);
+  const medio = misturar(canais, [255, 255, 255], 0.16);
+  const escuro = misturar(canais, [24, 18, 12], 0.52);
+  let h = 7;
+  for (let i = 0; i < String(semente).length; i++) h = (h * 31 + String(semente).charCodeAt(i)) % 9973;
+  const v = (n, passo) => ((h >> (passo % 8)) % (n * 2 + 1)) - n + (passo * 13 % 17);
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <linearGradient id="wash" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="${rgb(claro)}"/>
+        <stop offset="52%" stop-color="${rgb(medio)}"/>
+        <stop offset="100%" stop-color="${rgb(escuro)}"/>
+      </linearGradient>
+      <radialGradient id="luza" cx="28%" cy="22%" r="72%">
+        <stop offset="0" stop-color="${rgb(misturar(medio, [255, 250, 235], 0.55))}" stop-opacity="0.85"/>
+        <stop offset="100%" stop-color="${rgb(medio)}" stop-opacity="0"/>
+      </radialGradient>
+      <filter id="pincel" x="-20%" y="-20%" width="140%" height="140%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="3" seed="${h % 53}" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="26" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="grao">
+        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="${(h * 3) % 97}"/>
+        <feColorMatrix type="saturate" values="0"/>
+      </filter>
+    </defs>
+    <rect width="800" height="600" fill="url(#wash)"/>
+    <g filter="url(#pincel)">
+      <path d="M${-80 + v(60,1)} ${420 + v(40,2)} C ${140 + v(50,3)} ${250 + v(60,4)}, ${300 + v(40,5)} ${470 + v(50,6)}, ${520 + v(60,7)} ${300 + v(40,8)} S ${760 + v(30,9)} ${180 + v(50,10)}, ${880 + v(40,11)} ${260 + v(40,12)} L 880 660 L -80 660 Z"
+        fill="${rgb(escuro)}" opacity="0.5"/>
+      <path d="M${-40 + v(70,13)} ${180 + v(50,14)} C ${180 + v(60,15)} ${60 + v(40,16)}, ${360 + v(50,17)} ${260 + v(60,18)}, ${560 + v(50,19)} ${120 + v(50,20)} S ${820 + v(40,21)} ${60 + v(40,22)}, ${860} ${140 + v(30,23)} L 860 -40 L -40 -40 Z"
+        fill="${rgb(misturar(claro, [255, 255, 255], 0.28))}" opacity="0.55"/>
+      <ellipse cx="${300 + v(80,24)}" cy="${300 + v(70,25)}" rx="${180 + v(40,26)}" ry="${110 + v(30,27)}"
+        fill="${rgb(misturar(canais, [255, 255, 255], 0.1))}" opacity="0.42" transform="rotate(${-24 + v(20,28)} 400 300)"/>
+    </g>
+    <g opacity="0.5">
+      <path d="M${90 + v(40,29)} ${470 + v(30,30)} C ${240 + v(60,31)} ${430 + v(40,32)}, ${420 + v(50,33)} ${500 + v(30,34)}, ${690 + v(40,35)} ${440 + v(30,36)}"
+        fill="none" stroke="${rgb(misturar(canais, [255, 255, 255], 0.4))}" stroke-width="${3 + (h % 5)}" stroke-linecap="round" filter="url(#pincel)"/>
+      <path d="M${60 + v(50,37)} ${330 + v(40,38)} C ${220 + v(40,39)} ${290 + v(50,40)}, ${470 + v(40,41)} ${350 + v(40,42)}, ${720 + v(50,43)} ${280 + v(40,44)}"
+        fill="none" stroke="${rgb(escuro)}" stroke-width="${2 + (h % 4)}" stroke-linecap="round" opacity="0.6" filter="url(#pincel)"/>
+    </g>
+    <rect width="800" height="600" fill="url(#luza)"/>
+    <rect width="800" height="600" filter="url(#grao)" opacity="0.12"/>
+    <rect width="800" height="600" fill="none" stroke="rgba(20,14,8,0.28)" stroke-width="18"/>
   </svg>`;
   return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
 }
@@ -388,26 +436,55 @@ export function animarContador(el, valorFinal, formatar) {
   requestAnimationFrame(passo);
 }
 
+// Lê um token CSS do tema ativo em valor concreto. Canvas/Chart.js não
+// entendem var(--x), então as cores precisam ser resolvidas antes.
+export function tokenTema(nome, fallback) {
+  if (typeof document === 'undefined') return fallback;
+  const valor = getComputedStyle(document.body).getPropertyValue(nome).trim();
+  return valor || fallback;
+}
+
 // Configuração premium global do Chart.js (tooltip, grids, font)
 export function inicializarChartDefaults() {
   const Chart = (typeof window !== 'undefined' ? window.Chart : null);
   if (!Chart) return;
-  const fontPrincipal = getComputedStyle(document.documentElement).getPropertyValue('--font-principal').trim() || "'Inter', sans-serif";
+  const raiz = getComputedStyle(document.documentElement);
+  const corpo = getComputedStyle(document.body);
+  const fontPrincipal = corpo.getPropertyValue('--font-principal').trim() || raiz.getPropertyValue('--font-principal').trim() || "'EB Garamond', Georgia, serif";
+  const textoMudo = tokenTema('--text-muted', '#a39b87');
+  const linha = tokenTema('--border', 'rgba(128,128,128,0.12)');
+  const carta = tokenTema('--card', '#14140d');
+  const fundoBarra = tokenTema('--accent', '#c7a25c');
+
   Chart.defaults.font.family = fontPrincipal;
   Chart.defaults.font.size = 11;
-  Chart.defaults.color = 'rgba(120,120,140,0.8)';
-  Chart.defaults.borderColor = 'rgba(128,128,128,0.1)';
+  Chart.defaults.color = textoMudo;
+  Chart.defaults.borderColor = linha;
+
   Chart.defaults.animation.duration = 700;
   Chart.defaults.animation.easing = 'easeOutQuart';
-  Chart.defaults.plugins.tooltip.backgroundColor = 'rgba(17,17,27,0.92)';
+
+  Chart.defaults.plugins.tooltip.backgroundColor = carta;
+  Chart.defaults.plugins.tooltip.titleColor = tokenTema('--text', '#ede6d6');
+  Chart.defaults.plugins.tooltip.bodyColor = textoMudo;
+  Chart.defaults.plugins.tooltip.borderColor = fundoBarra;
+  Chart.defaults.plugins.tooltip.borderWidth = 1;
   Chart.defaults.plugins.tooltip.padding = 12;
-  Chart.defaults.plugins.tooltip.cornerRadius = 10;
+  Chart.defaults.plugins.tooltip.cornerRadius = 2;
   Chart.defaults.plugins.tooltip.titleFont = { family: fontPrincipal, size: 12, weight: '600' };
   Chart.defaults.plugins.tooltip.bodyFont = { family: fontPrincipal, size: 12 };
   Chart.defaults.plugins.tooltip.boxPadding = 4;
   Chart.defaults.plugins.tooltip.usePointStyle = true;
-  Chart.defaults.scales.linear.grid = { drawBorder: false };
-  Chart.defaults.scales.category.grid = { drawBorder: false };
+
+  Chart.defaults.plugins.legend.labels.usePointStyle = true;
+  Chart.defaults.plugins.legend.labels.boxWidth = 8;
+  Chart.defaults.plugins.legend.labels.padding = 12;
+  Chart.defaults.plugins.legend.labels.color = textoMudo;
+
+  Chart.defaults.scales.linear.grid = { drawBorder: false, color: linha };
+  Chart.defaults.scales.category.grid = { drawBorder: false, color: linha };
+  Chart.defaults.scales.linear.ticks = { ...(Chart.defaults.scales.linear.ticks || {}), color: textoMudo };
+  Chart.defaults.scales.category.ticks = { ...(Chart.defaults.scales.category.ticks || {}), color: textoMudo };
 }
 
 

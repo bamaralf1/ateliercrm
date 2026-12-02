@@ -15,9 +15,9 @@ export class ExportImportView extends BaseView {
         </div>
       </div>
       <div class="ei-tabs">
-        <button class="ei-tab ${this.abaAtiva === 'exportar' ? 'ativo' : ''}" data-ei-tab="exportar">📤 Exportar</button>
-        <button class="ei-tab ${this.abaAtiva === 'importar' ? 'ativo' : ''}" data-ei-tab="importar">📥 Importar</button>
-        <button class="ei-tab ${this.abaAtiva === 'historico' ? 'ativo' : ''}" data-ei-tab="historico">🕐 Histórico</button>
+        <button class="ei-tab ${this.abaAtiva === 'exportar' ? 'ativo' : ''}" data-ei-tab="exportar"><i data-lucide="upload"></i> Exportar</button>
+        <button class="ei-tab ${this.abaAtiva === 'importar' ? 'ativo' : ''}" data-ei-tab="importar"><i data-lucide="download"></i> Importar</button>
+        <button class="ei-tab ${this.abaAtiva === 'historico' ? 'ativo' : ''}" data-ei-tab="historico"><i data-lucide="history"></i> Histórico</button>
       </div>
       <div class="ei-painel">${this.renderPainel()}</div>
     `;
@@ -36,7 +36,7 @@ export class ExportImportView extends BaseView {
     const totalRegistros = Object.values(contagens).reduce((a, b) => a + b, 0);
 
     const cards = colecoes.map(c => {
-      const rotulos = { obras: '<i data-lucide="images"></i> Obras', clientes: '<i data-lucide="user"></i> Clientes', vendas: '<i data-lucide="dollar-sign"></i> Vendas', encomendas: '<i data-lucide="package"></i> Encomendas', contatosProfissionais: '🤝 Contatos', interacoes: '💬 Interações', eventos: '🎪 Eventos', financas: '<i data-lucide="chart-line"></i> Finanças' };
+      const rotulos = { obras: '<i data-lucide="images"></i> Obras', clientes: '<i data-lucide="user"></i> Clientes', vendas: '<i data-lucide="dollar-sign"></i> Vendas', encomendas: '<i data-lucide="package"></i> Encomendas', contatosProfissionais: '<i data-lucide="handshake"></i> Contatos', interacoes: '<i data-lucide="message-square"></i> Interações', eventos: '<i data-lucide="tent"></i> Eventos', financas: '<i data-lucide="chart-line"></i> Finanças' };
       return `
         <div class="ei-colecao-card" data-colecao="${c}">
           <div class="eicc-header"><span class="eicc-icone">${rotulos[c] || c}</span><span class="eicc-nome">${c}</span></div>
@@ -58,7 +58,7 @@ export class ExportImportView extends BaseView {
             <p>Exporta todos os dados do CRM em um único arquivo JSON.</p>
             <p style="font-size:0.8rem;color:var(--text-muted);">${totalRegistros} registros · ${Object.keys(contagens).length} coleções</p>
           </div>
-          <button class="btn-primario" id="eiBackupCompleto">📥 Exportar Tudo</button>
+          <button class="btn-primario" id="eiBackupCompleto"><i data-lucide="download"></i> Exportar Tudo</button>
         </div>
         <div class="ei-secao">
           <h3 style="margin-bottom:12px;">Exportar por Coleção</h3>
@@ -73,7 +73,7 @@ export class ExportImportView extends BaseView {
     return `
       <div class="ei-import-area" id="eiDropZone">
         <div class="ei-drop-content">
-          <div class="ei-drop-icon">📥</div>
+          <div class="ei-drop-icon"><i data-lucide="download"></i></div>
           <p><strong>Arraste um arquivo JSON</strong> ou clique para selecionar</p>
           <p style="font-size:0.8rem;color:var(--text-muted);">Formatos aceitos: backup completo (.json) ou exportação parcial</p>
         </div>
@@ -117,7 +117,7 @@ export class ExportImportView extends BaseView {
   renderHistorico() {
     const historico = this.dataStore.obterHistoricoExport() || [];
     if (historico.length === 0) {
-      return `<div class="estado-vazio"><div class="icone-vazio">🕐</div><p>Nenhum backup exportado ainda.</p></div>`;
+      return `<div class="estado-vazio"><div class="icone-vazio"><i data-lucide="history"></i></div><p>Nenhum backup exportado ainda.</p></div>`;
     }
     const linhas = historico.map((h, i) => {
       const tamanho = h.tamanho > 1024 ? `${(h.tamanho / 1024).toFixed(1)} KB` : `${h.tamanho} B`;

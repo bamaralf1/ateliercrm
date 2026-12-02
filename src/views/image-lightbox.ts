@@ -296,7 +296,7 @@ export class ImageLightbox {
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
-    this._toast('⬇ Imagem baixada');
+    this._toast('Imagem baixada');
   }
 
   _share() {

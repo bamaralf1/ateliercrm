@@ -39,5 +39,8 @@ export class ThemeEngine {
     this.dataStore.dados.config.tema = nomeTema;
     this.dataStore.salvar();
     atualizarThemeColor();
+    // Cores do Chart.js são resolvidas em runtime: precisam ser relidas
+    // quando a sala muda, senão os gráficos ficam com a paleta anterior.
+    if (typeof inicializarChartDefaults === 'function') inicializarChartDefaults();
   }
 }

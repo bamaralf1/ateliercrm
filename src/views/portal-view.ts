@@ -173,11 +173,11 @@ export class PortalView extends BaseView {
           <div class="portal-encomenda-meta">
             <span><i data-lucide="dollar-sign"></i> ${formatarMoeda(enc.valor || 0)}</span>
             <span><i data-lucide="calendar"></i> ${prazoLabel}</span>
-            ${enc.clienteEmail ? `<span>✉️ ${sanitizarHTML(enc.clienteEmail)}</span>` : ''}
+            ${enc.clienteEmail ? `<span><i data-lucide="mail"></i> ${sanitizarHTML(enc.clienteEmail)}</span>` : ''}
           </div>
         </div>
         <div class="portal-encomenda-body">
-          <h4>📜 Atualizações</h4>
+          <h4><i data-lucide="scroll-text"></i> Atualizações</h4>
           <div class="portal-timeline">
             ${timeline}
           </div>

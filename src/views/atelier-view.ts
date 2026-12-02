@@ -3,7 +3,7 @@
     super(dataStore, router);
     this.tabAtiva = 'estoque';
     this.filtroCategoria = '';
-    this.catIcones = { tintas: '🎨', superficies: '📐', ferramentas: '🔧', molduras: '🖼️' };
+    this.catIcones = { tintas: 'palette', superficies: 'ruler', ferramentas: 'wrench', molduras: 'frame' };
     this.catLabels = { tintas: 'Tintas', superficies: 'Superfícies', ferramentas: 'Ferramentas', molduras: 'Molduras' };
   }
 
@@ -15,7 +15,7 @@
   // --- RENDER ---
   render() {
     const tabs = ['estoque', 'consumo', 'compras', 'fornecedores', 'custo'];
-    const tabLabels = { estoque: '📦 Estoque', consumo: '📋 Consumo', compras: '🛒 Compras', fornecedores: '🏪 Fornecedores', custo: '💰 Custo p/ Obra' };
+    const tabLabels = { estoque: '<i data-lucide="package"></i> Estoque', consumo: '<i data-lucide="clipboard-list"></i> Consumo', compras: '<i data-lucide="shopping-cart"></i> Compras', fornecedores: '<i data-lucide="store"></i> Fornecedores', custo: '<i data-lucide="banknote"></i> Custo p/ Obra' };
     const tabContent = {
       estoque: () => this.renderEstoque(),
       consumo: () => this.renderConsumo(),
@@ -34,10 +34,10 @@
     return `
       <div>
         <div class="kpi-grid atelier-kpis stagger-in">
-          <div class="kpi-card"><div class="kpi-icone">📦</div><div class="kpi-conteudo"><div class="kpi-rotulo">Itens em estoque</div><div class="kpi-valor">${materiais.length}</div><div class="kpi-sub">${materiais.filter(m => Number(m.quantidade) > 0).length} com saldo</div></div></div>
-          <div class="kpi-card" style="${alertas ? '--kpi-cor:#dc2626' : ''}"><div class="kpi-icone">⚠️</div><div class="kpi-conteudo"><div class="kpi-rotulo">Alertas</div><div class="kpi-valor" style="${alertas ? 'color:#dc2626' : ''}">${alertas}</div><div class="kpi-sub">abaixo do mínimo</div></div></div>
-          <div class="kpi-card"><div class="kpi-icone">💰</div><div class="kpi-conteudo"><div class="kpi-rotulo">Valor do estoque</div><div class="kpi-valor">${formatarMoeda(Math.round(valorEstoque))}</div><div class="kpi-sub">qtd × custo unit.</div></div></div>
-          <div class="kpi-card"><div class="kpi-icone">📉</div><div class="kpi-conteudo"><div class="kpi-rotulo">Gasto em consumo</div><div class="kpi-valor">${formatarMoeda(Math.round(gastoConsumo))}</div><div class="kpi-sub">${this.consumos.length} registro(s)</div></div></div>
+          <div class="kpi-card"><div class="kpi-icone"><i data-lucide="package"></i></div><div class="kpi-conteudo"><div class="kpi-rotulo">Itens em estoque</div><div class="kpi-valor">${materiais.length}</div><div class="kpi-sub">${materiais.filter(m => Number(m.quantidade) > 0).length} com saldo</div></div></div>
+          <div class="kpi-card" style="${alertas ? '--kpi-cor:var(--danger)' : ''}"><div class="kpi-icone"><i data-lucide="triangle-alert"></i></div><div class="kpi-conteudo"><div class="kpi-rotulo">Alertas</div><div class="kpi-valor" style="${alertas ? 'color:var(--danger)' : ''}">${alertas}</div><div class="kpi-sub">abaixo do mínimo</div></div></div>
+          <div class="kpi-card"><div class="kpi-icone"><i data-lucide="banknote"></i></div><div class="kpi-conteudo"><div class="kpi-rotulo">Valor do estoque</div><div class="kpi-valor">${formatarMoeda(Math.round(valorEstoque))}</div><div class="kpi-sub">qtd × custo unit.</div></div></div>
+          <div class="kpi-card"><div class="kpi-icone"><i data-lucide="trending-down"></i></div><div class="kpi-conteudo"><div class="kpi-rotulo">Gasto em consumo</div><div class="kpi-valor">${formatarMoeda(Math.round(gastoConsumo))}</div><div class="kpi-sub">${this.consumos.length} registro(s)</div></div></div>
         </div>
         <div class="atelier-tabs">
           ${tabs.map(t => `<button class="tab-btn ${t === this.tabAtiva ? 'ativo' : ''}" data-tab="${t}">${tabLabels[t]}</button>`).join('')}
@@ -56,10 +56,10 @@
     return `
       <div class="mat-filtros">
         <select id="filtroCatEstoque">
-          <option value="">📚 Todas as categorias</option>
-          ${cats.map(c => `<option value="${c}" ${this.filtroCategoria === c ? 'selected' : ''}>${this.catIcones[c]} ${this.catLabels[c]}</option>`).join('')}
+          <option value="">Todas as categorias</option>
+          ${cats.map(c => `<option value="${c}" ${this.filtroCategoria === c ? 'selected' : ''}>${this.catLabels[c]}</option>`).join('')}
         </select>
-        <button class="btn-primario" id="btnNovoMaterial" style="font-size:0.8rem;padding:6px 14px;">➕ Novo Material</button>
+        <button class="btn-primario" id="btnNovoMaterial" style="font-size:0.8rem;padding:6px 14px;"><i data-lucide="plus"></i> Novo Material</button>
         <span style="font-size:0.8rem;color:var(--text-muted);margin-left:auto;">${filtrados.length} item(ns)</span>
       </div>
       <div class="mat-grid">
@@ -73,7 +73,7 @@ renderCardMaterial(m) {
     const qtd = Number(m.quantidade) || 0;
     const min = Number(m.quantidadeMinima) || 0;
     const nivel = qtd <= 0 ? 'baixo' : (min > 0 && qtd <= min ? 'baixo' : (min > 0 && qtd <= min * 2 ? 'medio' : 'ok'));
-    const badgeLabel = nivel === 'baixo' ? '⚠️ Repor' : (nivel === 'medio' ? '⚠️ Atenção' : '✅ OK');
+    const badgeLabel = nivel === 'baixo' ? 'Repor' : (nivel === 'medio' ? 'Atenção' : 'OK');
     const categoria = m.categoria || 'outros';
     const meta = min > 0 ? min * 2 : 0;
     const pct = meta > 0 ? Math.min(100, Math.round(qtd / meta * 100)) : (qtd > 0 ? 100 : 0);
@@ -84,7 +84,7 @@ renderCardMaterial(m) {
         <div class="mat-faixa-alerta ${nivel}"></div>
         <div class="mat-header">
           <div>
-            <div class="mat-nome">${this.catIcones[categoria] || '📦'} ${m.nome || ''}</div>
+            <div class="mat-nome"><i data-lucide="${this.catIcones[categoria] || 'package'}"></i> ${m.nome || ''}</div>
             <span class="mat-cat ${categoria}">${this.catLabels[categoria] || categoria} ${m.subcategoria ? '· '+m.subcategoria : ''}</span>
           </div>
           <div style="text-align:right;">
@@ -98,18 +98,18 @@ renderCardMaterial(m) {
         </div>
         <div class="mat-bar-label">${min > 0 ? `${pct}% do ideal (mín. ${min} ${m.unidade || 'un'})` : 'sem mínimo definido'}</div>
         <div class="mat-detalhes">
-          ${m.marca ? `<span>🏷️ ${m.marca}</span>` : ''}
-          ${m.local ? `<span>📍 ${m.local}</span>` : ''}
-          ${m.precoUnitario ? `<span>💰 R$ ${Number(m.precoUnitario).toFixed(2)}/${m.unidade || 'un'}</span>` : ''}
-          ${m.precoUnitario ? `<span>💵 <strong>${formatarMoeda(Math.round(valorItem))}</strong> no item</span>` : ''}
-          ${m.dataAquisicao ? `<span>📅 ${m.dataAquisicao}</span>` : ''}
+          ${m.marca ? `<span><i data-lucide="tag"></i> ${m.marca}</span>` : ''}
+          ${m.local ? `<span><i data-lucide="map-pin"></i> ${m.local}</span>` : ''}
+          ${m.precoUnitario ? `<span><i data-lucide="banknote"></i> R$ ${Number(m.precoUnitario).toFixed(2)}/${m.unidade || 'un'}</span>` : ''}
+          ${m.precoUnitario ? `<span><i data-lucide="coins"></i> <strong>${formatarMoeda(Math.round(valorItem))}</strong> no item</span>` : ''}
+          ${m.dataAquisicao ? `<span><i data-lucide="calendar"></i> ${m.dataAquisicao}</span>` : ''}
           ${m.validade ? `<span>⏳ Val: ${m.validade}</span>` : ''}
         </div>
-        ${m.notas ? `<div style="font-size:0.75rem;color:var(--text-muted);margin-top:4px;">📝 ${m.notas}</div>` : ''}
+        ${m.notas ? `<div style="font-size:0.75rem;color:var(--text-muted);margin-top:4px;"><i data-lucide="notebook-pen"></i> ${m.notas}</div>` : ''}
         <div class="mat-acoes">
-          <button data-acao="editarMaterial" data-id="${m.id}">✏️ Editar</button>
-          <button data-acao="consumirMaterial" data-id="${m.id}">📉 Consumir</button>
-           <button data-acao="excluirMaterial" data-id="${m.id}" style="color:#dc2626;" aria-label="Excluir material">🗑️</button>
+          <button data-acao="editarMaterial" data-id="${m.id}"><i data-lucide="pen"></i> Editar</button>
+          <button data-acao="consumirMaterial" data-id="${m.id}"><i data-lucide="trending-down"></i> Consumir</button>
+           <button data-acao="excluirMaterial" data-id="${m.id}" style="color:var(--danger);" aria-label="Excluir material"><i data-lucide="trash-2"></i></button>
         </div>
       </div>
     `;
@@ -130,7 +130,7 @@ renderCardMaterial(m) {
 
     return `
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
-        <button class="btn-primario" id="btnNovoConsumo" style="font-size:0.8rem;padding:6px 14px;">➕ Registrar Consumo</button>
+        <button class="btn-primario" id="btnNovoConsumo" style="font-size:0.8rem;padding:6px 14px;"><i data-lucide="plus"></i> Registrar Consumo</button>
         <span style="font-size:0.8rem;color:var(--text-muted);">${consumos.length} registro(s)</span>
       </div>
       ${rows.length === 0 ? '<p style="color:var(--text-muted);font-size:0.85rem;">Nenhum consumo registrado.</p>' : `
@@ -145,7 +145,7 @@ renderCardMaterial(m) {
             <td>${r.custo !== null ? formatarMoeda(r.custo) : '—'}</td>
             <td>${r.data || '—'}</td>
             <td style="font-size:0.75rem;color:var(--text-muted);max-width:150px;overflow:hidden;text-overflow:ellipsis;">${r.notas || ''}</td>
-            <td><button data-acao="excluirConsumo" data-id="${r.id}" style="font-size:0.7rem;padding:2px 6px;border:1px solid var(--border);background:var(--bg);color:#dc2626;cursor:pointer;" aria-label="Excluir consumo">🗑️</button></td>
+            <td><button data-acao="excluirConsumo" data-id="${r.id}" style="font-size:0.7rem;padding:2px 6px;border:1px solid var(--border);background:var(--bg);color:var(--danger);cursor:pointer;" aria-label="Excluir consumo"><i data-lucide="trash-2"></i></button></td>
           </tr>
         `).join('')}
       </table>`}
@@ -162,15 +162,15 @@ renderCardMaterial(m) {
 
     return `
       <div class="compras-resumo">
-        <div class="cr-item"><div class="cr-valor">${abaixoMin.length}</div><div class="cr-label">⚠️ Abaixo do mínimo</div></div>
-        <div class="cr-item"><div class="cr-valor">${paraComprar.length}</div><div class="cr-label">🛒 Para comprar</div></div>
-        <div class="cr-item"><div class="cr-valor">${comprados.length}</div><div class="cr-label">✅ Comprados</div></div>
-        <div class="cr-item"><div class="cr-valor">${formatarMoeda(Math.round(totalEst))}</div><div class="cr-label">💰 Custo estimado</div></div>
+        <div class="cr-item"><div class="cr-valor">${abaixoMin.length}</div><div class="cr-label"><i data-lucide="triangle-alert"></i> Abaixo do mínimo</div></div>
+        <div class="cr-item"><div class="cr-valor">${paraComprar.length}</div><div class="cr-label"><i data-lucide="shopping-cart"></i> Para comprar</div></div>
+        <div class="cr-item"><div class="cr-valor">${comprados.length}</div><div class="cr-label"><i data-lucide="circle-check"></i> Comprados</div></div>
+        <div class="cr-item"><div class="cr-valor">${formatarMoeda(Math.round(totalEst))}</div><div class="cr-label"><i data-lucide="banknote"></i> Custo estimado</div></div>
       </div>
       <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
-        <button class="btn-primario" id="btnGerarLista" style="font-size:0.8rem;padding:6px 14px;">⚡ Gerar lista automática</button>
-        <button class="btn-secundario" id="btnAddItemLista" style="font-size:0.8rem;padding:6px 14px;">➕ Adicionar item manual</button>
-        <button class="btn-secundario" id="btnExportarListaTXT" style="font-size:0.8rem;padding:6px 14px;">📞 Exportar TXT</button>
+        <button class="btn-primario" id="btnGerarLista" style="font-size:0.8rem;padding:6px 14px;"><i data-lucide="zap"></i> Gerar lista automática</button>
+        <button class="btn-secundario" id="btnAddItemLista" style="font-size:0.8rem;padding:6px 14px;"><i data-lucide="plus"></i> Adicionar item manual</button>
+        <button class="btn-secundario" id="btnExportarListaTXT" style="font-size:0.8rem;padding:6px 14px;"><i data-lucide="file-text"></i> Exportar TXT</button>
       </div>
       ${paraComprar.length === 0 && comprados.length === 0 ? '<p style="color:var(--text-muted);font-size:0.85rem;">Nenhum item na lista. Clique em "Gerar lista automática".</p>' : ''}
       <ul class="lista-compras">
@@ -185,14 +185,14 @@ renderCardMaterial(m) {
     return `
       <li class="${comprado ? 'comprado' : ''}">
         <div class="lc-info">
-          <div class="lc-nome">${this.catIcones[m.categoria] || '📦'} ${m.nome}</div>
+          <div class="lc-nome"><i data-lucide="${this.catIcones[m.categoria] || 'package'}"></i> ${m.nome}</div>
           <div class="lc-cat">${this.catLabels[m.categoria] || m.categoria} ${m.marca ? '· '+m.marca : ''}</div>
         </div>
-        <div class="lc-qtd">${comprado ? '✔️' : `Qtd: ${qtdSugerida} ${m.unidade || 'un'}`}</div>
+        <div class="lc-qtd">${comprado ? '<i data-lucide="check"></i>' : `Qtd: ${qtdSugerida} ${m.unidade || 'un'}`}</div>
         ${m.precoUnitario ? `<div class="lc-preco">${formatarMoeda(Math.round((Number(m.precoUnitario) || 0) * qtdSugerida))}</div>` : ''}
         <div class="lc-acoes">
-          ${comprado ? `<button data-acao="desmarcarComprado" data-id="${m.id}" aria-label="Desmarcar comprado">↩️</button>` : `<button data-acao="marcarComprado" data-id="${m.id}" aria-label="Marcar comprado"><i data-lucide="check" aria-hidden="true"></i></button>`}
-          <button data-acao="removerLista" data-id="${m.id}" style="color:#dc2626;" aria-label="Remover da lista">🗑️</button>
+          ${comprado ? `<button data-acao="desmarcarComprado" data-id="${m.id}" aria-label="Desmarcar comprado"><i data-lucide="rotate-ccw"></i></button>` : `<button data-acao="marcarComprado" data-id="${m.id}" aria-label="Marcar comprado"><i data-lucide="check" aria-hidden="true"></i></button>`}
+          <button data-acao="removerLista" data-id="${m.id}" style="color:var(--danger);" aria-label="Remover da lista"><i data-lucide="trash-2"></i></button>
         </div>
       </li>
     `;
@@ -203,7 +203,7 @@ renderCardMaterial(m) {
     const fornecedores = this.fornecedores;
     return `
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-        <button class="btn-primario" id="btnNovoFornecedor" style="font-size:0.8rem;padding:6px 14px;">➕ Novo Fornecedor</button>
+        <button class="btn-primario" id="btnNovoFornecedor" style="font-size:0.8rem;padding:6px 14px;"><i data-lucide="plus"></i> Novo Fornecedor</button>
         <span style="font-size:0.8rem;color:var(--text-muted);">${fornecedores.length} fornecedor(es)</span>
       </div>
       <div class="forn-grid">
@@ -213,11 +213,11 @@ renderCardMaterial(m) {
           const totalGasto = hist.reduce((s, h) => s + Number(h.valor || 0), 0);
           return `
             <div class="forn-card">
-              <div class="forn-nome">🏪 ${f.nome}</div>
+              <div class="forn-nome"><i data-lucide="store"></i> ${f.nome}</div>
               <div class="forn-contato">${f.contato || ''}${f.email ? ' · '+f.email : ''}</div>
-              <div class="forn-esp">📒 ${f.especialidade || 'Sem especialidade'}</div>
+              <div class="forn-esp"><i data-lucide="notebook"></i> ${f.especialidade || 'Sem especialidade'}</div>
               ${f.avaliacao ? `<div class="forn-estrelas">${'★'.repeat(Math.min(5, Number(f.avaliacao)))}${'☆'.repeat(Math.max(0, 5 - Number(f.avaliacao)))}</div>` : ''}
-              ${f.notas ? `<div style="font-size:0.75rem;color:var(--text-muted);margin-top:4px;">📝 ${f.notas}</div>` : ''}
+              ${f.notas ? `<div style="font-size:0.75rem;color:var(--text-muted);margin-top:4px;"><i data-lucide="notebook-pen"></i> ${f.notas}</div>` : ''}
               ${hist.length > 0 ? `
                 <div class="forn-hist">
                   <div style="font-size:0.75rem;font-weight:600;color:var(--text-muted);margin-bottom:4px;">Histórico (Total: ${formatarMoeda(totalGasto)})</div>
@@ -225,8 +225,8 @@ renderCardMaterial(m) {
                 </div>
               ` : ''}
               <div class="forn-acoes">
-                <button data-acao="editarFornecedor" data-id="${f.id}">✏️ Editar</button>
-                <button data-acao="excluirFornecedor" data-id="${f.id}" style="color:#dc2626;" aria-label="Excluir fornecedor">🗑️</button>
+                <button data-acao="editarFornecedor" data-id="${f.id}"><i data-lucide="pen"></i> Editar</button>
+                <button data-acao="excluirFornecedor" data-id="${f.id}" style="color:var(--danger);" aria-label="Excluir fornecedor"><i data-lucide="trash-2"></i></button>
               </div>
             </div>
           `;
@@ -276,19 +276,19 @@ renderCardMaterial(m) {
       <div class="custo-obra-header">
         <div class="custo-obra-card">
           <div class="co-valor">${formatarMoeda(Math.round(custoTotal))}</div>
-          <div class="co-label">💰 Custo de produção</div>
+          <div class="co-label"><i data-lucide="banknote"></i> Custo de produção</div>
         </div>
         <div class="custo-obra-card">
           <div class="co-valor">${precoVenda > 0 ? formatarMoeda(precoVenda) : '—'}</div>
-          <div class="co-label">🏷️ Preço de venda</div>
+          <div class="co-label"><i data-lucide="tag"></i> Preço de venda</div>
         </div>
         <div class="custo-obra-card">
           <div class="co-valor ${margemClass}">${margem > 0 ? margem.toFixed(1) + '%' : '—'}</div>
-          ${margem > 0 ? `<div class="co-label">📊 Margem de lucro ${margem >= 60 ? '✔' : (margem >= 30 ? '⚠️' : '🔽')}</div>` : '<div class="co-label">Sem venda definida</div>'}
+          ${margem > 0 ? `<div class="co-label"><i data-lucide="chart-line"></i> Margem de lucro ${margem >= 60 ? '<i data-lucide="circle-check"></i>' : (margem >= 30 ? '<i data-lucide="triangle-alert"></i>' : '<i data-lucide="trending-down"></i>')}</div>` : '<div class="co-label">Sem venda definida</div>'}
         </div>
         <div class="custo-obra-card">
           <div class="co-valor ${precoVenda > 0 ? 'lucro-alta' : ''}">${precoVenda > 0 ? formatarMoeda(Math.round(precoVenda - custoTotal)) : '—'}</div>
-          <div class="co-label">💵 Lucro potencial</div>
+          <div class="co-label"><i data-lucide="coins"></i> Lucro potencial</div>
         </div>
       </div>
       ${rows.length === 0 ? '<p style="color:var(--text-muted);font-size:0.85rem;">Nenhum material registrado como consumido nesta obra.</p>' : `
@@ -299,7 +299,7 @@ renderCardMaterial(m) {
         <tr style="font-weight:600;"><td>TOTAL</td><td></td><td></td><td>${formatarMoeda(Math.round(custoTotal))}</td><td></td><td></td></tr>
       </table>`}
       <div style="margin-top:12px;font-size:0.85rem;color:var(--text-muted);">
-        💡 Dica: Registre materiais usados na aba <strong>Consumo</strong> para ver o custo real de cada obra.
+        <i data-lucide="lightbulb"></i> Dica: Registre materiais usados na aba <strong>Consumo</strong> para ver o custo real de cada obra.
       </div>
     `;
   }
@@ -376,10 +376,10 @@ renderCardMaterial(m) {
     const isLista = ehLista || (mat && mat.comprado !== undefined);
 
     const cats = Object.keys(this.catLabels);
-    const catOpts = cats.map(c => `<option value="${c}" ${mat && mat.categoria === c ? 'selected' : ''}>${this.catIcones[c]} ${this.catLabels[c]}</option>`).join('');
+    const catOpts = cats.map(c => `<option value="${c}" ${mat && mat.categoria === c ? 'selected' : ''}>${this.catLabels[c]}</option>`).join('');
 
     abrirModal(`
-      <h3>${mat ? '✏️ Editar' : isLista ? '➕ Adicionar à Lista' : '➕ Novo Material'}</h3>
+      <h3>${mat ? '<i data-lucide="pen"></i> Editar' : isLista ? '<i data-lucide="plus"></i> Adicionar à Lista' : '<i data-lucide="plus"></i> Novo Material'}</h3>
       <form id="formModal" style="display:grid;gap:10px;">
         <div class="modal-form-grid">
           <div class="campo-full"><label style="font-size:0.8rem;color:var(--text-muted);">Nome *</label><input type="text" id="fMatNome" value="${mat ? mat.nome || '' : ''}" required aria-label="Nome" style="width:100%;padding:7px 10px;border:1px solid var(--border);border-radius:6px;font-size:0.85rem;background:var(--bg);color:var(--text);box-sizing:border-box;"></div>
@@ -447,7 +447,7 @@ renderCardMaterial(m) {
     const opcoes = obras.map(o => `<option value="${o.id}">${sanitizarHTML(o.titulo || 'Sem título')}</option>`).join('');
 
     abrirModal(`
-      <h3>📉 Consumir: ${mat.nome}</h3>
+      <h3><i data-lucide="trending-down"></i> Consumir: ${mat.nome}</h3>
       <form id="formModal">
         <div class="campo-form"><label>Obra</label><select id="fConsObra" aria-label="Obra">${opcoes}</select></div>
         <div class="campo-form"><label>Quantidade (${mat.unidade || 'un'} — atual: ${mat.quantidade})</label><input type="number" id="fConsQtd" value="1" min="0.1" step="0.1" aria-label="Quantidade"></div>
@@ -484,11 +484,11 @@ renderCardMaterial(m) {
   abrirFormConsumo() {
     const materiais = this.materiais;
     const obras = this.obras;
-    const matOpts = materiais.map(m => `<option value="${m.id}">${this.catIcones[m.categoria] || '📦'} ${m.nome} (${m.quantidade} ${m.unidade || 'un'})</option>`).join('');
+    const matOpts = materiais.map(m => `<option value="${m.id}">${m.nome} (${m.quantidade} ${m.unidade || 'un'})</option>`).join('');
     const obrOpts = obras.map(o => `<option value="${o.id}">${sanitizarHTML(o.titulo || 'Sem título')}</option>`).join('');
 
     abrirModal(`
-      <h3>📋 Registrar Consumo</h3>
+      <h3><i data-lucide="clipboard-list"></i> Registrar Consumo</h3>
       <form id="formModal">
         <div class="campo-form"><label>Material</label><select id="fConsMat" aria-label="Material">${matOpts}</select></div>
         <div class="campo-form"><label>Obra</label><select id="fConsObraFull" aria-label="Obra">${obrOpts}</select></div>
@@ -540,7 +540,7 @@ renderCardMaterial(m) {
     const f = id ? this.dataStore.buscarPorId('fornecedores', id) : null;
 
     abrirModal(`
-      <h3>${f ? '✏️ Editar Fornecedor' : '➕ Novo Fornecedor'}</h3>
+      <h3>${f ? '<i data-lucide="pen"></i> Editar Fornecedor' : '<i data-lucide="plus"></i> Novo Fornecedor'}</h3>
       <form id="formModal" style="display:grid;gap:10px;">
         <div class="modal-form-grid">
           <div class="campo-full"><label style="font-size:0.8rem;color:var(--text-muted);">Nome *</label><input type="text" id="fFornNome" value="${f ? f.nome || '' : ''}" required aria-label="Nome do fornecedor" style="width:100%;padding:7px 10px;border:1px solid var(--border);border-radius:6px;font-size:0.85rem;background:var(--bg);color:var(--text);box-sizing:border-box;"></div>

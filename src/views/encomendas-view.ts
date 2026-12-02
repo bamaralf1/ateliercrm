@@ -6,14 +6,14 @@ const AVANCO_STATUS = {
 };
 
 const STATUS_MAP = {
-  recebido:{rotulo:'Recebido',cor:'#3b82f6'},
-  esboco:{rotulo:'Esboço',cor:'#8b5cf6'},
-  em_producao:{rotulo:'Em Produção',cor:'#f59e0b'},
-  ajustes_finais:{rotulo:'Ajustes Finais',cor:'#f97316'},
-  acabamento:{rotulo:'Acabamento',cor:'#ec4899'},
-  pronto_para_envio:{rotulo:'Pronto p/ Envio',cor:'#14b8a6'},
-  entregue:{rotulo:'Entregue',cor:'#065f46'},
-  cancelado:{rotulo:'Cancelado',cor:'#dc2626'}
+  recebido:{rotulo:'Recebido',cor:'#7c8fa8'},
+  esboco:{rotulo:'Esboço',cor:'#8b7fa8'},
+  em_producao:{rotulo:'Em Produção',cor:'var(--warn)'},
+  ajustes_finais:{rotulo:'Ajustes Finais',cor:'#b57b4a'},
+  acabamento:{rotulo:'Acabamento',cor:'#a86f83'},
+  pronto_para_envio:{rotulo:'Pronto p/ Envio',cor:'#6f9e8f'},
+  entregue:{rotulo:'Entregue',cor:'#5f7a5a'},
+  cancelado:{rotulo:'Cancelado',cor:'var(--danger)'}
 };
 
 export class EncomendasView extends BaseView {
@@ -48,10 +48,10 @@ export class EncomendasView extends BaseView {
     const recebido = encomendas.filter(e => e.status !== 'cancelado').reduce((s, e) => s + this.totalPago(e), 0);
     return `
       <div class="kpi-grid cert-kpis">
-        <div class="kpi-card"><div class="kpi-icone">📦</div><div class="kpi-conteudo"><div class="kpi-rotulo">Em andamento</div><div class="kpi-valor">${encomendas.filter(e => e.status !== 'entregue' && e.status !== 'cancelado').length}</div></div></div>
-        <div class="kpi-card" style="${atrasadas ? '--kpi-cor:#dc2626' : ''}"><div class="kpi-icone">⏰</div><div class="kpi-conteudo"><div class="kpi-rotulo">Atrasadas</div><div class="kpi-valor" style="${atrasadas ? 'color:#dc2626' : ''}">${atrasadas}</div></div></div>
-        <div class="kpi-card"><div class="kpi-icone">💰</div><div class="kpi-conteudo"><div class="kpi-rotulo">Recebido</div><div class="kpi-valor">${formatarMoeda(recebido)}</div></div></div>
-        <div class="kpi-card"><div class="kpi-icone">⏳</div><div class="kpi-conteudo"><div class="kpi-rotulo">A receber</div><div class="kpi-valor">${formatarMoeda(saldoReceber)}</div></div></div>
+        <div class="kpi-card"><div class="kpi-icone"><i data-lucide="package"></i></div><div class="kpi-conteudo"><div class="kpi-rotulo">Em andamento</div><div class="kpi-valor">${encomendas.filter(e => e.status !== 'entregue' && e.status !== 'cancelado').length}</div></div></div>
+        <div class="kpi-card" style="${atrasadas ? '--kpi-cor:var(--danger)' : ''}"><div class="kpi-icone"><i data-lucide="alarm-clock"></i></div><div class="kpi-conteudo"><div class="kpi-rotulo">Atrasadas</div><div class="kpi-valor" style="${atrasadas ? 'color:var(--danger)' : ''}">${atrasadas}</div></div></div>
+        <div class="kpi-card"><div class="kpi-icone"><i data-lucide="banknote"></i></div><div class="kpi-conteudo"><div class="kpi-rotulo">Recebido</div><div class="kpi-valor">${formatarMoeda(recebido)}</div></div></div>
+        <div class="kpi-card"><div class="kpi-icone"><i data-lucide="hourglass"></i></div><div class="kpi-conteudo"><div class="kpi-rotulo">A receber</div><div class="kpi-valor">${formatarMoeda(saldoReceber)}</div></div></div>
       </div>
     `;
   }
@@ -83,7 +83,7 @@ export class EncomendasView extends BaseView {
       <div class="view-cabecalho">
         <div>
           <h2>Encomendas</h2>
-          <p class="subtitulo">${todas.length} encomenda${todas.length === 1 ? '' : 's'} · ${totalPendente} pendente${totalPendente === 1 ? '' : 's'} · ${formatarMoeda(totalPrevisto)} previsto${totalAtrasadas ? ` · <span style="color:#dc2626;font-weight:600;">${totalAtrasadas} atrasada${totalAtrasadas === 1 ? '' : 's'}</span>` : ''}</p>
+          <p class="subtitulo">${todas.length} encomenda${todas.length === 1 ? '' : 's'} · ${totalPendente} pendente${totalPendente === 1 ? '' : 's'} · ${formatarMoeda(totalPrevisto)} previsto${totalAtrasadas ? ` · <span style="color:var(--danger);font-weight:600;">${totalAtrasadas} atrasada${totalAtrasadas === 1 ? '' : 's'}</span>` : ''}</p>
         </div>
         <div class="catalogo-acoes">
           <div class="selecao-bulk" style="${this.modo === 'kanban' ? 'display:none' : ''}">
@@ -91,11 +91,11 @@ export class EncomendasView extends BaseView {
             <label for="selectAllEnc">Todos</label>
           </div>
           <div class="toggle-visualizacao">
-            <button id="btnListaEnc" class="${this.modo === 'lista' ? 'ativo' : ''}" title="Tabela">☰ Lista</button>
-            <button id="btnGridEnc" class="${this.modo === 'grid' ? 'ativo' : ''}" title="Cards">▦ Cards</button>
-            <button id="btnKanbanEnc" class="${this.modo === 'kanban' ? 'ativo' : ''}" title="Kanban">📋 Kanban</button>
+            <button id="btnListaEnc" class="${this.modo === 'lista' ? 'ativo' : ''}" title="Tabela"><i data-lucide="list"></i> Lista</button>
+            <button id="btnGridEnc" class="${this.modo === 'grid' ? 'ativo' : ''}" title="Cards"><i data-lucide="layout-grid"></i> Cards</button>
+            <button id="btnKanbanEnc" class="${this.modo === 'kanban' ? 'ativo' : ''}" title="Kanban"><i data-lucide="columns-3"></i> Kanban</button>
           </div>
-          <button class="btn-gradient" id="btnNovaEncomenda">✚ Nova Encomenda</button>
+          <button class="btn-gradient" id="btnNovaEncomenda"><i data-lucide="plus"></i> Nova Encomenda</button>
         </div>
       </div>
       ${this.renderKpis(encomendas.length ? encomendas : todas)}
@@ -140,7 +140,7 @@ export class EncomendasView extends BaseView {
     const pendente = this.saldoPendente(e);
     const atrasada = this.emAtraso(e);
     const prazoHtml = dias !== null
-      ? `<span style="font-size:0.72rem;${atrasada ? 'color:#dc2626;font-weight:600;' : dias <= 15 ? 'color:#f59e0b;' : 'color:var(--text-muted);'}">${formatarData(e.prazo)}${atrasada ? ' ⚠' : ''}</span>`
+      ? `<span style="font-size:0.72rem;${atrasada ? 'color:var(--danger);font-weight:600;' : dias <= 15 ? 'color:var(--warn);' : 'color:var(--text-muted);'}">${formatarData(e.prazo)}${atrasada ? ' <i data-lucide="triangle-alert"></i>' : ''}</span>`
       : '';
     const progressoHtml = `
       <div class="enc-progresso">
@@ -158,7 +158,7 @@ export class EncomendasView extends BaseView {
           ${progressoHtml}
           <div class="kanban-card-meta">
             <span style="font-weight:600;">${formatarMoeda(e.valor || 0)}</span>
-            ${pendente > 0 ? `<span style="color:var(--text-muted);font-size:0.72rem;">devendo ${formatarMoeda(pendente)}</span>` : '<span style="color:#16a34a;font-size:0.72rem;">pago</span>'}
+            ${pendente > 0 ? `<span style="color:var(--text-muted);font-size:0.72rem;">devendo ${formatarMoeda(pendente)}</span>` : '<span style="color:var(--ok);font-size:0.72rem;"><i data-lucide="check"></i> pago</span>'}
             ${prazoHtml}
           </div>
         </div>
@@ -167,8 +167,8 @@ export class EncomendasView extends BaseView {
           <button class="btn-miniatura btn-editar-enc" data-id="${e.id}" title="Editar" aria-label="Editar"><i data-lucide="pen"></i></button>
           <button class="kanban-mobile-menu-btn" data-id="${e.id}" title="Mover etapa" aria-label="Mover etapa"><i data-lucide="ellipsis-vertical"></i></button>
           <div class="kanban-mobile-dropdown" data-id="${e.id}">
-            ${temAnterior ? `<button class="kanban-mover-btn" data-id="${e.id}" data-status="${STATUS_ENCOMENDA[stIdx - 1]}" data-direcao="anterior">↑ ${STATUS_MAP[STATUS_ENCOMENDA[stIdx - 1]]?.rotulo}</button>` : ''}
-            ${temProximo ? `<button class="kanban-mover-btn" data-id="${e.id}" data-status="${STATUS_ENCOMENDA[stIdx + 1]}" data-direcao="proximo">↓ ${STATUS_MAP[STATUS_ENCOMENDA[stIdx + 1]]?.rotulo}</button>` : ''}
+            ${temAnterior ? `<button class="kanban-mover-btn" data-id="${e.id}" data-status="${STATUS_ENCOMENDA[stIdx - 1]}" data-direcao="anterior"><i data-lucide="arrow-left"></i> ${STATUS_MAP[STATUS_ENCOMENDA[stIdx - 1]]?.rotulo}</button>` : ''}
+            ${temProximo ? `<button class="kanban-mover-btn" data-id="${e.id}" data-status="${STATUS_ENCOMENDA[stIdx + 1]}" data-direcao="proximo"><i data-lucide="arrow-right"></i> ${STATUS_MAP[STATUS_ENCOMENDA[stIdx + 1]]?.rotulo}</button>` : ''}
           </div>
         </div>
       </div>`;
@@ -198,7 +198,7 @@ export class EncomendasView extends BaseView {
           const avanco = this.avancoStatus(e.status);
           const pendente = this.saldoPendente(e);
           const prazoCard = dias !== null
-            ? `<span style="${atrasada ? 'color:#dc2626;font-weight:600;' : dias <= 15 ? 'color:#f59e0b;' : ''}">${formatarData(e.prazo)}${atrasada ? ' (atrasado)' : ` (${dias}d)`}</span>`
+            ? `<span style="${atrasada ? 'color:var(--danger);font-weight:600;' : dias <= 15 ? 'color:var(--warn);' : ''}">${formatarData(e.prazo)}${atrasada ? ' (atrasado)' : ` (${dias}d)`}</span>`
             : '—';
           return `
             <div class="card-encomenda ${this.selecionados.has(e.id) ? 'selecionada' : ''} ${atrasada ? 'enc-atrasada' : ''}">
@@ -220,8 +220,8 @@ export class EncomendasView extends BaseView {
               </div>
               <div class="enc-pagamento">
                 ${pendente > 0
-                  ? `<span style="color:var(--text-muted);font-size:0.75rem;">Pago ${formatarMoeda(this.totalPago(e))} · devendo <strong style="color:#dc2626;">${formatarMoeda(pendente)}</strong></span>`
-                  : `<span style="color:#16a34a;font-size:0.75rem;font-weight:600;">✅ Pago ${formatarMoeda(this.totalPago(e))}</span>`}
+                  ? `<span style="color:var(--text-muted);font-size:0.75rem;">Pago ${formatarMoeda(this.totalPago(e))} · devendo <strong style="color:var(--danger);">${formatarMoeda(pendente)}</strong></span>`
+                  : `<span style="color:var(--ok);font-size:0.75rem;font-weight:600;"><i data-lucide="check"></i> Pago ${formatarMoeda(this.totalPago(e))}</span>`}
               </div>
               <div class="enc-acoes">
                 <button class="btn-miniatura btn-pagar-enc" data-id="${e.id}" title="Registrar pagamento" aria-label="Registrar pagamento"><i data-lucide="credit-card"></i></button>
@@ -229,7 +229,7 @@ export class EncomendasView extends BaseView {
                 <button class="btn-miniatura btn-editar-enc" data-id="${e.id}" title="Editar" aria-label="Editar encomenda"><i data-lucide="pen"></i></button>
                 <button class="btn-miniatura btn-atualizar-enc" data-id="${e.id}" title="Atualizar" aria-label="Adicionar atualização"><i data-lucide="pencil"></i></button>
                 <button class="btn-miniatura btn-exportar-enc" data-id="${e.id}" title="Exportar" aria-label="Baixar portal HTML"><i data-lucide="download"></i></button>
-                <button class="btn-miniatura btn-remover-enc" data-id="${e.id}" title="Excluir" aria-label="Excluir encomenda" style="color:#dc2626;"><i data-lucide="trash-2"></i></button>
+                <button class="btn-miniatura btn-remover-enc" data-id="${e.id}" title="Excluir" aria-label="Excluir encomenda" style="color:var(--danger);"><i data-lucide="trash-2"></i></button>
               </div>
             </div>`;
         }).join('')}
@@ -262,7 +262,7 @@ export class EncomendasView extends BaseView {
     const avanco = this.avancoStatus(e.status);
     const pendente = this.saldoPendente(e);
     const prazoHtml = dias !== null
-      ? `<span style="${atrasada ? 'color:#dc2626;font-weight:600;' : dias <= 15 ? 'color:#f59e0b;' : ''}">${formatarData(e.prazo)}${atrasada ? ' (atrasado)' : ` (${dias}d)`}</span>`
+      ? `<span style="${atrasada ? 'color:var(--danger);font-weight:600;' : dias <= 15 ? 'color:var(--warn);' : ''}">${formatarData(e.prazo)}${atrasada ? ' (atrasado)' : ` (${dias}d)`}</span>`
       : '—';
     return `
       <tr class="${this.selecionados.has(e.id) ? 'linha-selecionada' : ''} ${atrasada ? 'linha-atrasada' : ''}">
@@ -278,8 +278,8 @@ export class EncomendasView extends BaseView {
             <span class="enc-progresso-pct" style="color:${st.cor};font-size:0.68rem;">${avanco}%</span>
           </div>
           ${pendente > 0
-            ? `<span style="font-size:0.7rem;color:var(--text-muted);">devendo <strong style="color:#dc2626;">${formatarMoeda(pendente)}</strong></span>`
-            : `<span style="font-size:0.7rem;color:#16a34a;font-weight:600;">pago ${formatarMoeda(this.totalPago(e))}</span>`}
+            ? `<span style="font-size:0.7rem;color:var(--text-muted);">devendo <strong style="color:var(--danger);">${formatarMoeda(pendente)}</strong></span>`
+            : `<span style="font-size:0.7rem;color:var(--ok);font-weight:600;">pago ${formatarMoeda(this.totalPago(e))}</span>`}
         </td>
         <td>${prazoHtml}</td>
         <td><span class="tag-status ${this.classeStatus(e.status)}" style="background:${st.cor}20;color:${st.cor};">${st.rotulo}</span></td>
@@ -289,7 +289,7 @@ export class EncomendasView extends BaseView {
           <button class="btn-miniatura btn-editar-enc" data-id="${e.id}" title="Editar" aria-label="Editar encomenda"><i data-lucide="pen"></i></button>
           <button class="btn-miniatura btn-atualizar-enc" data-id="${e.id}" title="Adicionar atualização" aria-label="Adicionar atualização"><i data-lucide="pencil"></i></button>
           <button class="btn-miniatura btn-exportar-enc" data-id="${e.id}" title="Baixar portal HTML" aria-label="Baixar portal HTML"><i data-lucide="download"></i></button>
-          <button class="btn-miniatura btn-remover-enc" data-id="${e.id}" title="Excluir" aria-label="Excluir encomenda" style="color:#dc2626;"><i data-lucide="trash-2"></i></button>
+          <button class="btn-miniatura btn-remover-enc" data-id="${e.id}" title="Excluir" aria-label="Excluir encomenda" style="color:var(--danger);"><i data-lucide="trash-2"></i></button>
         </td>
       </tr>
     `;
@@ -301,8 +301,8 @@ export class EncomendasView extends BaseView {
         <span class="bulk-info">${this.selecionados.size} encomenda${this.selecionados.size === 1 ? '' : 's'} selecionada${this.selecionados.size === 1 ? '' : 's'}</span>
         <div class="bulk-buttons">
           <button class="btn-secundario" id="bulkExportEnc"><i data-lucide="file-text"></i> Exportar</button>
-          <button class="btn-secundario btn-danger" id="bulkExcluirEnc">🗑 Excluir</button>
-          <button class="btn-secundario" id="bulkCancelarEnc">✕ Cancelar</button>
+          <button class="btn-secundario btn-danger" id="bulkExcluirEnc"><i data-lucide="trash-2"></i> Excluir</button>
+          <button class="btn-secundario" id="bulkCancelarEnc"><i data-lucide="x"></i> Cancelar</button>
         </div>
       </div>
     `;
@@ -386,7 +386,7 @@ export class EncomendasView extends BaseView {
             ${(e.imagens && e.imagens.length > 0) ? e.imagens.map((img, i) => `
               <div style="position:relative;width:60px;height:60px;border-radius:6px;overflow:hidden;border:1px solid var(--border);">
                 <img src="${img.startsWith('idb:') ? IDB_IMG_PLACEHOLDER : img}" style="width:100%;height:100%;object-fit:cover;">
-                <button type="button" class="btn-remover-foto-enc" data-idx="${i}" aria-label="Remover foto" style="position:absolute;top:1px;right:1px;width:18px;height:18px;border-radius:50%;border:none;background:#dc2626;color:#fff;font-size:0.6rem;cursor:pointer;display:flex;align-items:center;justify-content:center;"><i data-lucide="x" aria-hidden="true"></i></button>
+                <button type="button" class="btn-remover-foto-enc" data-idx="${i}" aria-label="Remover foto" style="position:absolute;top:1px;right:1px;width:18px;height:18px;border-radius:50%;border:none;background:var(--danger);color:#fff;font-size:0.6rem;cursor:pointer;display:flex;align-items:center;justify-content:center;"><i data-lucide="x" aria-hidden="true"></i></button>
               </div>`).join('') : ''}
           </div>
         </div>
@@ -467,7 +467,7 @@ export class EncomendasView extends BaseView {
     container.innerHTML = this._encImagens.map((img, i) => `
       <div style="position:relative;width:60px;height:60px;border-radius:6px;overflow:hidden;border:1px solid var(--border);">
         <img src="${img}" style="width:100%;height:100%;object-fit:cover;" loading="lazy">
-        <button type="button" class="btn-remover-foto-enc" data-idx="${i}" aria-label="Remover foto" style="position:absolute;top:1px;right:1px;width:18px;height:18px;border-radius:50%;border:none;background:#dc2626;color:#fff;font-size:0.6rem;cursor:pointer;display:flex;align-items:center;justify-content:center;"><i data-lucide="x" aria-hidden="true"></i></button>
+        <button type="button" class="btn-remover-foto-enc" data-idx="${i}" aria-label="Remover foto" style="position:absolute;top:1px;right:1px;width:18px;height:18px;border-radius:50%;border:none;background:var(--danger);color:#fff;font-size:0.6rem;cursor:pointer;display:flex;align-items:center;justify-content:center;"><i data-lucide="x" aria-hidden="true"></i></button>
       </div>`).join('');
     if (contagem) contagem.textContent = `${this._encImagens.length} foto(s)`;
   }
@@ -512,14 +512,14 @@ export class EncomendasView extends BaseView {
     const pagamentos = (enc.pagamentos || []).map(p => `
       <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 10px;border:1px solid var(--border);border-radius:6px;margin-bottom:4px;font-size:0.8rem;">
         <span>${formatarMoeda(p.valor)} · ${formatarData(p.data)} · ${sanitizarHTML(p.forma || '—')}</span>
-        <button type="button" class="btn-remover-pagamento" data-idx="${enc.pagamentos?.indexOf(p)}" style="background:none;border:none;color:#dc2626;cursor:pointer;" aria-label="Remover pagamento"><i data-lucide="trash-2"></i></button>
+        <button type="button" class="btn-remover-pagamento" data-idx="${enc.pagamentos?.indexOf(p)}" style="background:none;border:none;color:var(--danger);cursor:pointer;" aria-label="Remover pagamento"><i data-lucide="trash-2"></i></button>
       </div>`).join('');
     abrirModal(`
       <h3><i data-lucide="credit-card"></i> Pagamentos — ${sanitizarHTML(enc.clienteNome)}</h3>
       <div class="cert-kpis" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px;">
         <div class="kpi-card" style="padding:8px;"><div class="kpi-rotulo">Total</div><div class="kpi-valor" style="font-size:1rem;">${formatarMoeda(total)}</div></div>
-        <div class="kpi-card" style="padding:8px;"><div class="kpi-rotulo">Pago</div><div class="kpi-valor" style="font-size:1rem;color:#16a34a;">${formatarMoeda(pago)}</div></div>
-        <div class="kpi-card" style="padding:8px;"><div class="kpi-rotulo">Devendo</div><div class="kpi-valor" style="font-size:1rem;color:${pendente > 0 ? '#dc2626' : 'var(--text)'};">${formatarMoeda(pendente)}</div></div>
+        <div class="kpi-card" style="padding:8px;"><div class="kpi-rotulo">Pago</div><div class="kpi-valor" style="font-size:1rem;color:var(--ok);">${formatarMoeda(pago)}</div></div>
+        <div class="kpi-card" style="padding:8px;"><div class="kpi-rotulo">Devendo</div><div class="kpi-valor" style="font-size:1rem;color:${pendente > 0 ? 'var(--danger)' : 'var(--text)'};">${formatarMoeda(pendente)}</div></div>
       </div>
       ${pagamentos ? `<div style="margin-bottom:12px;">${pagamentos}</div>` : '<p class="texto-ajuda" style="margin-bottom:12px;">Nenhum pagamento registrado ainda.</p>'}
       <form id="formPagamentoEncomenda">
@@ -560,7 +560,7 @@ export class EncomendasView extends BaseView {
       atuais.push({ valor, data, forma });
       const atualizacoes = (enc.atualizacoes || []).slice();
       if (this.totalPago({ ...enc, pagamentos: atuais, sinal: enc.sinal || 0 }) >= (Number(enc.valor) || 0)) {
-        atualizacoes.push({ data: new Date().toISOString(), status: enc.status, mensagem: 'Pagamento integral recebido. ✅' });
+        atualizacoes.push({ data: new Date().toISOString(), status: enc.status, mensagem: 'Pagamento integral recebido.' });
       }
       this.dataStore.atualizar('encomendas', enc.id, { pagamentos: atuais, atualizacoes });
       mostrarToast(`Pagamento de ${formatarMoeda(valor)} registrado!`, 'sucesso');
@@ -580,14 +580,14 @@ export class EncomendasView extends BaseView {
         <div class="portal-item">
           <div class="portal-item-info">
             <strong>${sanitizarHTML(p.clienteNome)}</strong>
-            <span class="texto-ajuda">${encCliente} encomenda${encCliente > 1 ? 's' : ''} · ${p.ativo ? '🟢 Ativo' : '🔴 Inativo'}</span>
+            <span class="texto-ajuda">${encCliente} encomenda${encCliente > 1 ? 's' : ''} · ${p.ativo ? '<i data-lucide="circle-check"></i> Ativo' : '<i data-lucide="circle-x"></i> Inativo'}</span>
             <span class="texto-ajuda">Último acesso: ${p.ultimoAcesso ? formatarData(p.ultimoAcesso) : 'Nunca'}</span>
           </div>
           <div class="portal-item-acoes">
             <input type="text" readonly value="${window.location.origin}${window.location.pathname}#portal?token=${p.token}" style="padding:4px 8px;border:1px solid var(--border);border-radius:4px;font-size:0.75rem;width:240px;background:var(--bg);color:var(--text);" onclick="this.select()">
             <button class="btn-miniatura btn-copiar-link" data-link="${window.location.origin}${window.location.pathname}#portal?token=${p.token}" title="Copiar link" aria-label="Copiar link"><i data-lucide="clipboard"></i></button>
             <button class="btn-miniatura btn-toggle-portal" data-id="${p.id}" title="${p.ativo ? 'Desativar' : 'Ativar'}" aria-label="${p.ativo ? 'Desativar portal' : 'Ativar portal'}">${p.ativo ? '<i data-lucide="lock-open"></i>' : '<i data-lucide="lock"></i>'}</button>
-            <button class="btn-miniatura btn-remover-portal" data-id="${p.id}" title="Remover" aria-label="Remover portal" style="color:#dc2626;"><i data-lucide="trash-2"></i></button>
+            <button class="btn-miniatura btn-remover-portal" data-id="${p.id}" title="Remover" aria-label="Remover portal" style="color:var(--danger);"><i data-lucide="trash-2"></i></button>
           </div>
         </div>
       `;

@@ -43,7 +43,7 @@ export class ReferenciasView extends BaseView {
       </div>
     ` : `
       <div class="tabela-wrapper">
-        <div class="estado-vazio"><div class="icone-vazio">📒</div><p>Nenhuma referência encontrada. Adicione imagens, links ou notas para montar seu board.</p></div>
+        <div class="estado-vazio"><div class="icone-vazio"><i data-lucide="notebook"></i></div><p>Nenhuma referência encontrada. Adicione imagens, links ou notas para montar seu board.</p></div>
       </div>
     `;
 
@@ -54,7 +54,7 @@ export class ReferenciasView extends BaseView {
           <p class="subtitulo">${refs.length} item${refs.length === 1 ? '' : 'ns'}  ·  arraste os cards para reorganizar</p>
         </div>
         <div class="barra-acoes-referencias">
-          <button class="btn-secundario" id="btnApresentarReferencias">📺 Apresentar</button>
+          <button class="btn-secundario" id="btnApresentarReferencias"><i data-lucide="monitor-play"></i> Apresentar</button>
           <button class="btn-primario" id="btnNovaReferencia"><i data-lucide="plus"></i> Nova Referência</button>
         </div>
       </div>
@@ -344,7 +344,7 @@ export class ReferenciasView extends BaseView {
 
     const botaoFechar = document.createElement('button');
     botaoFechar.className = 'btn-fechar-apresentacao';
-    botaoFechar.textContent = '✕';
+    botaoFechar.textContent = '×';
     botaoFechar.setAttribute('aria-label', 'Fechar apresentação');
     botaoFechar.addEventListener('click', () => this.fecharApresentacao());
     document.body.appendChild(botaoFechar);
@@ -377,8 +377,8 @@ export class ReferenciasView extends BaseView {
         ${item.titulo ? `<strong>${item.titulo}</strong>  ·  ` : ''}${this.indiceApresentacao + 1} / ${this.itensApresentacao.length}
       </div>
       <div class="controles-apresentacao">
-        <button id="btnApresentacaoAnterior">◀ Anterior</button>
-        <button id="btnApresentacaoProxima">Próxima ▶</button>
+        <button id="btnApresentacaoAnterior"><i data-lucide="arrow-left"></i> Anterior</button>
+        <button id="btnApresentacaoProxima">Próxima <i data-lucide="arrow-right"></i></button>
       </div>
     `;
 

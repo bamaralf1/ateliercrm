@@ -68,12 +68,12 @@ export class DashboardView extends BaseView {
     const variacaoObras = obrasMesPassado > 0 ? ((obrasMes - obrasMesPassado) / obrasMesPassado * 100) : 0;
 
     const kpis = [
-      { rotulo: 'Total de Obras', valor: obras.length, tendencia: crescimentoMensal, icone: '<i data-lucide="images"></i>', cor: '#2563eb', sparkline: this.gerarSparkline(obras, 'criacao'), variacao: obras.length > 0 ? variacaoObras : null },
-      { rotulo: 'Obras Vendidas', valor: vendidas.length, sub: `${obras.length > 0 ? ((vendidas.length / obras.length) * 100).toFixed(1) : 0}% do total`, icone: '<i data-lucide="check"></i>', cor: '#16a34a', sparkline: '' },
-      { rotulo: 'Valor do Acervo', valor: formatarMoeda(valorAcervo), valorNum: valorAcervo, sub: `Ticket médio: ${formatarMoeda(ticketMedio)}`, icone: '<i data-lucide="dollar-sign"></i>', cor: '#d97706', sparkline: '' },
-      { rotulo: 'Total Vendido', valor: formatarMoeda(valorVendido), valorNum: valorVendido, sub: `${receitaMes > 0 ? formatarMoeda(receitaMes) + ' este mês' : vendas.length + ' venda(s)'}`, icone: '<i data-lucide="bar-chart-3"></i>', cor: '#7c3aed', sparkline: this.gerarSparkline(vendas, 'receita'), variacao: variacaoReceita },
-      { rotulo: 'Clientes', valor: clientes.length, sub: `${this.contarClientesAtivos(clientes)} ativos`, icone: '<i data-lucide="users" aria-hidden="true"></i>', cor: '#0891b2', sparkline: '' },
-      { rotulo: 'Favoritas', valor: obrasFavoritas, sub: '<i data-lucide="star"></i> obras marcadas', icone: '<i data-lucide="star"></i>', cor: '#dc2626', sparkline: '' }
+      { rotulo: 'Total de Obras', valor: obras.length, tendencia: crescimentoMensal, icone: '<i data-lucide="images"></i>', cor: '#8fa6b8', sparkline: this.gerarSparkline(obras, 'criacao'), variacao: obras.length > 0 ? variacaoObras : null },
+      { rotulo: 'Obras Vendidas', valor: vendidas.length, sub: `${obras.length > 0 ? ((vendidas.length / obras.length) * 100).toFixed(1) : 0}% do total`, icone: '<i data-lucide="check"></i>', cor: '#6e9e86', sparkline: '' },
+      { rotulo: 'Valor do Acervo', valor: formatarMoeda(valorAcervo), valorNum: valorAcervo, sub: `Ticket médio: ${formatarMoeda(ticketMedio)}`, icone: '<i data-lucide="dollar-sign"></i>', cor: '#b08a5a', sparkline: '' },
+      { rotulo: 'Total Vendido', valor: formatarMoeda(valorVendido), valorNum: valorVendido, sub: `${receitaMes > 0 ? formatarMoeda(receitaMes) + ' este mês' : vendas.length + ' venda(s)'}`, icone: '<i data-lucide="bar-chart-3"></i>', cor: '#c7a25c', sparkline: this.gerarSparkline(vendas, 'receita'), variacao: variacaoReceita },
+      { rotulo: 'Clientes', valor: clientes.length, sub: `${this.contarClientesAtivos(clientes)} ativos`, icone: '<i data-lucide="users" aria-hidden="true"></i>', cor: '#a88a9e', sparkline: '' },
+      { rotulo: 'Favoritas', valor: obrasFavoritas, sub: '<i data-lucide="star"></i> obras marcadas', icone: '<i data-lucide="star"></i>', cor: '#a85f52', sparkline: '' }
     ];
 
     const widgetsVisiveis = this.obterWidgetsOrdenados();
@@ -85,12 +85,12 @@ export class DashboardView extends BaseView {
     return `
       <div class="view-cabecalho">
         <div>
-          <h2>${saudacao}${nomeArtista ? `, ${sanitizarHTML(nomeArtista.split(' ')[0])}` : ''} <span class="dashboard-emoji" style="-webkit-text-fill-color: auto">👋</span></h2>
+          <h2>${saudacao}${nomeArtista ? `, ${sanitizarHTML(nomeArtista.split(' ')[0])}` : ''}</h2>
           <p class="subtitulo">Visão geral do seu ateliê · ${hoje.toLocaleDateString('pt-BR', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</p>
         </div>
         <div class="dashboard-acoes">
           <button class="btn-gradient" id="btnDownloadDashboard" title="Baixar dashboard como imagem"><i data-lucide="camera"></i> Exportar</button>
-           <button class="btn-secundario" id="btnConfigWidgets" title="Configurar widgets" aria-label="Configurar widgets">⚙️</button>
+           <button class="btn-secundario" id="btnConfigWidgets" title="Configurar widgets" aria-label="Configurar widgets"><i data-lucide="sliders-horizontal"></i></button>
            <button class="btn-secundario" id="btnAtualizarDashboard" title="Atualizar dados" aria-label="Atualizar dados"><i data-lucide="refresh-cw"></i></button>
         </div>
       </div>
@@ -111,7 +111,7 @@ export class DashboardView extends BaseView {
       </div>
 
       <div class="widgets-toolbar">
-        <span class="widgets-toolbar-dica"><i data-lucide="lightbulb"></i> Arraste os widgets para reordenar. Clique em ⚙️ para mostrar/ocultar.</span>
+        <span class="widgets-toolbar-dica"><i data-lucide="lightbulb"></i> Arraste os widgets para reordenar. Use o painel de configuração para mostrar ou ocultar.</span>
       </div>
 
       <div class="widgets-grid" id="widgetsGrid">
@@ -133,11 +133,11 @@ export class DashboardView extends BaseView {
       </div>
 
       <div class="painel atalhos-rodape">
-        <h3>⚡ Atalhos rápidos</h3>
+        <h3><i data-lucide="zap"></i> Atalhos rápidos</h3>
         <div class="atalhos-rapidos">
-          <button class="btn-gradient" id="btnAtalhoNovaObra">✚ Nova Obra</button>
-          <button class="btn-ghost" id="btnAtalhoVenda">✚ Nova Venda</button>
-          <button class="btn-ghost" id="btnAtalhoRecibo">🧾 Gerar Recibo</button>
+          <button class="btn-gradient" id="btnAtalhoNovaObra"><i data-lucide="plus"></i> Nova Obra</button>
+          <button class="btn-ghost" id="btnAtalhoVenda"><i data-lucide="plus"></i> Nova Venda</button>
+          <button class="btn-ghost" id="btnAtalhoRecibo"><i data-lucide="receipt"></i> Gerar Recibo</button>
           <button class="btn-ghost" id="btnAtalhoClientes"><i data-lucide="user"></i> Gerenciar Clientes</button>
         </div>
       </div>
@@ -166,7 +166,7 @@ export class DashboardView extends BaseView {
     return `
       <div class="widget-config-overlay" id="widgetConfigOverlay" style="display:none">
         <div class="widget-config-modal">
-          <h3>⚙️ Configurar Widgets</h3>
+          <h3><i data-lucide="sliders-horizontal"></i> Configurar Widgets</h3>
           <p class="texto-ajuda">Marque/desmarque os widgets para mostrar no dashboard. Arraste para reordenar.</p>
           <div class="widget-config-lista" id="widgetConfigLista">
             ${this.widgetsDisponiveis.map(w => `
@@ -183,6 +183,34 @@ export class DashboardView extends BaseView {
         </div>
       </div>
     `;
+  }
+
+  /* ---- Paleta do tema (canvas não entende var(--x)) ---- */
+  paletaTema() {
+    const ler = (nome, fallback) => (typeof tokenTema === 'function' ? tokenTema(nome, fallback) : fallback);
+    const comAlfa = (cor, alfa) => {
+      const c = String(cor).trim();
+      if (c.charAt(0) !== '#' || (c.length !== 7 && c.length !== 4)) return c;
+      let hex = c.slice(1);
+      if (hex.length === 3) hex = hex.split('').map(ch => ch + ch).join('');
+      const n = parseInt(hex, 16);
+      return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${alfa})`;
+    };
+    const accent = ler('--accent', '#c7a25c');
+    const accentBright = ler('--accent-bright', '#e8ce96');
+    const accentStrong = ler('--accent-strong', '#8a682a');
+    const verde = ler('--lux-verdigris', '#6e9e86');
+    const oxide = ler('--lux-oxide', '#a85f52');
+    const ochre = ler('--lux-ochre', '#b08a5a');
+    const slate = ler('--lux-slate', '#8fa6b8');
+    const mauve = ler('--lux-mauve', '#a88a9e');
+    return {
+      accent, accentBright, accentStrong, verde, oxide, ochre, slate, mauve,
+      fundo: ler('--card', '#14140d'),
+      accentSuave: comAlfa(accent, 0.12),
+      verdeSuave: comAlfa(verde, 0.12),
+      serie: [accent, verde, ochre, slate, mauve, oxide, accentBright, accentStrong]
+    };
   }
 
   /* ---- Sparkline ---- */
@@ -254,12 +282,12 @@ export class DashboardView extends BaseView {
           </div>
           <div class="previsao-barra-item">
             <span>Projeção próximos 6 meses</span>
-            <span class="previsao-numero-peq ${dados.tendencia > 0 ? 'positiva' : 'negativa'}">${formatarMoeda(Math.abs(dados.projecao6M))} ${dados.tendencia > 0 ? '<i data-lucide="chart-line"></i>' : '📉'}</span>
+            <span class="previsao-numero-peq ${dados.tendencia > 0 ? 'positiva' : 'negativa'}">${formatarMoeda(Math.abs(dados.projecao6M))} <i data-lucide="${dados.tendencia > 0 ? 'chart-line' : 'trending-down'}"></i></span>
           </div>
         </div>
         <div class="previsao-detalhe">
           <span class="texto-ajuda">Baseado em regressão linear simples sobre os últimos meses</span>
-          ${dados.tendencia > 0 ? `<span class="tag-status disponivel">Tendência positiva <i data-lucide="chart-line"></i></span>` : `<span class="tag-status vendida">Tendência negativa 📉</span>`}
+          ${dados.tendencia > 0 ? `<span class="tag-status disponivel">Tendência positiva <i data-lucide="chart-line"></i></span>` : `<span class="tag-status vendida">Tendência negativa <i data-lucide="trending-down"></i></span>`}
         </div>
         <canvas id="chartPrevisao" height="120"></canvas>
       </div>
@@ -445,23 +473,23 @@ export class DashboardView extends BaseView {
       const st = e.status;
       const avanco = AVANCO[st] ?? 0;
       const pend = Math.max(0, (Number(e.valor) || 0) - (Number(e.sinal) || 0) - ((e.pagamentos || []).reduce((x, p) => x + (Number(p.valor) || 0), 0)));
-      const corProgresso = { recebido:'#3b82f6', esboco:'#8b5cf6', em_producao:'#f59e0b', ajustes_finais:'#f97316', acabamento:'#ec4899', pronto_para_envio:'#14b8a6', entregue:'#065f46', cancelado:'#dc2626' }[st] || '#6b7280';
+      const corProgresso = { recebido:'var(--lux-slate)', esboco:'var(--lux-mauve)', em_producao:'var(--lux-ochre)', ajustes_finais:'var(--lux-ochre)', acabamento:'var(--lux-mauve)', pronto_para_envio:'var(--lux-verdigris)', entregue:'var(--lux-verdigris)', cancelado:'var(--lux-oxide)' }[st] || 'var(--text-muted)';
       const atrasada = e.prazo && new Date(e.prazo) < hoje;
       return `
-        <div class="enc-resumo-item ${atrasada ? 'enc-atrasada' : ''}" data-rota="encomendas" style="cursor:pointer;border:1px solid ${atrasada ? 'color-mix(in srgb, #dc2626 45%, transparent)' : 'var(--border)'};border-radius:10px;padding:8px 10px;margin-bottom:8px;">
+        <div class="enc-resumo-item ${atrasada ? 'enc-atrasada' : ''}" data-rota="encomendas" style="cursor:pointer;border:1px solid ${atrasada ? 'color-mix(in srgb, var(--lux-oxide) 45%, transparent)' : 'var(--border)'};border-radius:2px;padding:8px 10px;margin-bottom:8px;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:0.82rem;">
             <strong style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${sanitizarHTML(e.clienteNome)}</strong>
             <span style="color:var(--text-muted);font-size:0.72rem;white-space:nowrap;">${e.prazo ? formatarData(e.prazo) : '—'}</span>
           </div>
           <div style="display:flex;align-items:center;gap:8px;margin-top:6px;">
-            <div style="flex:1;height:5px;border-radius:999px;background:color-mix(in srgb, var(--border, rgba(128,128,128,0.25)) 70%, transparent);overflow:hidden;">
-              <div style="height:100%;width:${avanco}%;background:${corProgresso};border-radius:999px;transition:width .5s;"></div>
+            <div style="flex:1;height:4px;border-radius:2px;background:color-mix(in srgb, var(--border, rgba(128,128,128,0.25)) 70%, transparent);overflow:hidden;">
+              <div style="height:100%;width:${avanco}%;background:${corProgresso};border-radius:2px;transition:width .5s;"></div>
             </div>
             <span style="font-size:0.68rem;font-weight:700;color:${corProgresso};min-width:30px;text-align:right;">${avanco}%</span>
           </div>
           <div style="display:flex;justify-content:space-between;font-size:0.72rem;margin-top:5px;color:var(--text-muted);">
             <span>${formatarMoeda(e.valor || 0)}</span>
-            <span style="color:${pend > 0 ? '#dc2626' : '#16a34a'};font-weight:600;">${pend > 0 ? 'devendo ' + formatarMoeda(pend) : 'pago ✅'}</span>
+            <span style="color:${pend > 0 ? 'var(--lux-oxide)' : 'var(--lux-verdigris)'};font-weight:600;">${pend > 0 ? 'devendo ' + formatarMoeda(pend) : 'pago'}</span>
           </div>
         </div>`;
     }).join('');
@@ -469,7 +497,7 @@ export class DashboardView extends BaseView {
     return `
       <div class="enc-resumo-kpis" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px;">
         <div class="kpi-card" style="padding:8px;"><div class="kpi-rotulo" style="font-size:0.68rem;">Em andamento</div><div class="kpi-valor" style="font-size:1.1rem;">${ativas.length}</div></div>
-        <div class="kpi-card" style="padding:8px;"><div class="kpi-rotulo" style="font-size:0.68rem;">Atrasadas</div><div class="kpi-valor" style="font-size:1.1rem;color:${atrasadas.length ? '#dc2626' : 'var(--text)'};">${atrasadas.length}</div></div>
+        <div class="kpi-card" style="padding:8px;"><div class="kpi-rotulo" style="font-size:0.68rem;">Atrasadas</div><div class="kpi-valor" style="font-size:1.1rem;color:${atrasadas.length ? 'var(--lux-oxide)' : 'var(--text)'};">${atrasadas.length}</div></div>
         <div class="kpi-card" style="padding:8px;"><div class="kpi-rotulo" style="font-size:0.68rem;">A receber</div><div class="kpi-valor" style="font-size:1.05rem;">${formatarMoeda(aReceber)}</div></div>
       </div>
       <div style="margin-bottom:8px;padding:6px 10px;border-radius:8px;background:color-mix(in srgb, var(--accent) 8%, transparent);font-size:0.75rem;display:flex;justify-content:space-between;color:var(--text-muted);">
@@ -581,11 +609,8 @@ export class DashboardView extends BaseView {
       }
     });
     if (typeof Chart === 'undefined') {
-      document.querySelectorAll('[id^="chart"]').forEach(el => {
-        if (el.tagName === 'CANVAS') {
-          el.parentElement.innerHTML = '<div class="skeleton skeleton-quadro" style="height:200px;margin:8px 0"></div>';
-        }
-      });
+      // Mantém os <canvas> no DOM: substituí-los por skeleton impedia o
+      // initCharts de encontrá-los quando o Chart.js terminasse de carregar.
       carregarChartJS().then(() => this.initCharts()).catch(() => {});
     } else {
       this.initCharts();
@@ -610,7 +635,8 @@ export class DashboardView extends BaseView {
     const obras = obraStore().items;
     const vendas = vendaStore().items;
     const hoje = new Date();
-    const ctxColors = ['#2563eb', '#16a34a', '#d97706', '#7c3aed', '#dc2626', '#0891b2', '#ca8a04', '#be185d'];
+    const paleta = this.paletaTema();
+    const ctxColors = paleta.serie;
 
     // Produção Mensal (bar chart)
     const prodCanvas = document.getElementById('chartProducao');
@@ -664,7 +690,7 @@ export class DashboardView extends BaseView {
       this.charts.receita = new Chart(recCanvas.getContext('2d'), {
         type: 'line', data: {
           labels: meses.map(m => m.rotulo),
-          datasets: [{ label: 'Receita', data: meses.map(m => m.total), borderColor: '#16a34a', backgroundColor: 'rgba(22,163,74,0.1)', fill: true, tension: 0.4, pointRadius: 4 }]
+          datasets: [{ label: 'Receita', data: meses.map(m => m.total), borderColor: paleta.verde, backgroundColor: paleta.verdeSuave, fill: true, tension: 0.4, pointRadius: 4, pointBackgroundColor: paleta.verde, pointBorderColor: paleta.fundo, pointBorderWidth: 1 }]
         },
         options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
           scales: { y: { beginAtZero: true, ticks: { callback: v => 'R$' + v.toLocaleString('pt-BR') } } } }
@@ -686,8 +712,8 @@ export class DashboardView extends BaseView {
         type: 'line', data: {
           labels: labelsProj,
           datasets: [
-            { label: 'Realizado', data: [...reais, ...Array(6).fill(null)], borderColor: '#2563eb', backgroundColor: 'rgba(37,99,235,0.1)', fill: true, tension: 0.4, pointRadius: 4 },
-            { label: 'Projetado', data: [...Array(meses.length).fill(null), ...projetados], borderColor: '#d97706', borderDash: [5, 5], tension: 0.4, pointRadius: 3, pointStyle: 'circle' }
+            { label: 'Realizado', data: [...reais, ...Array(6).fill(null)], borderColor: paleta.accent, backgroundColor: paleta.accentSuave, fill: true, tension: 0.4, pointRadius: 4, pointBackgroundColor: paleta.accent, pointBorderColor: paleta.fundo, pointBorderWidth: 1 },
+            { label: 'Projetado', data: [...Array(meses.length).fill(null), ...projetados], borderColor: paleta.ochre, borderDash: [5, 5], tension: 0.4, pointRadius: 3, pointStyle: 'circle', pointBackgroundColor: paleta.ochre, pointBorderColor: paleta.fundo }
           ]
         },
         options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, padding: 8 } } },

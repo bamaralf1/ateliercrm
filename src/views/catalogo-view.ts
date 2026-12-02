@@ -74,8 +74,8 @@ export class CatalogoView extends BaseView {
           <button class="btn-secundario" id="btnComparar" title="Comparar obras selecionadas" ${this.selecionados.size < 2 ? 'disabled' : ''}><i data-lucide="bar-chart-3"></i> Comparar</button>
           <button class="btn-secundario" id="btnImportacaoLote" title="Importar múltiplas obras"><i data-lucide="camera"></i> Importar</button>
           <div class="toggle-visualizacao">
-            <button id="btnModoGrid" class="${this.modo === 'grid' ? 'ativo' : ''}" title="Visualização em grid">☰ Grid</button>
-            <button id="btnModoLista" class="${this.modo === 'lista' ? 'ativo' : ''}" title="Visualização em lista">☰ Lista</button>
+            <button id="btnModoGrid" class="${this.modo === 'grid' ? 'ativo' : ''}" title="Visualização em grid"><i data-lucide="layout-grid"></i> Grid</button>
+            <button id="btnModoLista" class="${this.modo === 'lista' ? 'ativo' : ''}" title="Visualização em lista"><i data-lucide="list"></i> Lista</button>
           </div>
         </div>
       </div>
@@ -93,8 +93,8 @@ export class CatalogoView extends BaseView {
 
       <div class="catalogo-acoes-rapidas">
         <button class="btn-ghost" id="btnNovaObraRapida"><i data-lucide="plus"></i> Nova Obra</button>
-        <button class="btn-ghost" id="btnSlideshowTodas">▶ Slideshow Geral</button>
-        <button class="btn-ghost" id="btnExportarTodas">📥 Exportar Tudo</button>
+        <button class="btn-ghost" id="btnSlideshowTodas"><i data-lucide="play"></i> Slideshow Geral</button>
+        <button class="btn-ghost" id="btnExportarTodas"><i data-lucide="download"></i> Exportar Tudo</button>
       </div>
 
       ${conteudoLista}
@@ -121,12 +121,12 @@ export class CatalogoView extends BaseView {
         <span class="bulk-info">${this.selecionados.size} obra${this.selecionados.size === 1 ? '' : 's'} selecionada${this.selecionados.size === 1 ? '' : 's'}</span>
         <div class="bulk-buttons">
           <button class="btn-secundario" id="bulkMarcarFavorita"><i data-lucide="star"></i> Favoritar</button>
-          <button class="btn-secundario" id="bulkDesmarcarFavorita">☆ Desfavoritar</button>
+          <button class="btn-secundario" id="bulkDesmarcarFavorita"><i data-lucide="star-off"></i> Desfavoritar</button>
           <button class="btn-secundario" id="bulkMudarStatus"><i data-lucide="pencil"></i> Mudar Status</button>
           <button class="btn-secundario" id="bulkExportar"><i data-lucide="bar-chart-3"></i> Exportar</button>
           <button class="btn-secundario" id="bulkExportarPDF"><i data-lucide="file-text"></i> Catálogo PDF</button>
-          <button class="btn-secundario btn-danger" id="bulkExcluir">🗑 Excluir</button>
-          <button class="btn-secundario" id="bulkCancelar">✕ Cancelar</button>
+          <button class="btn-secundario btn-danger" id="bulkExcluir"><i data-lucide="trash-2"></i> Excluir</button>
+          <button class="btn-secundario" id="bulkCancelar"><i data-lucide="x"></i> Cancelar</button>
         </div>
       </div>
     `;
@@ -191,8 +191,8 @@ export class CatalogoView extends BaseView {
 
       <div class="filtros-rapidos">
         <span class="rotulo-filtros">Filtros rápidos:</span>
-        <button class="chip-filtro ${this.filtroRapido === 'disponiveis' ? 'ativo' : ''}" data-filtro="disponiveis">🟢 Disponíveis</button>
-        <button class="chip-filtro ${this.filtroRapido === 'vendidas' ? 'ativo' : ''}" data-filtro="vendidas">🟡 Vendidas</button>
+        <button class="chip-filtro ${this.filtroRapido === 'disponiveis' ? 'ativo' : ''}" data-filtro="disponiveis"><span class="chip-ponto"></span> Disponíveis</button>
+        <button class="chip-filtro ${this.filtroRapido === 'vendidas' ? 'ativo' : ''}" data-filtro="vendidas"><span class="chip-ponto"></span> Vendidas</button>
         <button class="chip-filtro ${this.filtroRapido === 'recentes' ? 'ativo' : ''}" data-filtro="recentes"><i data-lucide="calendar"></i> Este mês</button>
         <button class="chip-filtro ${this.filtroRapido === 'favoritas' ? 'ativo' : ''}" data-filtro="favoritas"><i data-lucide="star"></i> Favoritas</button>
       </div>
@@ -232,50 +232,13 @@ export class CatalogoView extends BaseView {
   _renderMolduraMuseu(o, idx) {
     const numAcervo = String(idx + 1).padStart(4, '0');
     const serie = o.serie ? `<div class="etiqueta-serie">${sanitizarHTML(o.serie)}</div>` : '';
-    const svgId = `frame-${o.id}`.replace(/[^a-zA-Z0-9-]/g, '');
     return `
       <div class="card-obra-museu">
         <div class="parede-museu">
-          <svg class="moldura-svg" viewBox="0 0 300 370" preserveAspectRatio="none" aria-hidden="true">
-            <defs>
-              <linearGradient id="wood-${svgId}" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="var(--v27-frame-wood, #3a2c1a)"/>
-                <stop offset="50%" stop-color="color-mix(in srgb, var(--v27-frame-wood, #3a2c1a) 70%, #000)"/>
-                <stop offset="100%" stop-color="var(--v27-frame-wood, #3a2c1a)"/>
-              </linearGradient>
-              <linearGradient id="gold-${svgId}" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="var(--v27-frame-gold, #c9a227)"/>
-                <stop offset="40%" stop-color="color-mix(in srgb, var(--v27-frame-gold, #c9a227) 80%, #fff)"/>
-                <stop offset="100%" stop-color="var(--v27-frame-gold, #c9a227)"/>
-              </linearGradient>
-              <linearGradient id="inner-${svgId}" x1="0" y1="0" x2="0.3" y2="1">
-                <stop offset="0%" stop-color="rgba(0,0,0,0.18)"/>
-                <stop offset="100%" stop-color="rgba(0,0,0,0.04)"/>
-              </linearGradient>
-              <pattern id="canvas-${svgId}" width="6" height="6" patternUnits="userSpaceOnUse">
-                <line x1="0" y1="3" x2="6" y2="3" stroke="rgba(0,0,0,0.07)" stroke-width="0.5"/>
-                <line x1="3" y1="0" x2="3" y2="6" stroke="rgba(0,0,0,0.07)" stroke-width="0.5"/>
-              </pattern>
-            </defs>
-            <!-- Canvas texture behind frame -->
-            <rect x="0" y="0" width="300" height="370" fill="url(#canvas-${svgId})" opacity="0.5"/>
-            <!-- Outer frame body -->
-            <rect x="2" y="2" width="296" height="366" rx="3" fill="url(#wood-${svgId})"/>
-            <!-- Outer highlight -->
-            <rect x="2" y="2" width="296" height="366" rx="3" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="0.75"/>
-            <!-- Carved molding top -->
-            <path d="M 12,12 Q 150,8 288,12 Q 150,16 12,12" fill="rgba(255,255,255,0.08)"/>
-            <!-- Carved molding bottom -->
-            <path d="M 12,358 Q 150,362 288,358 Q 150,354 12,358" fill="rgba(0,0,0,0.12)"/>
-            <!-- Carved molding left -->
-            <path d="M 12,12 Q 8,185 12,358 Q 16,185 12,12" fill="rgba(255,255,255,0.06)"/>
-            <!-- Carved molding right -->
-            <path d="M 288,12 Q 292,185 288,358 Q 284,185 288,12" fill="rgba(0,0,0,0.10)"/>
-            <!-- Inner gold filet -->
-            <rect x="20" y="20" width="260" height="330" rx="1" fill="none" stroke="url(#gold-${svgId})" stroke-width="1.5"/>
-          </svg>
-          <div class="imagem-frame-container">
-            <img class="imagem-obra-museu lazy-img idb-placeholder" src="${this.obterImagem(o)}" alt="${sanitizarHTML(o.titulo)}" loading="lazy"${this.imgDataIdb(o)}>
+          <div class="moldura">
+            <div class="imagem-frame-container">
+              <img class="imagem-obra-museu lazy-img idb-placeholder" src="${this.obterImagem(o)}" alt="${sanitizarHTML(o.titulo)}" loading="lazy"${this.imgDataIdb(o)}>
+            </div>
           </div>
           ${(o.imagens && o.imagens.length > 1) ? `<span class="badge-multiplas-imagens">+${o.imagens.length}</span>` : ''}
           <button class="btn-slideshow-card" data-slideshow="${o.id}" title="Ver galeria" aria-label="Ver galeria ${sanitizarHTML(o.titulo)}"><i data-lucide="play" aria-hidden="true"></i></button>
@@ -302,10 +265,10 @@ export class CatalogoView extends BaseView {
             ${o.favorita ? '<div class="badge-favorita"><i data-lucide="star"></i></div>' : ''}
             ${this._renderMolduraMuseu(o, idx)}
             <div class="acoes-card-obra">
-              <button data-favoritar-obra="${o.id}" title="${o.favorita ? 'Remover favorita' : 'Marcar favorita'}" aria-label="${o.favorita ? 'Remover favorita' : 'Marcar favorita'} ${sanitizarHTML(o.titulo)}">${o.favorita ? '★' : '☆'}</button>
+              <button data-favoritar-obra="${o.id}" title="${o.favorita ? 'Remover favorita' : 'Marcar favorita'}" aria-label="${o.favorita ? 'Remover favorita' : 'Marcar favorita'} ${sanitizarHTML(o.titulo)}"><i data-lucide="star"></i></button>
               <button data-comparar-obra="${o.id}" title="Adicionar à comparação" aria-label="Adicionar ${sanitizarHTML(o.titulo)} à comparação"><i data-lucide="bar-chart-3"></i></button>
-              <button data-editar-obra="${o.id}">✎ Editar</button>
-              <button class="btn-excluir-obra" data-excluir-obra="${o.id}">🗑 Excluir</button>
+              <button data-editar-obra="${o.id}"><i data-lucide="pencil"></i> Editar</button>
+              <button class="btn-excluir-obra" data-excluir-obra="${o.id}"><i data-lucide="trash-2"></i> Excluir</button>
             </div>
           </div>
         `).join('')}
@@ -330,10 +293,10 @@ export class CatalogoView extends BaseView {
             <span class="tag-status ${classeStatus(o.status)}">${rotuloStatus(o.status)}</span>
             <span class="preco-lista">${formatarMoeda(o.preco)}</span>
             <div class="acoes-lista">
-              <button data-favoritar-obra="${o.id}" title="${o.favorita ? 'Remover favorita' : 'Marcar favorita'}" aria-label="${o.favorita ? 'Remover favorita' : 'Marcar favorita'} ${sanitizarHTML(o.titulo)}">${o.favorita ? '★' : '☆'}</button>
+              <button data-favoritar-obra="${o.id}" title="${o.favorita ? 'Remover favorita' : 'Marcar favorita'}" aria-label="${o.favorita ? 'Remover favorita' : 'Marcar favorita'} ${sanitizarHTML(o.titulo)}"><i data-lucide="star" class="${o.favorita ? 'ico-preenchido' : ''}"></i></button>
               <button data-comparar-obra="${o.id}" title="Adicionar à comparação" aria-label="Adicionar ${sanitizarHTML(o.titulo)} à comparação"><i data-lucide="bar-chart-3"></i></button>
               <button data-editar-obra="${o.id}" aria-label="Editar obra"><i data-lucide="pencil" aria-hidden="true"></i></button>
-              <button data-excluir-obra="${o.id}" aria-label="Excluir ${sanitizarHTML(o.titulo)}">🗑</button>
+              <button data-excluir-obra="${o.id}" aria-label="Excluir ${sanitizarHTML(o.titulo)}"><i data-lucide="trash-2"></i></button>
             </div>
           </div>
         `).join('')}
@@ -803,7 +766,7 @@ export class CatalogoView extends BaseView {
           <label>Imagens da Obra</label>
           <div class="dropzone-imagens" id="dropzoneImagens">
             <div class="dropzone-placeholder">
-              <span class="dropzone-icone">📷</span>
+              <span class="dropzone-icone"><i data-lucide="image-plus"></i></span>
               <p>Arraste imagens para cá ou clique para selecionar</p>
               <p class="texto-ajuda">JPG, PNG · Múltiplos arquivos · Máx 5 imagens</p>
             </div>
@@ -1058,7 +1021,7 @@ export class CatalogoView extends BaseView {
       <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:12px;">Arraste imagens ou clique para selecionar. Cada imagem se tornará uma nova obra.</p>
       <div class="dropzone-imagens batch-dropzone" id="batchDropzone">
         <div class="dropzone-placeholder">
-          <span class="dropzone-icone">📷</span>
+          <span class="dropzone-icone"><i data-lucide="image-plus"></i></span>
           <p>Arraste imagens para cá</p>
           <p class="texto-ajuda">JPG, PNG · Múltiplos arquivos · Sem limite</p>
         </div>
@@ -1204,7 +1167,7 @@ export class CatalogoView extends BaseView {
     const renderizarEditor = () => {
       const previewData = aplicarTransformacoes();
       abrirModal(`
-        <h3>✎ Editor de Imagem</h3>
+        <h3><i data-lucide="pen"></i> Editor de Imagem</h3>
         <div class="editor-imagem-container">
           <div class="editor-imagem-tela">
             <img src="${previewData}" id="previewEditor" style="max-width:100%;max-height:400px;">
@@ -1222,7 +1185,7 @@ export class CatalogoView extends BaseView {
             </div>
             <div class="editor-controle-grupo">
               <label>Cortar</label>
-              <button class="btn-miniatura" id="btnAtivarCrop">${cropAtivo ? '✕ Cancelar Crop' : '✂ Ativar Crop'}</button>
+              <button class="btn-miniatura" id="btnAtivarCrop">${cropAtivo ? '<i data-lucide="x"></i> Cancelar Crop' : '<i data-lucide="crop"></i> Ativar Crop'}</button>
               <p class="texto-ajuda">Clique e arraste na imagem para selecionar a área</p>
             </div>
           </div>
@@ -1305,7 +1268,7 @@ export class CatalogoView extends BaseView {
             ${temMultiplas ? `
             <button class="ficha-nav-btn ficha-nav-prev" id="fichaNavPrev" aria-label="Imagem anterior"><i data-lucide="chevron-left" aria-hidden="true"></i></button>
             <button class="ficha-nav-btn ficha-nav-next" id="fichaNavNext" aria-label="Próxima imagem"><i data-lucide="play" aria-hidden="true"></i></button>
-            <button class="ficha-slideshow-btn" id="fichaSlideshow">▶ Iniciar Slideshow</button>
+            <button class="ficha-slideshow-btn" id="fichaSlideshow"><i data-lucide="play"></i> Iniciar Slideshow</button>
             ` : ''}
           </div>
           ${temMultiplas ? `
@@ -1331,7 +1294,7 @@ export class CatalogoView extends BaseView {
           ${o.descricao ? `<div class="descricao-ficha">${sanitizarHTML(o.descricao)}</div>` : ''}
           <div class="ficha-qrcode" id="fichaQRCode"></div>
           <div class="acoes-ficha">
-            <button class="btn-secundario" id="btnEditarFicha">✎ Editar</button>
+            <button class="btn-secundario" id="btnEditarFicha"><i data-lucide="pen"></i> Editar</button>
             <button class="btn-primario" id="btnExportarPdfFicha"><i data-lucide="file-text"></i> Exportar PDF</button>
             <button class="btn-secundario" id="btnCompartilharObra"><i data-lucide="link"></i> Compartilhar</button>
           </div>

@@ -4,10 +4,10 @@ export class RedeView extends BaseView {
     this.tabAtiva = 'contatos';
     this.filtroCategoria = ''; this.filtroEstagio = '';
     this.catLabels = { galerista: 'Galerista', curador: 'Curador', critico: 'Critico', artista: 'Artista', colecionador: 'Colecionador', fornecedor: 'Fornecedor' };
-    this.catIcones = { galerista: '🏛️', curador: '📓', critico: '✍️', artista: '🎨', colecionador: '👤', fornecedor: '🏪' };
-    this.estagios = { novo_contato: '🆕 Novo Contato', primeira_aproximacao: '🤝 Primeira Aproximacao', em_conversa: '💬 Em Conversa', parceria_ativa: '🤲 Parceria Ativa', colaboracao_consolidada: '🌟 Colaboracao Consolidada' };
+    this.catIcones = { galerista: 'landmark', curador: 'notebook', critico: 'pen-line', artista: 'palette', colecionador: 'user', fornecedor: 'store' };
+    this.estagios = { novo_contato: 'Novo Contato', primeira_aproximacao: 'Primeira Aproximação', em_conversa: 'Em Conversa', parceria_ativa: 'Parceria Ativa', colaboracao_consolidada: 'Colaboração Consolidada' };
     this.estagiosOrdem = Object.keys(this.estagios);
-    this.tiposInteracao = { email: '📧 E-mail', ligacao: '📞 Ligacao', reuniao: '🤝 Reuniao', visita: '🏠 Visita', evento: '🎪 Evento' };
+    this.tiposInteracao = { email: 'E-mail', ligacao: 'Ligação', reuniao: 'Reunião', visita: 'Visita', evento: 'Evento' };
     this._d3Initiated = false;
   }
   get contatos() { return this.dataStore.listar('contatosProfissionais') || []; }
@@ -17,7 +17,7 @@ export class RedeView extends BaseView {
 
   render() {
     const tabs = ['contatos', 'pipeline', 'interacoes', 'eventos', 'mapa'];
-    const tabLabels = { contatos: '📋 Contatos', pipeline: '🔞 Pipeline', interacoes: '📹 Interacoes', eventos: '🎪 Eventos', mapa: '🔺️ Mapa de Influencia' };
+    const tabLabels = { contatos: '<i data-lucide="contact"></i> Contatos', pipeline: '<i data-lucide="columns-3"></i> Pipeline', interacoes: '<i data-lucide="message-square"></i> Interações', eventos: '<i data-lucide="tent"></i> Eventos', mapa: '<i data-lucide="share-2"></i> Mapa de Influência' };
     const content = { contatos: () => this.renderContatos(), pipeline: () => this.renderPipeline(), interacoes: () => this.renderInteracoes(), eventos: () => this.renderEventos(), mapa: () => this.renderMapa() };
     const hoje = new Date();
     const nCont = this.contatos.length;
@@ -47,9 +47,9 @@ export class RedeView extends BaseView {
     const hoje = new Date();
     return `
       <div class="rede-filtros">
-        <select id="filtroCatRede"><option value="">📊 Todos os contatos</option>${cats.map(c => `<option value="${c}" ${this.filtroCategoria === c ? 'selected' : ''}>${this.catIcones[c]} ${this.catLabels[c]}</option>`).join('')}</select>
-        <select id="filtroEstagioRede"><option value="">🔞 Todos os estagios</option>${this.estagiosOrdem.map(e => `<option value="${e}" ${this.filtroEstagio === e ? 'selected' : ''}>${this.estagios[e]}</option>`).join('')}</select>
-        <button class="btn-primario" id="btnNovoContato" style="font-size:0.8rem;padding:6px 14px;">✨ Novo Contato</button>
+        <select id="filtroCatRede"><option value="">Todos os contatos</option>${cats.map(c => `<option value="${c}" ${this.filtroCategoria === c ? 'selected' : ''}>${this.catLabels[c]}</option>`).join('')}</select>
+        <select id="filtroEstagioRede"><option value="">Todos os estágios</option>${this.estagiosOrdem.map(e => `<option value="${e}" ${this.filtroEstagio === e ? 'selected' : ''}>${this.estagios[e]}</option>`).join('')}</select>
+        <button class="btn-primario" id="btnNovoContato" style="font-size:0.8rem;padding:6px 14px;"><i data-lucide="plus"></i> Novo Contato</button>
         <span style="font-size:0.8rem;color:var(--text-muted);margin-left:auto;">${filtrados.length} contato(s)</span>
       </div>
       <div class="cont-grid">${filtrados.length === 0 ? '<p style="color:var(--text-muted);font-size:0.85rem;">Nenhum contato encontrado.</p>' : ''}${filtrados.map(c => this.renderCardContato(c, hoje)).join('')}</div>`;
@@ -59,21 +59,21 @@ export class RedeView extends BaseView {
     const cat = c.categoria || 'outros';
     const dias = c.ultimoContato ? Math.floor((hoje - new Date(c.ultimoContato)) / 86400000) : null;
     const alerta = dias !== null && dias > 30 ? (dias > 90 ? 'urgente' : 'follow-up') : null;
-    const alertaMsg = dias !== null && dias > 30 ? `⚠️ ${dias} dias sem contato` : '';
+    const alertaMsg = dias !== null && dias > 30 ? `<i data-lucide="triangle-alert"></i> ${dias} dias sem contato` : '';
     return `
       <div class="cont-card" style="border-left-color:var(--accent)">
-        ${c.vip ? '<span class="cont-vip">👑 VIP</span>' : ''}
-        <div class="cont-nome">${this.catIcones[cat] || '📋'} ${sanitizarHTML(c.nome || '')}</div>
+        ${c.vip ? '<span class="cont-vip"><i data-lucide="crown"></i> VIP</span>' : ''}
+        <div class="cont-nome"><i data-lucide="${this.catIcones[cat] || 'contact'}"></i> ${sanitizarHTML(c.nome || '')}</div>
         <span class="cont-cat-tag ${cat}">${this.catLabels[cat] || cat}</span>
         ${c.nivelRelacionamento ? `<span class="cont-estrelas" style="margin-left:6px;">${'★'.repeat(Math.min(5,Number(c.nivelRelacionamento))) }${'☆'.repeat(Math.max(0,5-Number(c.nivelRelacionamento)))}</span>` : ''}
         <div class="cont-inst">${sanitizarHTML(c.instituicao || '')}${c.cargo ? ' · '+sanitizarHTML(c.cargo) : ''}</div>
-        <div class="cont-contato">${sanitizarHTML(c.contato || '')}${c.email ? ' · '+sanitizarHTML(c.email) : ''}${c.redes ? '<br>🖐 '+sanitizarHTML(c.redes) : ''}</div>
-        ${c.comoConheceu ? `<div style="font-size:0.75rem;color:var(--text-muted);margin-top:4px;">🤝 ${sanitizarHTML(c.comoConheceu)}</div>` : ''}
-        ${c.notas ? `<div style="font-size:0.75rem;color:var(--text-muted);margin-top:4px;">📝 ${sanitizarHTML(c.notas)}</div>` : ''}
+        <div class="cont-contato">${sanitizarHTML(c.contato || '')}${c.email ? ' · '+sanitizarHTML(c.email) : ''}${c.redes ? '<br><i data-lucide="at-sign"></i> '+sanitizarHTML(c.redes) : ''}</div>
+        ${c.comoConheceu ? `<div style="font-size:0.75rem;color:var(--text-muted);margin-top:4px;"><i data-lucide="handshake"></i> ${sanitizarHTML(c.comoConheceu)}</div>` : ''}
+        ${c.notas ? `<div style="font-size:0.75rem;color:var(--text-muted);margin-top:4px;"><i data-lucide="notebook-pen"></i> ${sanitizarHTML(c.notas)}</div>` : ''}
         ${c.estagio ? `<div style="font-size:0.7rem;color:var(--text-muted);margin-top:4px;">${this.estagios[c.estagio] || sanitizarHTML(c.estagio)}</div>` : ''}
         ${alerta ? `<div class="cont-alerta ${alerta}">${alertaMsg}</div>` : ''}
-        ${c.proximoPasso ? `<div class="cont-passos">🎯 ${sanitizarHTML(c.proximoPasso)}</div>` : ''}
-        <div class="cont-acoes"><button data-acao="editarContato" data-id="${c.id}">✏️ Editar</button><button data-acao="interagirContato" data-id="${c.id}">💬 Interagir</button><button data-acao="excluirContato" data-id="${c.id}" style="color:#dc2626;" aria-label="Excluir contato">🗑️</button></div>
+        ${c.proximoPasso ? `<div class="cont-passos"><i data-lucide="target"></i> ${sanitizarHTML(c.proximoPasso)}</div>` : ''}
+        <div class="cont-acoes"><button data-acao="editarContato" data-id="${c.id}"><i data-lucide="pen"></i> Editar</button><button data-acao="interagirContato" data-id="${c.id}"><i data-lucide="message-square"></i> Interagir</button><button data-acao="excluirContato" data-id="${c.id}" style="color:var(--danger);" aria-label="Excluir contato"><i data-lucide="trash-2"></i></button></div>
       </div>`;
   }
 
@@ -91,9 +91,9 @@ export class RedeView extends BaseView {
           ${(contPorEstagio[e] || []).map(c => {
             const dias = c.ultimoContato ? Math.floor((hoje - new Date(c.ultimoContato)) / 86400000) : null;
             return `<div class="pipe-card" data-id="${c.id}">
-              <div class="pipe-nome">${this.catIcones[c.categoria] || '📋'} ${sanitizarHTML(c.nome)}</div>
+              <div class="pipe-nome"><i data-lucide="${this.catIcones[c.categoria] || 'contact'}"></i> ${sanitizarHTML(c.nome)}</div>
               <div class="pipe-cat">${this.catLabels[c.categoria] || sanitizarHTML(c.categoria)}</div>
-              ${dias !== null ? `<div class="pipe-dias">${dias > 30 ? '⚠️ '+dias+' dias' : '✅ '+dias+' dias'}</div>` : ''}
+              ${dias !== null ? `<div class="pipe-dias">${dias > 30 ? '<i data-lucide="triangle-alert"></i> '+dias+' dias' : '<i data-lucide="circle-check"></i> '+dias+' dias'}</div>` : ''}
               <div style="display:flex;gap:4px;margin-top:6px;">
                 <button data-acao="pipeMovEsq" data-id="${c.id}" style="font-size:0.7rem;padding:2px 6px;border:1px solid var(--border);background:var(--bg);cursor:pointer;" aria-label="Mover para esquerda"><i data-lucide="chevron-left" aria-hidden="true"></i></button>
                 <button data-acao="pipeMovDir" data-id="${c.id}" style="font-size:0.7rem;padding:2px 6px;border:1px solid var(--border);background:var(--bg);cursor:pointer;" aria-label="Mover para direita"><i data-lucide="play" aria-hidden="true"></i></button>
@@ -124,9 +124,9 @@ export class RedeView extends BaseView {
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
         <select class="sel-interacao-contato" id="selInteracaoContato">
           <option value="">— Todos os contatos —</option>
-          ${contatos.map(c => `<option value="${c.id}" ${selValue === c.id ? 'selected' : ''}>${this.catIcones[c.categoria] || '📋'} ${sanitizarHTML(c.nome)}</option>`).join('')}
+          ${contatos.map(c => `<option value="${c.id}" ${selValue === c.id ? 'selected' : ''}>${sanitizarHTML(c.nome)}</option>`).join('')}
         </select>
-        <button class="btn-primario" id="btnNovaInteracao" style="font-size:0.8rem;padding:6px 14px;">✨ Nova Interacao</button>
+        <button class="btn-primario" id="btnNovaInteracao" style="font-size:0.8rem;padding:6px 14px;"><i data-lucide="plus"></i> Nova Interação</button>
       </div>
       ${selValue ? this.renderTimelineContato(selValue) : '<p style="color:var(--text-muted);font-size:0.85rem;">Selecione um contato para ver o historico de interacoes.</p>'}`;
   }
@@ -136,27 +136,27 @@ export class RedeView extends BaseView {
     const inter = this.interacoes.filter(i => i.contatoId === contatoId).sort((a, b) => new Date(b.data || 0) - new Date(a.data || 0));
     if (!c) return '<p style="color:var(--text-muted);">Contato nao encontrado.</p>';
     return `
-      <div style="margin-bottom:12px;font-size:0.9rem;font-weight:600;color:var(--text);">${this.catIcones[c.categoria] || '📋'} ${sanitizarHTML(c.nome)} — ${inter.length} interacao(oes)</div>
+      <div style="margin-bottom:12px;font-size:0.9rem;font-weight:600;color:var(--text);"><i data-lucide="${this.catIcones[c.categoria] || 'contact'}"></i> ${sanitizarHTML(c.nome)} — ${inter.length} interações</div>
       ${inter.length === 0 ? '<p style="color:var(--text-muted);font-size:0.85rem;">Nenhuma interacao registrada.</p>' : `
       <div class="timeline">${inter.map(i => `
         <div class="tl-item">
           <div class="tl-tipo">${sanitizarHTML(this.tiposInteracao[i.tipo] || i.tipo)} · ${i.data || ''}</div>
           <div class="tl-resumo">${sanitizarHTML(i.resumo || '')}</div>
           ${i.sentimento ? `<span class="tl-sentimento ${i.sentimento}">${i.sentimento === 'positivo' ? '😊' : (i.sentimento === 'neutro' ? '😐' : '😟')} ${sanitizarHTML(i.sentimento)}</span>` : ''}
-          ${i.followUp ? `<span style="font-size:0.7rem;color:#92400e;margin-left:6px;">🔝 Follow-up: ${sanitizarHTML(i.followUpNotas || 'pendente')}</span>` : ''}
-          <div class="tl-data">${i.anexos && i.anexos.length > 0 ? '📎 '+i.anexos.length+' anexo(s)' : ''}</div>
+          ${i.followUp ? `<span style="font-size:0.7rem;color:var(--warn);margin-left:6px;"><i data-lucide="bell-ring"></i> Follow-up: ${sanitizarHTML(i.followUpNotas || 'pendente')}</span>` : ''}
+          <div class="tl-data">${i.anexos && i.anexos.length > 0 ? '<i data-lucide="paperclip"></i> '+i.anexos.length+' anexo(s)' : ''}</div>
         </div>`).join('')}</div>`}`;
   }
 
   // --- EVENTOS ---
   renderEventos() {
     const eventos = this.eventos;
-    const eventosStatus = { pesquisando: '🔍 Pesquisando', inscrito: '📝 Inscrito', selecionado: '✅ Selecionado', participando: '🎯 Participando', finalizado: '🏁 Finalizado' };
+    const eventosStatus = { pesquisando: 'Pesquisando', inscrito: 'Inscrito', selecionado: 'Selecionado', participando: 'Participando', finalizado: 'Finalizado' };
     const tiposEvento = { bienal: 'Bienal', feira: 'Feira', mostra: 'Mostra', edital: 'Edital', premio: 'Premio' };
 
     return `
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-        <button class="btn-primario" id="btnNovoEvento" style="font-size:0.8rem;padding:6px 14px;">✨ Novo Evento</button>
+        <button class="btn-primario" id="btnNovoEvento" style="font-size:0.8rem;padding:6px 14px;"><i data-lucide="plus"></i> Novo Evento</button>
         <span style="font-size:0.8rem;color:var(--text-muted);">${eventos.length} evento(s)</span>
       </div>
       <div class="evt-grid">${eventos.length === 0 ? '<p style="color:var(--text-muted);font-size:0.85rem;">Nenhum evento cadastrado.</p>' : ''}${eventos.map(e => {
@@ -165,12 +165,12 @@ export class RedeView extends BaseView {
           <span class="evt-tipo-tag ${e.tipo || 'mostra'}">${tiposEvento[e.tipo] || sanitizarHTML(e.tipo)}</span>
           <div class="evt-nome" style="margin-top:4px;">${sanitizarHTML(e.nome)}</div>
           <div class="evt-status ${e.status || 'pesquisando'}">${eventosStatus[e.status] || sanitizarHTML(e.status)}</div>
-          <div class="evt-info">${e.dataEvento ? '📅 '+sanitizarHTML(e.dataEvento) : ''}${e.dataInscricao ? ' · Inscricao: '+sanitizarHTML(e.dataInscricao) : ''}${e.investimento ? '<br>💰 R$ '+Number(e.investimento).toFixed(2) : ''}${e.retorno && Number(e.retorno) > 0 ? ' · Retorno: R$ '+Number(e.retorno).toFixed(2) : ''}</div>
-          ${e.notas ? `<div style="font-size:0.75rem;color:var(--text-muted);margin-top:4px;">📝 ${sanitizarHTML(e.notas)}</div>` : ''}
-          ${obras.length > 0 ? `<div style="font-size:0.75rem;color:var(--text-muted);margin-top:4px;">🖼️ Obras: ${obras.map(t => sanitizarHTML(t)).join(', ')}</div>` : ''}
-          ${e.documentacao && e.documentacao.length > 0 ? `<div style="font-size:0.75rem;color:var(--text-muted);margin-top:4px;">📞 Docs: ${e.documentacao.map(d => sanitizarHTML(d)).join(', ')}</div>` : ''}
-          ${e.resultado ? `<div style="font-size:0.8rem;color:var(--text);margin-top:6px;">🏆 ${sanitizarHTML(e.resultado)}</div>` : ''}
-          <div class="evt-acoes"><button data-acao="editarEvento" data-id="${e.id}">✏️ Editar</button><button data-acao="excluirEvento" data-id="${e.id}" style="color:#dc2626;" aria-label="Excluir evento">🗑️</button></div>
+          <div class="evt-info">${e.dataEvento ? '<i data-lucide="calendar"></i> '+sanitizarHTML(e.dataEvento) : ''}${e.dataInscricao ? ' · Inscricao: '+sanitizarHTML(e.dataInscricao) : ''}${e.investimento ? '<br><i data-lucide="banknote"></i> R$ '+Number(e.investimento).toFixed(2) : ''}${e.retorno && Number(e.retorno) > 0 ? ' · Retorno: R$ '+Number(e.retorno).toFixed(2) : ''}</div>
+          ${e.notas ? `<div style="font-size:0.75rem;color:var(--text-muted);margin-top:4px;"><i data-lucide="notebook-pen"></i> ${sanitizarHTML(e.notas)}</div>` : ''}
+          ${obras.length > 0 ? `<div style="font-size:0.75rem;color:var(--text-muted);margin-top:4px;"><i data-lucide="images"></i> Obras: ${obras.map(t => sanitizarHTML(t)).join(', ')}</div>` : ''}
+          ${e.documentacao && e.documentacao.length > 0 ? `<div style="font-size:0.75rem;color:var(--text-muted);margin-top:4px;"><i data-lucide="paperclip"></i> Documentos: ${e.documentacao.map(d => sanitizarHTML(d)).join(', ')}</div>` : ''}
+          ${e.resultado ? `<div style="font-size:0.8rem;color:var(--text);margin-top:6px;"><i data-lucide="trophy"></i> ${sanitizarHTML(e.resultado)}</div>` : ''}
+          <div class="evt-acoes"><button data-acao="editarEvento" data-id="${e.id}"><i data-lucide="pen"></i> Editar</button><button data-acao="excluirEvento" data-id="${e.id}" style="color:var(--danger);" aria-label="Excluir evento"><i data-lucide="trash-2"></i></button></div>
         </div>`;
       }).join('')}</div>`;
   }
@@ -183,7 +183,7 @@ export class RedeView extends BaseView {
     return `
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
         <span style="font-size:0.85rem;color:var(--text-muted);">Tamanho = nivel de relacionamento · Cores por categoria · Arraste nos</span>
-        <button class="btn-primario" id="btnExportarRedePDF" style="font-size:0.8rem;padding:6px 14px;">📞 Exportar Relatorio PDF</button>
+        <button class="btn-primario" id="btnExportarRedePDF" style="font-size:0.8rem;padding:6px 14px;"><i data-lucide="file-text"></i> Exportar Relatório PDF</button>
       </div>
       <div class="mapa-container" id="d3MapaContainer">
         <svg id="d3MapaSVG"></svg>
@@ -400,7 +400,7 @@ export class RedeView extends BaseView {
         .slice(0, 3)
         .map(n => `<strong>${n.nome}</strong>`)
         .join(', ');
-      if (hubsDiv) hubsDiv.innerHTML = hubs ? `💡 Contatos que mais conectam (hubs): ${hubs}` : '💡 Nenhum hub identificado.';
+      if (hubsDiv) hubsDiv.innerHTML = hubs ? `<i data-lucide="lightbulb"></i> Contatos que mais conectam (hubs): ${hubs}` : '<i data-lucide="lightbulb"></i> Nenhum hub identificado.';
     }, 2000);
   }
 
@@ -411,7 +411,7 @@ export class RedeView extends BaseView {
     const catOpts = cats.map(cat => `<option value="${cat}" ${c && c.categoria === cat ? 'selected' : ''}>${this.catIcones[cat]} ${this.catLabels[cat]}</option>`).join('');
     const estOpts = this.estagiosOrdem.map(e => `<option value="${e}" ${c && c.estagio === e ? 'selected' : ''}>${this.estagios[e]}</option>`).join('');
 
-    abrirModal(`<h3>${c ? '✏️ Editar' : '✨ Novo'} Contato Profissional</h3>
+    abrirModal(`<h3>${c ? '<i data-lucide="pen"></i> Editar' : '<i data-lucide="plus"></i> Novo'} Contato Profissional</h3>
       <form id="formModal" style="display:grid;gap:10px;"><div class="modal-form-grid">
         <div class="campo-full"><label style="font-size:0.8rem;color:var(--text-muted);">Nome *</label><input type="text" id="fContNome" value="${c ? c.nome||'' : ''}" required aria-label="Nome" style="width:100%;padding:7px 10px;border:1px solid var(--border);border-radius:6px;font-size:0.85rem;background:var(--bg);color:var(--text);box-sizing:border-box;"></div>
         <div><label style="font-size:0.8rem;color:var(--text-muted);">Categoria</label><select id="fContCat" aria-label="Categoria" style="width:100%;padding:7px 10px;border:1px solid var(--border);border-radius:6px;">${catOpts}</select></div>
@@ -425,7 +425,7 @@ export class RedeView extends BaseView {
         <div><label style="font-size:0.8rem;color:var(--text-muted);">Como conheceu</label><input type="text" id="fContConheceu" value="${c ? c.comoConheceu||'' : ''}" aria-label="Como conheceu" style="width:100%;padding:7px 10px;border:1px solid var(--border);border-radius:6px;"></div>
         <div><label style="font-size:0.8rem;color:var(--text-muted);">Ultimo contato</label><input type="date" id="fContUltimo" value="${c ? c.ultimoContato||'' : ''}" aria-label="Último contato" style="width:100%;padding:7px 10px;border:1px solid var(--border);border-radius:6px;"></div>
         <div><label style="font-size:0.8rem;color:var(--text-muted);">Proximo passo</label><input type="text" id="fContPasso" value="${c ? c.proximoPasso||'' : ''}" aria-label="Próximo passo" style="width:100%;padding:7px 10px;border:1px solid var(--border);border-radius:6px;"></div>
-        <div class="campo-full"><label><input type="checkbox" id="fContVip" ${c && c.vip ? 'checked' : ''} aria-label="Contato VIP"> 👑 Contato VIP (colecionador)</label></div>
+        <div class="campo-full"><label><input type="checkbox" id="fContVip" ${c && c.vip ? 'checked' : ''} aria-label="Contato VIP"> Contato VIP (colecionador)</label></div>
         <div class="campo-full"><label style="font-size:0.8rem;color:var(--text-muted);">Notas</label><textarea id="fContNotas" aria-label="Notas" style="width:100%;padding:7px 10px;border:1px solid var(--border);border-radius:6px;min-height:50px;">${c ? c.notas||'' : ''}</textarea></div>
       </div><div class="modal-acoes"><button type="button" class="btn-secundario" id="btnCancelarModal">Cancelar</button><button type="submit" class="btn-primario">Salvar</button></div></form>`);
 
@@ -448,13 +448,13 @@ export class RedeView extends BaseView {
     const selId = contatoId || this._selContatoInteracao || '';
     const tipoOpts = Object.entries(this.tiposInteracao).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
 
-    abrirModal(`<h3>✨ Nova Interacao</h3>
-      <form id="formModal"><div class="campo-form"><label>Contato</label><select id="fIntContato" aria-label="Contato">${contatos.map(c => `<option value="${c.id}" ${c.id === selId ? 'selected' : ''}>${this.catIcones[c.categoria]||'📋'} ${sanitizarHTML(c.nome)}</option>`).join('')}</select></div>
+    abrirModal(`<h3><i data-lucide="plus"></i> Nova Interação</h3>
+      <form id="formModal"><div class="campo-form"><label>Contato</label><select id="fIntContato" aria-label="Contato">${contatos.map(c => `<option value="${c.id}" ${c.id === selId ? 'selected' : ''}>${sanitizarHTML(c.nome)}</option>`).join('')}</select></div>
       <div class="campo-form"><label>Tipo</label><select id="fIntTipo" aria-label="Tipo">${tipoOpts}</select></div>
       <div class="campo-form"><label>Data</label><input type="date" id="fIntData" aria-label="Data" value="${new Date().toISOString().slice(0,10)}"></div>
       <div class="campo-form"><label>Resumo</label><textarea id="fIntResumo" aria-label="Resumo" placeholder="Descreva a interacao..."></textarea></div>
       <div class="campo-form"><label>Sentimento</label><select id="fIntSentimento" aria-label="Sentimento"><option value="positivo">😊 Positivo</option><option value="neutro">😐 Neutro</option><option value="negativo">😟 Negativo</option></select></div>
-      <div class="campo-form"><label><input type="checkbox" id="fIntFollowUp" aria-label="Necessita follow-up"> 🔝 Necessita follow-up</label></div>
+      <div class="campo-form"><label><input type="checkbox" id="fIntFollowUp" aria-label="Necessita follow-up"> Necessita follow-up</label></div>
       <div class="campo-form" id="divFollowUpNotas" style="display:none;"><label>Notas do follow-up</label><textarea id="fIntFollowNotas" aria-label="Notas do follow-up" placeholder="O que fazer?"></textarea></div>
       <div class="modal-acoes"><button type="button" class="btn-secundario" id="btnCancelarModal">Cancelar</button><button type="submit" class="btn-primario">Salvar</button></div></form>`);
 
@@ -477,7 +477,7 @@ export class RedeView extends BaseView {
     const obras = this.obras || obraStore().items;
     const obraOpts = obras.map(o => `<option value="${o.id}">${sanitizarHTML(o.titulo || 'Sem titulo')}</option>`).join('');
 
-    abrirModal(`<h3>${e ? '✏️ Editar' : '✨ Novo'} Evento</h3>
+    abrirModal(`<h3>${e ? '<i data-lucide="pen"></i> Editar' : '<i data-lucide="plus"></i> Novo'} Evento</h3>
       <form id="formModal"><div class="modal-form-grid">
         <div class="campo-full"><input type="text" id="fEvtNome" value="${e ? e.nome||'' : ''}" required aria-label="Nome do evento" placeholder="Nome do evento" style="width:100%;padding:7px 10px;border:1px solid var(--border);border-radius:6px;"></div>
         <div><select id="fEvtTipo" aria-label="Tipo do evento">${tipoOpts}</select></div>
@@ -520,7 +520,7 @@ export class RedeView extends BaseView {
     });
     if (pendentes.length > 0 && 'Notification' in window && Notification.permission === 'granted') {
       pendentes.slice(0, 3).forEach(p => {
-        try { new Notification('🔝 Rede Profissional', { body: `Voce nao contata ${p.nome} ha ${p.dias} dias. Sugestao: ${p.passo}` }); } catch (e) { console.warn(e) }
+        try { new Notification('Rede Profissional', { body: `Voce nao contata ${p.nome} ha ${p.dias} dias. Sugestao: ${p.passo}` }); } catch (e) { console.warn(e) }
       });
     }
   }

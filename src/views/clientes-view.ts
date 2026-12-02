@@ -82,10 +82,10 @@ export class ClientesView extends BaseView {
             <label for="selectAllCli">Todos</label>
           </div>
           <div class="toggle-visualizacao">
-            <button id="btnListaCli" class="${this.modo === 'lista' ? 'ativo' : ''}" title="Tabela">☰ Lista</button>
-            <button id="btnGridCli" class="${this.modo === 'grid' ? 'ativo' : ''}" title="Cards">▦ Cards</button>
+            <button id="btnListaCli" class="${this.modo === 'lista' ? 'ativo' : ''}" title="Tabela"><i data-lucide="list"></i> Lista</button>
+            <button id="btnGridCli" class="${this.modo === 'grid' ? 'ativo' : ''}" title="Cards"><i data-lucide="layout-grid"></i> Cards</button>
           </div>
-          <button class="btn-gradient" id="btnNovoCliente">✚ Novo Cliente</button>
+          <button class="btn-gradient" id="btnNovoCliente"><i data-lucide="plus"></i> Novo Cliente</button>
         </div>
       </div>
       ${kpis}
@@ -106,8 +106,8 @@ export class ClientesView extends BaseView {
         <span class="bulk-info">${this.selecionados.size} cliente${this.selecionados.size === 1 ? '' : 's'} selecionado${this.selecionados.size === 1 ? '' : 's'}</span>
         <div class="bulk-buttons">
           <button class="btn-secundario" id="bulkExportCli"><i data-lucide="file-text"></i> Exportar</button>
-          <button class="btn-secundario btn-danger" id="bulkExcluirCli">🗑 Excluir</button>
-          <button class="btn-secundario" id="bulkCancelarCli">✕ Cancelar</button>
+          <button class="btn-secundario btn-danger" id="bulkExcluirCli"><i data-lucide="trash-2"></i> Excluir</button>
+          <button class="btn-secundario" id="bulkCancelarCli"><i data-lucide="x"></i> Cancelar</button>
         </div>
       </div>
     `;

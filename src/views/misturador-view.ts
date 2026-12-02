@@ -923,7 +923,7 @@ export class MisturadorView extends BaseView {
           <span>${s.q} ml · ΔE ${s.d}</span>
         </div>
         <button type="button" class="mx-mini-btn" data-mx-copiar="${i}">Copiar</button>
-        <button type="button" class="mx-mini-btn mx-mini-perigo" data-mx-remover="${i}" aria-label="Remover receita">✕</button>
+        <button type="button" class="mx-mini-btn mx-mini-perigo" data-mx-remover="${i}" aria-label="Remover receita"><i data-lucide="x"></i></button>
       </div>
     `).join('');
   }

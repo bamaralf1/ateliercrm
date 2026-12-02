@@ -23,8 +23,8 @@ export class FinanceiroView extends BaseView {
           <input type="checkbox" class="checkbox-item-fin" data-id="${t.id}" aria-label="Selecionar ${t.descricao || 'transação'}" ${this.selecionados.has(t.id) ? 'checked' : ''}>
         </td>
         <td>${sanitizarRich(t.descricao)}</td>
-        <td><span class="tag-status ${t.tipo === 'entrada' ? 'vendida' : ''}" style="background:${t.tipo === 'entrada' ? '#16a34a20' : '#dc262620'};color:${t.tipo === 'entrada' ? '#16a34a' : '#dc2626'};">${t.tipo === 'entrada' ? '<i data-lucide="dollar-sign"></i> Entrada' : '<i data-lucide="trending-down"></i> Saída'}</span></td>
-        <td style="font-weight:600;color:${t.tipo === 'entrada' ? '#16a34a' : '#dc2626'};">${t.tipo === 'entrada' ? '+' : '-'}${formatarMoeda(t.valor)}</td>
+        <td><span class="tag-status ${t.tipo === 'entrada' ? 'vendida' : ''}" style="background:${t.tipo === 'entrada' ? 'var(--ok)20' : 'var(--danger)20'};color:${t.tipo === 'entrada' ? 'var(--ok)' : 'var(--danger)'};">${t.tipo === 'entrada' ? '<i data-lucide="dollar-sign"></i> Entrada' : '<i data-lucide="trending-down"></i> Saída'}</span></td>
+        <td style="font-weight:600;color:${t.tipo === 'entrada' ? 'var(--ok)' : 'var(--danger)'};">${t.tipo === 'entrada' ? '+' : '-'}${formatarMoeda(t.valor)}</td>
         <td>${formatarData(t.data)}</td>
         <td class="acoes-linha-tabela">
           <button class="btn-icone-tabela" data-excluir-transacao="${t.id}" title="Excluir" aria-label="Excluir transação"><i data-lucide="trash-2"></i></button>
@@ -39,12 +39,13 @@ export class FinanceiroView extends BaseView {
       return { nome: cat, total, pct };
     }).sort((a, b) => b.total - a.total);
     const maxTotal = catsComTotal.length > 0 ? catsComTotal[0].total : 1;
+    const coresCat = ['var(--accent)', 'var(--lux-verdigris)', 'var(--lux-oxide)', 'var(--lux-slate)', 'var(--lux-ochre)', 'var(--lux-mauve)'];
     const catsHtml = catsComTotal.map((cat, i) => {
-      const hue = (i * 47 + 200) % 360;
+      const cor = coresCat[i % coresCat.length];
       return `
         <div class="cat-bar-linha">
           <div class="cat-bar-label"><span>${sanitizarHTML(cat.nome)}</span><span class="cat-bar-valor">${formatarMoeda(cat.total)} (${cat.pct}%)</span></div>
-          <div class="cat-bar-trilha"><div class="cat-bar-preenchimento" style="width:${Math.round(cat.total / maxTotal * 100)}%;background:hsl(${hue},55%,50%);"></div></div>
+          <div class="cat-bar-trilha"><div class="cat-bar-preenchimento" style="width:${Math.round(cat.total / maxTotal * 100)}%;background:${cor};"></div></div>
         </div>`;
     }).join('');
 
@@ -72,17 +73,17 @@ export class FinanceiroView extends BaseView {
             <input type="checkbox" id="selectAllFin" aria-label="Selecionar todas as transações" ${this.selecionados.size === transacoes.length && transacoes.length > 0 ? 'checked' : ''}>
             <label for="selectAllFin">Todos</label>
           </div>
-          <button class="btn-gradient" id="btnNovaTransacao">✚ Nova Transacao</button>
+          <button class="btn-gradient" id="btnNovaTransacao"><i data-lucide="plus"></i> Nova Transacao</button>
         </div>
       </div>
       ${this.selecionados.size > 0 ? this.renderBarraBulk() : ''}
       <div class="kpi-grid fin-kpis stagger-in">
-        <div class="kpi-card"><div class="kpi-icone"><i data-lucide="dollar-sign"></i></div><div class="kpi-conteudo"><div class="kpi-rotulo">Entradas</div><div class="kpi-valor" style="color:#16a34a;">${formatarMoeda(entradas)}</div><div class="kpi-sub">total histórico</div></div></div>
-        <div class="kpi-card"><div class="kpi-icone"><i data-lucide="trending-down"></i></div><div class="kpi-conteudo"><div class="kpi-rotulo">Saídas</div><div class="kpi-valor" style="color:#dc2626;">${formatarMoeda(saidas)}</div><div class="kpi-sub">custos e despesas</div></div></div>
-        <div class="kpi-card"><div class="kpi-icone"><i data-lucide="landmark"></i></div><div class="kpi-conteudo"><div class="kpi-rotulo">Saldo</div><div class="kpi-valor" style="color:${saldo >= 0 ? '#16a34a' : '#dc2626'};">${formatarMoeda(saldo)}</div><div class="kpi-sub">entradas − saídas</div></div></div>
-        <div class="kpi-card"><div class="kpi-icone"><i data-lucide="calendar-days"></i></div><div class="kpi-conteudo"><div class="kpi-rotulo">Mês atual</div><div class="kpi-valor" style="color:${resultadoMes >= 0 ? '#16a34a' : '#dc2626'};">${formatarMoeda(resultadoMes)}</div><div class="kpi-sub">${formatarMoeda(entradasMes)} in · ${formatarMoeda(saidasMes)} out</div></div></div>
+        <div class="kpi-card"><div class="kpi-icone"><i data-lucide="dollar-sign"></i></div><div class="kpi-conteudo"><div class="kpi-rotulo">Entradas</div><div class="kpi-valor" style="color:var(--ok);">${formatarMoeda(entradas)}</div><div class="kpi-sub">total histórico</div></div></div>
+        <div class="kpi-card"><div class="kpi-icone"><i data-lucide="trending-down"></i></div><div class="kpi-conteudo"><div class="kpi-rotulo">Saídas</div><div class="kpi-valor" style="color:var(--danger);">${formatarMoeda(saidas)}</div><div class="kpi-sub">custos e despesas</div></div></div>
+        <div class="kpi-card"><div class="kpi-icone"><i data-lucide="landmark"></i></div><div class="kpi-conteudo"><div class="kpi-rotulo">Saldo</div><div class="kpi-valor" style="color:${saldo >= 0 ? 'var(--ok)' : 'var(--danger)'};">${formatarMoeda(saldo)}</div><div class="kpi-sub">entradas − saídas</div></div></div>
+        <div class="kpi-card"><div class="kpi-icone"><i data-lucide="calendar-days"></i></div><div class="kpi-conteudo"><div class="kpi-rotulo">Mês atual</div><div class="kpi-valor" style="color:${resultadoMes >= 0 ? 'var(--ok)' : 'var(--danger)'};">${formatarMoeda(resultadoMes)}</div><div class="kpi-sub">${formatarMoeda(entradasMes)} in · ${formatarMoeda(saidasMes)} out</div></div></div>
       </div>
-      ${categorias.length ? `<div class="card" style="margin-top:12px;padding:12px 16px;"><h4 style="margin:0 0 6px;font-size:0.82rem;">Categorias</h4>${catsHtml}</div>` : ''}
+      ${categorias.length ? `<div class="card" style="margin-top:12px;padding:16px 20px;"><h4 class="cat-titulo">Categorias</h4>${catsHtml}</div>` : ''}
       <div class="catalogo-filtros" style="margin-top:12px;">
         <div class="campo-filtro busca">
           <label>Buscar</label>
@@ -118,8 +119,8 @@ export class FinanceiroView extends BaseView {
         <div class="bulk-buttons">
           <button class="btn-secundario" id="bulkExportFin"><i data-lucide="file-text"></i> Exportar</button>
           <button class="btn-secundario" id="bulkCategoriaFin"><i data-lucide="tag"></i> Categoria</button>
-          <button class="btn-secundario btn-danger" id="bulkExcluirFin">🗑 Excluir</button>
-          <button class="btn-secundario" id="bulkCancelarFin">✕ Cancelar</button>
+          <button class="btn-secundario btn-danger" id="bulkExcluirFin"><i data-lucide="trash-2"></i> Excluir</button>
+          <button class="btn-secundario" id="bulkCancelarFin"><i data-lucide="x"></i> Cancelar</button>
         </div>
       </div>
     `;
@@ -182,14 +183,14 @@ export class FinanceiroView extends BaseView {
   abrirFormTransacao(existente) {
     const e = existente || {};
     abrirModal(`
-      <h3>${e.id ? '<i data-lucide="pen"></i> Editar' : '✚ Nova'} Transacao</h3>
+      <h3>${e.id ? '<i data-lucide="pen"></i> Editar' : '<i data-lucide="plus"></i> Nova'} Transacao</h3>
       <form id="formTransacao">
         <div class="campo-form"><label>Descricao *</label><input type="text" id="transDescricao" value="${sanitizarHTML(e.descricao || '')}" required aria-label="Descrição" style="padding:8px;border:1px solid var(--border);border-radius:6px;font-size:0.85rem;width:100%;background:var(--bg);color:var(--text);"></div>
         <div class="campo-form" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
           <div><label>Tipo *</label>
             <select id="transTipo" aria-label="Tipo" style="padding:8px;border:1px solid var(--border);border-radius:6px;font-size:0.85rem;width:100%;background:var(--bg);color:var(--text);">
-              <option value="entrada" ${e.tipo === 'entrada' || !e.tipo ? 'selected' : ''}><i data-lucide="dollar-sign"></i> Entrada</option>
-              <option value="saida" ${e.tipo === 'saida' ? 'selected' : ''}>💸 Saida</option>
+              <option value="entrada" ${e.tipo === 'entrada' || !e.tipo ? 'selected' : ''}>Entrada</option>
+              <option value="saida" ${e.tipo === 'saida' ? 'selected' : ''}>Saída</option>
             </select>
           </div>
           <div><label>Valor (R$) *</label><input type="number" id="transValor" value="${e.valor || ''}" min="0" step="0.01" required aria-label="Valor" style="padding:8px;border:1px solid var(--border);border-radius:6px;font-size:0.85rem;width:100%;background:var(--bg);color:var(--text);"></div>

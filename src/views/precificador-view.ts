@@ -2,7 +2,7 @@ const ORC_STATUS = [
   { status: 'rascunho', rotulo: 'Rascunho', cor: '#6b7280' },
   { status: 'enviado', rotulo: 'Enviado', cor: '#3b82f6' },
   { status: 'aprovado', rotulo: 'Aprovado', cor: '#16a34a' },
-  { status: 'recusado', rotulo: 'Recusado', cor: '#dc2626' }
+  { status: 'recusado', rotulo: 'Recusado', cor: 'var(--danger)' }
 ];
 
 export class PrecificadorView extends BaseView {
@@ -91,7 +91,7 @@ export class PrecificadorView extends BaseView {
                 `<option value="${m}" ${this.moeda === m ? 'selected' : ''}>${m}</option>`
               ).join('')}
             </select>
-            <button class="btn-miniatura" id="btnEditarTaxas" title="Editar taxas de câmbio" aria-label="Editar taxas de câmbio">💱</button>
+            <button class="btn-miniatura" id="btnEditarTaxas" title="Editar taxas de câmbio" aria-label="Editar taxas de câmbio"><i data-lucide="refresh-cw"></i></button>
           </div>
           <button class="btn-secundario" id="btnAbrirRegras"><i data-lucide="clipboard"></i> Regras de Precificação</button>
           <button class="btn-secundario" id="btnAbrirTecnicas"><i data-lucide="swatch-book"></i> Custos por Técnica</button>
@@ -100,19 +100,19 @@ export class PrecificadorView extends BaseView {
         </div>
 
         <div class="prec-tabs" id="precTabs" role="tablist">
-          ${tabBtn('calcular', '🧮 Calcular')}
-          ${tabBtn('orcamentos', '🗂️ Orçamentos', this.orcamentos.length)}
-          ${tabBtn('regras', '📋 Regras', this.regras.length)}
-          ${tabBtn('inteligencia', '🤖 Inteligência')}
+          ${tabBtn('calcular', '<i data-lucide="calculator"></i> Calcular')}
+          ${tabBtn('orcamentos', '<i data-lucide="folder-open"></i> Orçamentos', this.orcamentos.length)}
+          ${tabBtn('regras', '<i data-lucide="clipboard-list"></i> Regras', this.regras.length)}
+          ${tabBtn('inteligencia', '<i data-lucide="brain-circuit"></i> Inteligência')}
         </div>
 
         <div class="prec-painel" id="precPainel${tabMap.calcular}"${visibilidade('calcular')}>
           <div class="card">
             <div class="taxas-chips" id="taxasChips">${this.renderTaxasChips()}</div>
-            <h3>🧮 Calculadora de Preço <span class="badge">Orçamento</span></h3>
+            <h3><i data-lucide="calculator"></i> Calculadora de Preço <span class="badge">Orçamento</span></h3>
             <div class="calc-grid">
             <div class="campo-calc" style="grid-column:1/-1">
-              <label>🖼️ Obra / peça <span class="texto-ajuda">(nome do orçamento)</span></label>
+              <label><i data-lucide="images"></i> Obra / peça <span class="texto-ajuda">(nome do orçamento)</span></label>
               <input type="text" id="calcNome" placeholder="Ex.: Pintura acrílica sobre tela — Série Horizonte" value="${this.calc.nome || ''}">
             </div>
             <div class="campo-calc">
@@ -120,7 +120,7 @@ export class PrecificadorView extends BaseView {
               <select id="calcCliente" aria-label="Cliente"><option value="">— Cliente avulso —</option>${opcoesClientes}</select>
             </div>
             <div class="campo-calc">
-              <label>🎨 Técnica</label>
+              <label><i data-lucide="palette"></i> Técnica</label>
               <select id="calcTecnica" aria-label="Técnica">${opcoesTecnica}</select>
             </div>
             <div class="campo-calc">
@@ -128,15 +128,15 @@ export class PrecificadorView extends BaseView {
               <input type="number" id="calcMateriais" aria-label="Custo materiais" value="${this.calc.materiais}" min="0" step="0.1">
             </div>
             <div class="campo-calc">
-              <label>⏱ Horas trabalhadas</label>
+              <label><i data-lucide="clock"></i> Horas trabalhadas</label>
               <input type="number" id="calcHoras" aria-label="Horas trabalhadas" value="${this.calc.horas}" min="0" step="0.5">
             </div>
             <div class="campo-calc">
-              <label>🙵 Valor hora (${this.moeda})</label>
+              <label><i data-lucide="timer"></i> Valor hora (${this.moeda})</label>
               <input type="number" id="calcValorHora" aria-label="Valor hora" value="${this.calc.valorHora}" min="0" step="1">
             </div>
             <div class="campo-calc">
-              <label>📐 Dimensões (cm)</label>
+              <label><i data-lucide="ruler"></i> Dimensões (cm)</label>
               <div class="calc-dims">
                 <input type="number" id="calcLargura" aria-label="Largura" value="${this.calc.largura}" min="0" placeholder="Larg.">
                 <span>×</span>
@@ -154,15 +154,15 @@ export class PrecificadorView extends BaseView {
               </div>
             </div>
             <div class="campo-calc">
-              <label>⚡ Multiplicador <span class="texto-ajuda">(experiência/marca)</span></label>
+              <label><i data-lucide="zap"></i> Multiplicador <span class="texto-ajuda">(experiência/marca)</span></label>
               <input type="number" id="calcMultiplicador" aria-label="Multiplicador" value="${this.calc.multiplicador}" min="1" step="0.1">
             </div>
             <div class="campo-calc">
-              <label>🏛️ Comissão de galeria (%)</label>
+              <label><i data-lucide="landmark"></i> Comissão de galeria (%)</label>
               <input type="number" id="calcComissao" aria-label="Comissão de galeria" value="${this.calc.comissaoGaleria}" min="0" max="90" step="1" title="Percentual repassado à galeria. Mostra preço ateliê vs. preço galeria.">
             </div>
             <div class="campo-calc">
-              <label>🔢 Arredondamento</label>
+              <label><i data-lucide="hash"></i> Arredondamento</label>
               <select id="calcArredondamento" aria-label="Arredondamento">
                 <option value="0" ${this.calc.arredondamento === 0 ? 'selected' : ''}>Sem arredondamento</option>
                 <option value="50" ${this.calc.arredondamento === 50 ? 'selected' : ''}>Múltiplos de 50</option>
@@ -185,9 +185,9 @@ export class PrecificadorView extends BaseView {
 
           <div class="orcamento-acoes">
             <select id="selTemplateProposta" class="orc-status-select" aria-label="Template da proposta PDF" title="Template da proposta PDF">
-              <option value="classico" ${(this.config.templateProposta || 'classico') === 'classico' ? 'selected' : ''}>📜 Clássico serifado</option>
-              <option value="moderno" ${this.config.templateProposta === 'moderno' ? 'selected' : ''}>🎨 Moderno</option>
-              <option value="minimalista" ${this.config.templateProposta === 'minimalista' ? 'selected' : ''}>◽ Minimalista</option>
+              <option value="classico" ${(this.config.templateProposta || 'classico') === 'classico' ? 'selected' : ''}>Clássico serifado</option>
+              <option value="moderno" ${this.config.templateProposta === 'moderno' ? 'selected' : ''}>Moderno</option>
+              <option value="minimalista" ${this.config.templateProposta === 'minimalista' ? 'selected' : ''}>Minimalista</option>
             </select>
             <button class="btn-secundario" id="btnCopiarPreco"><i data-lucide="copy"></i> Copiar</button>
             <button class="btn-primario" id="btnSalvarOrcamento"><i data-lucide="save"></i> Salvar Orçamento</button>
@@ -203,7 +203,7 @@ export class PrecificadorView extends BaseView {
 
         <div class="prec-painel" id="precPainelRegras"${visibilidade('regras')}>
           <div class="card card-full">
-            <h3>📋 Regras de Precificação</h3>
+            <h3><i data-lucide="clipboard-list"></i> Regras de Precificação</h3>
             <p class="texto-ajuda" style="margin-top:-4px;margin-bottom:10px;">Regras automáticas: técnica + dimensão → preço sugerido. Use "qualquer" para técnica. Atalho: <kbd>Ctrl</kbd>+<kbd>Enter</kbd> salva orçamento, <kbd>Enter</kbd> recalcula.</p>
             ${this.renderRegrasPanel()}
           </div>
@@ -211,7 +211,7 @@ export class PrecificadorView extends BaseView {
 
         <div class="prec-painel" id="precPainelInteligencia"${visibilidade('inteligencia')}>
           <div class="card">
-            <h3>🤖 Inteligência de Mercado</h3>
+            <h3><i data-lucide="brain-circuit"></i> Inteligência de Mercado</h3>
             <div id="sugestaoInteligente">${this.renderSugestaoInteligente()}</div>
             <div id="faixaNegociacao">${this.renderFaixaNegociacao()}</div>
           </div>
@@ -264,8 +264,8 @@ export class PrecificadorView extends BaseView {
               <span class="texto-ajuda">${r.tecnica || 'qualquer'} · ${r.larguraMin}–${r.larguraMax}×${r.alturaMin}–${r.alturaMax}cm · ×${r.multiplicador} · base ${this.fmt(r.precoBase)}</span>
             </div>
             <div class="regra-acoes">
-              <button class="btn-miniatura btn-aplicar-regra" data-idx="${i}">▶ Aplicar</button>
-              <button class="btn-miniatura btn-remover-regra" data-idx="${i}" style="color:#dc2626;" aria-label="Remover regra"><i data-lucide="x" aria-hidden="true"></i></button>
+              <button class="btn-miniatura btn-aplicar-regra" data-idx="${i}"><i data-lucide="play" aria-hidden="true"></i> Aplicar</button>
+              <button class="btn-miniatura btn-remover-regra" data-idx="${i}" style="color:var(--danger);" aria-label="Remover regra"><i data-lucide="x" aria-hidden="true"></i></button>
             </div>
           </div>
         `).join('')}
@@ -296,7 +296,7 @@ export class PrecificadorView extends BaseView {
         <button class="btn-primario" id="btnAdicionarRegra" style="grid-column:1/-1;">+ Adicionar Regra</button>
       </div>
       <div style="margin-top:12px;">
-        <button class="btn-secundario" id="btnAplicarRegrasTodas">▶ Aplicar todas as regras em obras sem preço</button>
+        <button class="btn-secundario" id="btnAplicarRegrasTodas"><i data-lucide="play"></i> Aplicar todas as regras em obras sem preço</button>
       </div>
     `;
   }
@@ -321,12 +321,12 @@ export class PrecificadorView extends BaseView {
   renderOrcamentos() {
     const lista = this.orcamentos;
     const corpo = lista.length === 0
-      ? `<div class="estado-vazio"><div class="icone-vazio">🧾</div><p>Nenhum orçamento salvo ainda. Preencha a calculadora e clique em <strong>Salvar Orçamento</strong>.</p></div>`
+      ? `<div class="estado-vazio"><div class="icone-vazio"><i data-lucide="receipt"></i></div><p>Nenhum orçamento salvo ainda. Preencha a calculadora e clique em <strong>Salvar Orçamento</strong>.</p></div>`
       : (this.modoOrcamentos === 'lista' ? this.renderOrcamentosLista(lista) : this.renderOrcamentosKanban(lista));
     return `
       <div class="card card-full" id="orcamentosContainer">
         <div class="orc-toolbar">
-          <h3>🗂️ Orçamentos Salvos <span class="badge">${lista.length}</span></h3>
+          <h3><i data-lucide="folder-open"></i> Orçamentos Salvos <span class="badge">${lista.length}</span></h3>
           <div class="toggle-visualizacao">
             <button id="btnKanbanOrc" class="${this.modoOrcamentos === 'kanban' ? 'ativo' : ''}" aria-label="Visualizar como kanban"><i data-lucide="columns-2"></i> Kanban</button>
             <button id="btnListaOrc" class="${this.modoOrcamentos === 'lista' ? 'ativo' : ''}" aria-label="Visualizar como lista"><i data-lucide="list"></i> Lista</button>
@@ -428,7 +428,7 @@ export class PrecificadorView extends BaseView {
   _kanbanCardHtml(o) {
     const dims = [o.largura, o.altura, o.profundidade].filter(Boolean).join('×');
     const outrosStatus = ORC_STATUS.filter(s => s.status !== (o.status || 'rascunho'));
-    const convertido = o.convertidoEm ? `<span class="orc-convertido" title="Convertido em venda em ${formatarData(o.convertidoEm)}">✓ Vendido</span>` : '';
+    const convertido = o.convertidoEm ? `<span class="orc-convertido" title="Convertido em venda em ${formatarData(o.convertidoEm)}"><i data-lucide="check" aria-hidden="true"></i> Vendido</span>` : '';
     const statusRotulos = { rascunho: 'Rascunho', enviado: 'Enviado', aprovado: 'Aprovado', recusado: 'Recusado' };
     return `
       <div class="kanban-card" draggable="true" data-id="${o.id}" data-status="${o.status || 'rascunho'}">
@@ -443,13 +443,13 @@ export class PrecificadorView extends BaseView {
         </div>
         <div class="kanban-card-acoes">
           <button class="btn-miniatura btn-orc-carregar" data-id="${o.id}" title="Carregar na calculadora" aria-label="Carregar na calculadora"><i data-lucide="pencil" aria-hidden="true"></i></button>
-          <button class="btn-miniatura btn-orc-pdf" data-id="${o.id}" title="Exportar proposta PDF" aria-label="Exportar proposta PDF">📄</button>
-          <button class="btn-miniatura btn-orc-encomenda" data-id="${o.id}" title="Criar encomenda" aria-label="Criar encomenda">📦</button>
-          ${o.status === 'aprovado' && !o.convertidoEm ? `<button class="btn-miniatura btn-orc-venda" data-id="${o.id}" title="Aprovar e registrar venda" aria-label="Registrar venda">💰</button>` : ''}
+          <button class="btn-miniatura btn-orc-pdf" data-id="${o.id}" title="Exportar proposta PDF" aria-label="Exportar proposta PDF"><i data-lucide="file-text" aria-hidden="true"></i></button>
+          <button class="btn-miniatura btn-orc-encomenda" data-id="${o.id}" title="Criar encomenda" aria-label="Criar encomenda"><i data-lucide="package" aria-hidden="true"></i></button>
+          ${o.status === 'aprovado' && !o.convertidoEm ? `<button class="btn-miniatura btn-orc-venda" data-id="${o.id}" title="Aprovar e registrar venda" aria-label="Registrar venda"><i data-lucide="banknote" aria-hidden="true"></i></button>` : ''}
           <button class="kanban-mobile-menu-btn" data-id="${o.id}" title="Mover etapa / excluir" aria-label="Mais ações"><i data-lucide="ellipsis-vertical"></i></button>
           <div class="kanban-mobile-dropdown" data-id="${o.id}">
             ${outrosStatus.map(s => `<button class="kanban-mover-btn" data-id="${o.id}" data-status="${s.status}"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${s.cor};margin-right:6px;"></span>${s.rotulo}</button>`).join('')}
-            <button class="kanban-mover-btn btn-orc-excluir" data-id="${o.id}" style="color:#dc2626;">✕ Excluir</button>
+            <button class="kanban-mover-btn btn-orc-excluir" data-id="${o.id}" style="color:var(--danger);"><i data-lucide="trash-2" aria-hidden="true"></i> Excluir</button>
           </div>
         </div>
       </div>
@@ -465,7 +465,7 @@ export class PrecificadorView extends BaseView {
           return `
           <div class="orcamento-item" data-id="${o.id}">
             <div class="orc-ident">
-              <div class="orc-nome">${sanitizarHTML(o.nome || 'Orçamento sem nome')} <span class="orc-status st-${o.status || 'rascunho'}">${statusRotulos[o.status] || 'Rascunho'}</span>${o.convertidoEm ? ' <span class="orc-convertido">✓ Vendido</span>' : ''}</div>
+              <div class="orc-nome">${sanitizarHTML(o.nome || 'Orçamento sem nome')} <span class="orc-status st-${o.status || 'rascunho'}">${statusRotulos[o.status] || 'Rascunho'}</span>${o.convertidoEm ? ' <span class="orc-convertido"><i data-lucide="check" aria-hidden="true"></i> Vendido</span>' : ''}</div>
               <div class="orc-meta">${o.numero ? sanitizarHTML(o.numero) + ' · ' : ''}${sanitizarHTML(o.clienteNome || 'Cliente avulso')}${o.tecnica ? ' · ' + sanitizarHTML(capitalizarTexto(o.tecnica)) : ''}${dims ? ' · ' + dims + 'cm' : ''} · ${formatarData(o.data || o.criadoEm)}${o.validadeData ? ' · válido até ' + formatarData(o.validadeData) : ''}</div>
             </div>
             <div class="orc-preco">${this.fmt(o.preco, o.moeda || this.moeda)}</div>
@@ -473,11 +473,11 @@ export class PrecificadorView extends BaseView {
               <select class="orc-status-select" data-acao="status" aria-label="Alterar status do orçamento">
                 ${Object.keys(statusRotulos).map(s => `<option value="${s}" ${(o.status || 'rascunho') === s ? 'selected' : ''}>${statusRotulos[s]}</option>`).join('')}
               </select>
-              <button class="btn-miniatura btn-orc-carregar" data-id="${o.id}" title="Carregar na calculadora" aria-label="Carregar na calculadora">✎ Carregar</button>
-              <button class="btn-miniatura btn-orc-pdf" data-id="${o.id}" title="Exportar proposta PDF" aria-label="Exportar proposta PDF">📄</button>
-              <button class="btn-miniatura btn-orc-encomenda" data-id="${o.id}" title="Criar encomenda" aria-label="Criar encomenda">📦</button>
-              ${o.status === 'aprovado' && !o.convertidoEm ? `<button class="btn-miniatura btn-orc-venda" data-id="${o.id}" title="Aprovar e registrar venda" aria-label="Registrar venda">💰 Venda</button>` : ''}
-              <button class="btn-miniatura btn-orc-excluir" data-id="${o.id}" style="color:#dc2626;" title="Excluir orçamento" aria-label="Excluir orçamento"><i data-lucide="x" aria-hidden="true"></i></button>
+              <button class="btn-miniatura btn-orc-carregar" data-id="${o.id}" title="Carregar na calculadora" aria-label="Carregar na calculadora"><i data-lucide="pencil" aria-hidden="true"></i> Carregar</button>
+              <button class="btn-miniatura btn-orc-pdf" data-id="${o.id}" title="Exportar proposta PDF" aria-label="Exportar proposta PDF"><i data-lucide="file-text" aria-hidden="true"></i></button>
+              <button class="btn-miniatura btn-orc-encomenda" data-id="${o.id}" title="Criar encomenda" aria-label="Criar encomenda"><i data-lucide="package" aria-hidden="true"></i></button>
+              ${o.status === 'aprovado' && !o.convertidoEm ? `<button class="btn-miniatura btn-orc-venda" data-id="${o.id}" title="Aprovar e registrar venda" aria-label="Registrar venda"><i data-lucide="banknote" aria-hidden="true"></i> Venda</button>` : ''}
+              <button class="btn-miniatura btn-orc-excluir" data-id="${o.id}" style="color:var(--danger);" title="Excluir orçamento" aria-label="Excluir orçamento"><i data-lucide="x" aria-hidden="true"></i></button>
             </div>
           </div>`;
         }).join('')}
@@ -594,7 +594,7 @@ export class PrecificadorView extends BaseView {
       return `
         <div class="sugestao-card sugestao-fraca">
           <div class="sugestao-header">
-            <span class="sugestao-titulo">🤖 Sugestão Inteligente</span>
+            <span class="sugestao-titulo"><i data-lucide="sparkles"></i> Sugestão Inteligente</span>
             <span class="sugestao-confianca">Confiança <strong>baixa</strong></span>
           </div>
           <div class="sugestao-veredicto sv-baixo">Dados insuficientes: cadastre mais obras${c.tecnica ? ` de ${c.tecnica}` : ''} no catálogo para comparar seu preço com o mercado.</div>
@@ -609,27 +609,27 @@ export class PrecificadorView extends BaseView {
     const pct = media > 0 ? ((sugerido - media) / media) * 100 : 0;
     const dispersao = media > 0 ? (max - min) / media : 1;
     const confianca = Math.round(Math.max(10, Math.min(98, 100 - Math.abs(pct) * 1.5 - dispersao * 40 - Math.max(0, 5 - similares.length) * 7)));
-let classe, seta = '✓', recomendacao, dirTexto = 'do mercado';
+let classe, seta = 'check', recomendacao, dirTexto = 'do mercado';
     if (Math.abs(pct) < 8) {
       classe = 'sv-ok';
       dirTexto = 'da média';
       recomendacao = `Alinhado ao mercado da ${c.tecnica ? `técnica ${c.tecnica}` : 'sua área'}. Preço competitivo — pode negociar com segurança na faixa abaixo.`;
     } else if (pct > 0) {
-      classe = 'sv-alto'; seta = '↑'; dirTexto = 'acima';
+      classe = 'sv-alto'; seta = 'trending-up'; dirTexto = 'acima';
       recomendacao = `Seu preço está ${Math.abs(pct).toFixed(0)}% acima da média do mercado${c.tecnica ? ` da ${c.tecnica}` : ''} (${this.fmt(Math.round(media))}). Justifique com curadoria, histórico ou série exclusiva — ou considere ajustar.`;
     } else {
-      classe = 'sv-baixo'; seta = '↓'; dirTexto = 'abaixo';
+      classe = 'sv-baixo'; seta = 'trending-down'; dirTexto = 'abaixo';
       recomendacao = `Seu preço está ${Math.abs(pct).toFixed(0)}% abaixo da média do mercado${c.tecnica ? ` da ${c.tecnica}` : ''} (${this.fmt(Math.round(media))}). Há espaço para valorizar sua obra.`;
     }
     return `
       <div class="sugestao-card">
         <div class="sugestao-header">
-          <span class="sugestao-titulo">🤖 Sugestão Inteligente</span>
+          <span class="sugestao-titulo"><i data-lucide="sparkles"></i> Sugestão Inteligente</span>
           <span class="sugestao-confianca">Confiança <strong>${confianca}%</strong></span>
         </div>
         <div class="confianca-bar"><div class="confianca-fill" style="width:${confianca}%"></div></div>
         <div class="sugestao-veredicto ${classe}">
-          <span class="sv-icone">${seta}</span>
+          <span class="sv-icone"><i data-lucide="${seta}"></i></span>
           <span>${recomendacao}</span>
         </div>
         <div class="sugestao-niveis">
@@ -654,7 +654,7 @@ let classe, seta = '✓', recomendacao, dirTexto = 'do mercado';
     const ideal = Math.round(preco * (1 + pctIdeal / 100));
     return `
       <div class="negoc-wrapper">
-        <div class="negoc-titulo">⚖️ Faixa de Negociação</div>
+        <div class="negoc-titulo"><i data-lucide="scale"></i> Faixa de Negociação</div>
         <div class="negoc-grid">
           <div class="negoc-card negoc-min"><div class="negoc-rotulo">Mínimo aceitável</div><div class="negoc-valor">${this.fmt(min)}</div><div class="negoc-pct">${pctMin >= 0 ? '+' : ''}${pctMin}% do ateliê</div></div>
           <div class="negoc-card negoc-meta"><div class="negoc-rotulo">Meta</div><div class="negoc-valor">${this.fmt(meta)}</div><div class="negoc-pct">${pctMeta >= 0 ? '+' : ''}${pctMeta}% do ateliê</div></div>
@@ -756,7 +756,7 @@ let classe, seta = '✓', recomendacao, dirTexto = 'do mercado';
 
     return `
       <div class="card card-full">
-        <h3>🤖 Precisão (ML) — Sugestão vs. Realidade</h3>
+        <h3><i data-lucide="brain-circuit"></i> Precisão (ML) — Sugestão vs. Realidade</h3>
         <div class="ml-precisao-grid">
           <div class="ml-precisao-card ${hitRate >= 70 ? 'ml-bom' : hitRate >= 40 ? 'ml-medio' : 'ml-ruim'}">
             <div class="ml-numero">${hitRate.toFixed(0)}%</div>
@@ -802,7 +802,7 @@ let classe, seta = '✓', recomendacao, dirTexto = 'do mercado';
 
     return `
       <div class="card card-full">
-        <h3>🔮 Projeção de Valorização</h3>
+        <h3><i data-lucide="trending-up"></i> Projeção de Valorização</h3>
         <div style="margin-bottom:12px;">
           <select id="selProjecaoObra" style="padding:6px 10px;border:1px solid var(--border);border-radius:6px;font-size:0.85rem;">${selOpts}</select>
         </div>
@@ -869,7 +869,7 @@ let classe, seta = '✓', recomendacao, dirTexto = 'do mercado';
             <div class="proj-numero">${this.fmt(p.projetado)}</div>
             <div class="proj-rotulo">Em ${p.anos} ano${p.anos > 1 ? 's' : ''}</div>
             <div class="proj-apreciacao ${p.aprecAnual > 0 ? 'proj-positiva' : 'proj-negativa'}">
-              ${p.aprecAnual > 0 ? '<i data-lucide="chart-line"></i>' : '📉'} ${p.aprecAnual.toFixed(1)}% a.a.
+              ${p.aprecAnual > 0 ? '<i data-lucide="chart-line"></i>' : '<i data-lucide="trending-down"></i>'} ${p.aprecAnual.toFixed(1)}% a.a.
             </div>
           </div>
         `).join('')}
@@ -887,7 +887,7 @@ let classe, seta = '✓', recomendacao, dirTexto = 'do mercado';
     return `
       <div class="widget-config-overlay" id="taxasOverlay" style="display:none">
         <div class="widget-config-modal" style="max-width:400px;">
-          <h3>💱 Taxas de Câmbio</h3>
+          <h3><i data-lucide="arrow-right-left"></i> Taxas de Câmbio</h3>
           <p class="texto-ajuda">Valor de 1 ${this.moeda} em cada moeda. Deixe 1 para a moeda padrão.</p>
           <div class="taxas-form">
             ${['USD','EUR','GBP'].map(m => `
@@ -992,7 +992,7 @@ let classe, seta = '✓', recomendacao, dirTexto = 'do mercado';
         </svg>
         <div style="font-size:0.7rem;color:var(--text-muted);margin-top:4px;display:flex;gap:12px;justify-content:center;">
           <span>━ <span style="color:var(--accent)">Evolução</span></span>
-          <span>● <span style="color:#10b981">Vendido</span></span>
+          <span>● <span style="color:var(--ok)">Vendido</span></span>
         </div>
       </div>
     `;
@@ -1063,10 +1063,10 @@ let classe, seta = '✓', recomendacao, dirTexto = 'do mercado';
       <div class="analise-grid" style="margin-bottom:16px;">
         <div class="analise-card"><div class="analise-valor">${this.fmt(precoMedio)}</div><div class="analise-rotulo"><i data-lucide="dollar-sign"></i> Preço médio</div></div>
         <div class="analise-card"><div class="analise-valor">${this.fmt(valorTotal)}</div><div class="analise-rotulo"><i data-lucide="package"></i> Valor total do portfólio</div></div>
-        <div class="analise-card"><div class="analise-valor">${precos.length}</div><div class="analise-rotulo">🗃️ Obras precificadas</div></div>
-        <div class="analise-card"><div class="analise-valor">${this.fmt(menorPreco)} — ${this.fmt(maiorPreco)}</div><div class="analise-rotulo">📐 Faixa de preços</div></div>
-        <div class="analise-card"><div class="analise-valor">${tempoMedio !== null ? tempoMedio + ' dias' : '—'}</div><div class="analise-rotulo">⏱ Tempo médio p/ vender</div></div>
-        <div class="analise-card"><div class="analise-valor">${subprecificadas.length}</div><div class="analise-rotulo">⚡ Possivelmente subprecificadas</div></div>
+        <div class="analise-card"><div class="analise-valor">${precos.length}</div><div class="analise-rotulo"><i data-lucide="archive"></i> Obras precificadas</div></div>
+        <div class="analise-card"><div class="analise-valor">${this.fmt(menorPreco)} — ${this.fmt(maiorPreco)}</div><div class="analise-rotulo"><i data-lucide="ruler"></i> Faixa de preços</div></div>
+        <div class="analise-card"><div class="analise-valor">${tempoMedio !== null ? tempoMedio + ' dias' : '—'}</div><div class="analise-rotulo"><i data-lucide="clock"></i> Tempo médio p/ vender</div></div>
+        <div class="analise-card"><div class="analise-valor">${subprecificadas.length}</div><div class="analise-rotulo"><i data-lucide="zap"></i> Possivelmente subprecificadas</div></div>
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
         <div>
@@ -1084,7 +1084,7 @@ let classe, seta = '✓', recomendacao, dirTexto = 'do mercado';
       </div>
       ${subprecificadas.length > 0 ? `
       <div style="margin-top:16px;">
-        <h4 style="margin:0 0 8px;font-size:0.85rem;color:#92400e;">⚡ Obras que podem estar subprecificadas</h4>
+        <h4 style="margin:0 0 8px;font-size:0.85rem;color:var(--warn);"><i data-lucide="zap"></i> Obras que podem estar subprecificadas</h4>
         <ul class="sub-list">
           ${subprecificadas.map(o => {
             const area = o.dimensoes.largura * o.dimensoes.altura;
@@ -1144,7 +1144,7 @@ let classe, seta = '✓', recomendacao, dirTexto = 'do mercado';
     const obrasNecessarias = precoMedio > 0 ? Math.ceil(falta / precoMedio) : 0;
     const sugestao = falta > 0 && precoMedio > 0
       ? `Você precisa vender <strong>${obrasNecessarias} obra${obrasNecessarias > 1 ? 's' : ''}</strong> de ~${this.fmt(Math.round(precoMedio))} para atingir a meta mensal.`
-      : 'Meta mensal já atingida! 🎉';
+      : 'Meta mensal já atingida.';
 
     const circM = this.circuloProgresso(pctMes, `${pctMes}%`, 'do mês');
     const circA = this.circuloProgresso(pctAno, `${pctAno}%`, 'do ano');
@@ -1176,7 +1176,7 @@ let classe, seta = '✓', recomendacao, dirTexto = 'do mercado';
             <input type="number" id="metaAnualInput" value="${metaAnual}" min="0" step="1000" aria-label="Meta anual">
             <button class="btn-secundario" id="btnSalvarMetaAnual">Salvar</button>
           </div>
-          <div class="meta-projecao">📆 ${diasRestantes} dias restantes no mês</div>
+          <div class="meta-projecao"><i data-lucide="calendar-days"></i> ${diasRestantes} dias restantes no mês</div>
         </div>
       </div>
     `;

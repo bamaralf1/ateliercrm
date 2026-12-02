@@ -105,7 +105,7 @@ export class VendasView extends BaseView {
             <input type="checkbox" id="selectAllVend" aria-label="Selecionar todos" ${this.selecionados.size === vendas.length && vendas.length > 0 ? 'checked' : ''}>
             <label for="selectAllVend">Todos</label>
           </div>
-          <button class="btn-gradient" id="btnNovaVenda">✚ Nova Venda</button>
+          <button class="btn-gradient" id="btnNovaVenda"><i data-lucide="plus"></i> Nova Venda</button>
         </div>
       </div>
       ${kpis}
@@ -115,7 +115,7 @@ export class VendasView extends BaseView {
         <span class="bulk-info">${this.selecionados.size} venda${this.selecionados.size === 1 ? '' : 's'} selecionada${this.selecionados.size === 1 ? '' : 's'}</span>
         <div class="bulk-buttons">
           <button class="btn-secundario" id="bulkExportVend"><i data-lucide="file-text"></i> Exportar</button>
-          <button class="btn-secundario btn-danger" id="bulkCancelarVend">✕ Cancelar</button>
+          <button class="btn-secundario btn-danger" id="bulkCancelarVend"><i data-lucide="x"></i> Cancelar</button>
         </div>
       </div>` : ''}
       <div class="catalogo-filtros">

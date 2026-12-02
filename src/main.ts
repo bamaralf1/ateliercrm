@@ -484,6 +484,15 @@ if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js').
 // Init
 themeEngine.inicializar();
 inicializarChartDefaults();
+
+// Trocar de sala deve repintar o que está na parede: canvases (Chart.js)
+// guardam a paleta do tema em que nasceram.
+document.getElementById('seletorTema')?.addEventListener('change', () => {
+  requestAnimationFrame(() => {
+    if (router && router._inicializado && router.viewAtual) router.navegar(router.viewAtual);
+  });
+});
+
 router.inicializar();
 inicializarIconesLucide();
 registrarAtalhosTeclado();

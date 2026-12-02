@@ -337,7 +337,7 @@ export class DiarioView extends BaseView {
       <div class="proc-worksel">
         <select id="selObraProcesso">${opcoes}</select>
         <button class="btn-primario" id="btnNovaEtapa" style="font-size:0.75rem;padding:5px 12px;margin-left:8px;" ${!obraId ? 'disabled' : ''}><i data-lucide="plus"></i> Nova Etapa</button>
-        ${obraId ? `<button class="btn-secundario" id="btnExportarProcessoPDF" style="font-size:0.75rem;padding:5px 12px;margin-left:4px;">📤 Exportar Making Of PDF</button>` : ''}
+        ${obraId ? `<button class="btn-secundario" id="btnExportarProcessoPDF" style="font-size:0.75rem;padding:5px 12px;margin-left:4px;"><i data-lucide="upload"></i> Exportar Making Of PDF</button>` : ''}
       </div>
       ${!obraId ? '<p style="color:var(--text-muted);font-size:0.85rem;">Selecione uma obra para ver o processo criativo documentado.</p>' : ''}
       ${obraId ? (() => {
@@ -375,7 +375,7 @@ export class DiarioView extends BaseView {
           <div style="margin-top:6px;font-size:0.78rem;color:var(--text-muted);">${etapas.length} etapa(s) documentada(s) · ${etapas.filter(e => !this.etapasPadrao.includes(e.titulo)).length} personalizada(s)</div>
         </div>`;
       })() : ''}
-      ${obraId && etapas.length === 0 ? `<div style="text-align:center;padding:30px;color:var(--text-muted);"><p style="font-size:1.2rem;">📉</p><p>Nenhuma etapa documentada para esta obra ainda.<br>Clique em "Nova Etapa" para iniciar a linha do tempo do processo criativo.</p></div>` : ''}
+      ${obraId && etapas.length === 0 ? `<div style="text-align:center;padding:30px;color:var(--text-muted);"><p style="font-size:1.2rem;"><i data-lucide="clapperboard"></i></p><p>Nenhuma etapa documentada para esta obra ainda.<br>Clique em "Nova Etapa" para iniciar a linha do tempo do processo criativo.</p></div>` : ''}
       ${obraId && etapas.length > 0 ? `
         <div class="proc-timeline">
           ${etapas.sort((a, b) => new Date(a.data || 0) - new Date(b.data || 0)).map((et, i) => `
@@ -385,7 +385,7 @@ export class DiarioView extends BaseView {
               <div class="ps-desc">${sanitizarHTML(et.descricao || '')}</div>
               ${et.notasTecnicas ? `<div class="ps-notas"><i data-lucide="pencil"></i> ${sanitizarHTML(et.notasTecnicas)}</div>` : ''}
               ${et.foto ? `<div class="ps-foto"><img src="${et.foto}" onclick="window.open('${et.foto}')"></div>` : ''}
-              ${et.videoLink ? `<div class="ps-video">📉 <a href="${et.videoLink}" target="_blank">Ver vídeo time-lapse</a></div>` : ''}
+              ${et.videoLink ? `<div class="ps-video"><i data-lucide="video"></i> <a href="${et.videoLink}" target="_blank">Ver vídeo time-lapse</a></div>` : ''}
               <div class="diario-acoes">
                 <button data-acao="editarEtapa" data-id="${et.id}"><i data-lucide="pen"></i> Editar</button>
                 <button data-acao="excluirEtapa" data-id="${et.id}" style="color:#dc2626;" aria-label="Excluir etapa"><i data-lucide="trash-2"></i></button>
@@ -497,7 +497,7 @@ export class DiarioView extends BaseView {
           <div class="stats-sub">dias em média (${Object.keys(mediasObra).length} técnicas)</div>
         </div>
         <div class="stats-card" style="grid-column:1/-1;">
-          <h4>📆 Horas por Mês</h4>
+          <h4><i data-lucide="calendar-days"></i> Horas por Mês</h4>
           <svg class="stats-svg" viewBox="0 0 ${svgW} ${svgH}">${barras}</svg>
         </div>
         ${tecArray.length > 0 ? `
@@ -513,7 +513,7 @@ export class DiarioView extends BaseView {
           `).join('')}
         </div>` : ''}
         <div class="stats-card">
-          <h4>🤩 Dias de Maior Criatividade</h4>
+          <h4><i data-lucide="sparkles"></i> Dias de Maior Criatividade</h4>
           ${topDias.length === 0 ? '<p style="font-size:0.8rem;color:var(--text-muted);">Registre mais entradas com humor alto para ver esta análise.</p>' : topDias.map(d => `
             <div style="display:flex;justify-content:space-between;font-size:0.8rem;padding:3px 0;border-bottom:1px solid var(--border);">
               <span>${d.data ? new Date(d.data).toLocaleDateString('pt-BR') : ''}</span>
@@ -756,7 +756,7 @@ export class DiarioView extends BaseView {
           <input type="date" id="fEntData" value="${dataVal}" required aria-label="Data" style="width:100%;padding:7px 10px;border:1px solid var(--border);border-radius:6px;font-size:0.85rem;background:var(--bg);color:var(--text);">
         </div>
         <div class="campo-full">
-          <label style="font-size:0.8rem;color:var(--text-muted);">😀 Humor criativo</label>
+          <label style="font-size:0.8rem;color:var(--text-muted);"><i data-lucide="smile"></i> Humor criativo</label>
           <div class="humor-selector" id="humorSelector">${humorBtns}</div>
         </div>
         <div class="campo-full">
@@ -790,9 +790,9 @@ export class DiarioView extends BaseView {
           <textarea id="fEntDescobertas" aria-label="Descobertas" style="width:100%;padding:6px 8px;border:1px solid var(--border);border-radius:6px;font-size:0.82rem;background:var(--bg);color:var(--text);min-height:40px;" placeholder="O que aprendeu hoje?">${descobertasVal}</textarea>
         </div>
         <div class="campo-full">
-          <label style="font-size:0.8rem;color:var(--text-muted);">📷 Fotos do dia</label>
+          <label style="font-size:0.8rem;color:var(--text-muted);"><i data-lucide="camera"></i> Fotos do dia</label>
           <input type="file" id="fEntFotos" accept="image/*" multiple aria-label="Fotos do dia" style="font-size:0.8rem;">
-          <div class="photo-strip" id="photoStrip">${fotos.map(f => `<div class="ps-item"><img src="${f}"><button type="button" class="ps-remove" data-foto="${f}" aria-label="Remover foto">📷</button></div>`).join('')}</div>
+          <div class="photo-strip" id="photoStrip">${fotos.map(f => `<div class="ps-item"><img src="${f}"><button type="button" class="ps-remove" data-foto="${f}" aria-label="Remover foto"><i data-lucide="x"></i></button></div>`).join('')}</div>
         </div>
         <div class="modal-acoes" style="grid-column:1/-1;">
           <button type="button" class="btn-secundario" id="btnCancelarModal">Cancelar</button>
@@ -884,7 +884,7 @@ export class DiarioView extends BaseView {
     const strip = document.getElementById('photoStrip');
     if (!strip) return;
     strip.innerHTML = this._fotosTemporarias.map(f =>
-      `<div class="ps-item"><img src="${f}"><button type="button" class="ps-remove" data-foto="${f}" aria-label="Remover foto">📷</button></div>`
+      `<div class="ps-item"><img src="${f}"><button type="button" class="ps-remove" data-foto="${f}" aria-label="Remover foto"><i data-lucide="x"></i></button></div>`
     ).join('');
     // Re-bind remove buttons
     strip.querySelectorAll('.ps-remove').forEach(btn => {
@@ -927,9 +927,9 @@ export class DiarioView extends BaseView {
         <div class="campo-form"><label><i data-lucide="calendar"></i> Data</label><input type="date" id="fEtpData" value="${etapa ? etapa.data || '' : new Date().toISOString().slice(0, 10)}" aria-label="Data da etapa" style="width:100%;padding:7px 10px;border:1px solid var(--border);border-radius:6px;"></div>
         <div class="campo-form"><label><i data-lucide="pencil"></i> Descrição</label><textarea id="fEtpDesc" aria-label="Descrição da etapa" style="width:100%;padding:7px 10px;border:1px solid var(--border);border-radius:6px;min-height:70px;font-family:inherit;">${etapa ? etapa.descricao || '' : ''}</textarea></div>
         <div class="campo-form"><label><i data-lucide="pencil"></i> Notas técnicas (cores, pincéis, misturas)</label><textarea id="fEtpNotas" aria-label="Notas técnicas" style="width:100%;padding:7px 10px;border:1px solid var(--border);border-radius:6px;min-height:50px;">${etapa ? etapa.notasTecnicas || '' : ''}</textarea></div>
-        <div class="campo-form"><label>📷 Foto da etapa</label><input type="file" id="fEtpFoto" accept="image/*" aria-label="Foto da etapa"></div>
+        <div class="campo-form"><label><i data-lucide="camera"></i> Foto da etapa</label><input type="file" id="fEtpFoto" accept="image/*" aria-label="Foto da etapa"></div>
         ${etapa && etapa.foto ? `<div style="margin-bottom:8px;"><img src="${etapa.foto}" style="max-width:150px;max-height:100px;border-radius:4px;"></div>` : ''}
-        <div class="campo-form"><label>📉 Link de vídeo (YouTube/Vimeo)</label><input type="url" id="fEtpVideo" value="${etapa ? etapa.videoLink || '' : ''}" placeholder="https://..." aria-label="Link de vídeo" style="width:100%;padding:7px 10px;border:1px solid var(--border);border-radius:6px;"></div>
+        <div class="campo-form"><label><i data-lucide="video"></i> Link de vídeo (YouTube/Vimeo)</label><input type="url" id="fEtpVideo" value="${etapa ? etapa.videoLink || '' : ''}" placeholder="https://..." aria-label="Link de vídeo" style="width:100%;padding:7px 10px;border:1px solid var(--border);border-radius:6px;"></div>
         <div class="modal-acoes">
           <button type="button" class="btn-secundario" id="btnCancelarModal">Cancelar</button>
           <button type="submit" class="btn-primario">${etapa ? 'Atualizar' : 'Adicionar Etapa'}</button>
@@ -1064,7 +1064,7 @@ export class DiarioView extends BaseView {
     doc.setFont('helvetica', 'bold'); doc.setFontSize(10);
     doc.text('Dados da Obra', margem, y); y += 5;
     doc.setFont('helvetica', 'normal'); doc.setFontSize(8);
-    if (obra.preco) { doc.text(`💵 Preço: ${formatarMoeda(obra.preco)}`, margem, y); y += 4; }
+    if (obra.preco) { doc.text(`Preço: ${formatarMoeda(obra.preco)}`, margem, y); y += 4; }
     if (obra.serie) { doc.text(`<i data-lucide="folder"></i> Série: ${obra.serie}`, margem, y); y += 4; }
     if (obra.descricao) {
       const lines = doc.splitTextToSize(obra.descricao, larg);

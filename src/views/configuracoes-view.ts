@@ -83,9 +83,9 @@ export class ConfiguracoesView extends BaseView {
     ];
 
     const temas = [
-      { id: 'dourado', label: 'Dourado', icone: '<i data-lucide="crown" aria-hidden="true"></i>', sidebar: '#241a10', bg: '#e9dec9', accent: '#a67c1e', textBar: 'rgba(0,0,0,0.14)', contentBar: 'rgba(0,0,0,0.07)' },
-      { id: 'escuro', label: 'Moderno Escuro', icone: '<i data-lucide="moon" aria-hidden="true"></i>', sidebar: '#0c0e0b', bg: '#0f1a15', accent: '#b98d2e', textBar: 'rgba(255,255,255,0.18)', contentBar: 'rgba(255,255,255,0.08)' },
-      { id: 'clean', label: 'Clean Minimalista', icone: '<i data-lucide="circle" aria-hidden="true"></i>', sidebar: '#2c2112', bg: '#f2e8d3', accent: '#9c3d1f', textBar: 'rgba(0,0,0,0.16)', contentBar: 'rgba(0,0,0,0.08)' },
+      { id: 'dourado', label: 'Noir & Ouro', icone: '<i data-lucide="crown" aria-hidden="true"></i>', sidebar: '#080906', bg: '#0b0c08', accent: '#c7a25c', textBar: 'rgba(255,255,255,0.16)', contentBar: 'rgba(255,255,255,0.07)' },
+      { id: 'escuro', label: 'Grafite & Platina', icone: '<i data-lucide="moon" aria-hidden="true"></i>', sidebar: '#0b0d0f', bg: '#111316', accent: '#c2c8c6', textBar: 'rgba(255,255,255,0.16)', contentBar: 'rgba(255,255,255,0.07)' },
+      { id: 'clean', label: 'Ivoire & Bronze', icone: '<i data-lucide="circle" aria-hidden="true"></i>', sidebar: '#17110b', bg: '#f2ecdf', accent: '#8a5d32', textBar: 'rgba(0,0,0,0.16)', contentBar: 'rgba(0,0,0,0.08)' },
     ];
 
     return `
@@ -128,7 +128,7 @@ export class ConfiguracoesView extends BaseView {
         </div>
       </div>
       <div class="painel" style="max-width:560px;margin-top:16px;">
-        <h3>♿ Acessibilidade</h3>
+        <h3><i data-lucide="accessibility"></i> Acessibilidade</h3>
         <div class="campo-form">
           <label><input type="checkbox" id="cfgAltoContraste" aria-label="Alto contraste" ${altoContraste ? 'checked' : ''}> <i data-lucide="lock"></i> Alto contraste</label>
         </div>
@@ -142,7 +142,7 @@ export class ConfiguracoesView extends BaseView {
         </div>
       </div>
       <div class="painel" style="max-width:560px;margin-top:16px;">
-        <h3>🎭 Tema Visual</h3>
+        <h3><i data-lucide="swatch-book"></i> Tema Visual</h3>
         <p class="texto-ajuda" style="font-size:0.75rem;color:var(--text-muted);margin-bottom:4px;">Passe o mouse ou use Tab para pré-visualizar. Clique para confirmar.</p>
         <div class="tema-grid">
           ${temas.map(t => `
@@ -165,7 +165,7 @@ export class ConfiguracoesView extends BaseView {
         </div>
       </div>
       <div class="painel" style="max-width:560px;margin-top:16px;">
-        <h3>🔐 Segurança</h3>
+        <h3><i data-lucide="lock"></i> Segurança</h3>
         <div class="campo-form">
           <label>PIN de acesso (4 dígitos) ${pinAtivo ? '<i data-lucide="lock"></i> Ativo' : '<i data-lucide="x"></i> Desativado'}</label>
           <div style="display:flex;gap:8px;">
@@ -175,7 +175,7 @@ export class ConfiguracoesView extends BaseView {
           </div>
         </div>
         <div class="campo-form">
-          <label><input type="checkbox" id="cfgAutoLock" aria-label="Bloquear automaticamente após inatividade" ${configStore().autoLock ? 'checked' : ''}> 🔐 Bloquear automaticamente após inatividade</label>
+          <label><input type="checkbox" id="cfgAutoLock" aria-label="Bloquear automaticamente após inatividade" ${configStore().autoLock ? 'checked' : ''}> Bloquear automaticamente após inatividade</label>
         </div>
       </div>
 
@@ -199,7 +199,7 @@ export class ConfiguracoesView extends BaseView {
 
         <div class="sync-tabs" style="display:flex;gap:4px;margin-bottom:12px;">
           <button class="sync-tab ativo" data-sync-tab="indexeddb"><i data-lucide="save"></i> Local (IDB)</button>
-          <button class="sync-tab" data-sync-tab="googledrive">☁️ Google Drive</button>
+          <button class="sync-tab" data-sync-tab="googledrive"><i data-lucide="cloud"></i> Google Drive</button>
           <button class="sync-tab" data-sync-tab="webdav"><i data-lucide="folder"></i> WebDAV</button>
           <button class="sync-tab" data-sync-tab="portal-remoto"><i data-lucide="share-2"></i> Portal remoto</button>
         </div>
@@ -220,7 +220,7 @@ export class ConfiguracoesView extends BaseView {
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
             <button class="btn-secundario" id="btnGoogleAuth"><i data-lucide="key"></i> Autenticar</button>
-            <button class="btn-secundario" id="btnGoogleBackup">☁️ Fazer Backup</button>
+            <button class="btn-secundario" id="btnGoogleBackup"><i data-lucide="cloud-upload"></i> Fazer Backup</button>
             <button class="btn-secundario" id="btnGoogleListar"><i data-lucide="clipboard"></i> Listar Backups</button>
           </div>
           <div id="googleBackupList" style="margin-top:8px;"></div>
@@ -237,7 +237,7 @@ export class ConfiguracoesView extends BaseView {
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
             <button class="btn-secundario" id="btnWebDAVTest"><i data-lucide="link"></i> Testar Conexão</button>
-            <button class="btn-secundario" id="btnWebDAVBackup">☁️ Fazer Backup</button>
+            <button class="btn-secundario" id="btnWebDAVBackup"><i data-lucide="cloud-upload"></i> Fazer Backup</button>
             <button class="btn-secundario" id="btnWebDAVListar"><i data-lucide="clipboard"></i> Listar Backups</button>
           </div>
           <div id="webdavBackupList" style="margin-top:8px;"></div>
@@ -413,7 +413,7 @@ export class ConfiguracoesView extends BaseView {
               <span style="font-size:0.75rem;color:var(--text);">${s.label || s.timestamp}</span>
               <span style="font-size:0.7rem;color:var(--text-muted);">${new Date(s.timestamp).toLocaleString('pt-BR')}</span>
               <span>
-                <button class="btn-miniatura btn-restaurar-idb" data-id="${s.id}" title="Restaurar" aria-label="Restaurar">↩️</button>
+                <button class="btn-miniatura btn-restaurar-idb" data-id="${s.id}" title="Restaurar" aria-label="Restaurar"><i data-lucide="rotate-ccw"></i></button>
                 <button class="btn-miniatura btn-remover-idb" data-id="${s.id}" title="Excluir" aria-label="Excluir" style="color:#dc2626;"><i data-lucide="trash-2"></i></button>
               </span>
             </div>
@@ -446,7 +446,7 @@ export class ConfiguracoesView extends BaseView {
           <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 8px;background:var(--bg);border-radius:4px;margin-bottom:4px;border:1px solid var(--border);">
             <span style="font-size:0.75rem;color:var(--text);">${b.nome}</span>
             <span style="font-size:0.7rem;color:var(--text-muted);">${new Date(b.data).toLocaleString('pt-BR')}</span>
-            <button class="btn-miniatura btn-restaurar-gd" data-id="${b.id}" title="Restaurar" aria-label="Restaurar">↩️</button>
+            <button class="btn-miniatura btn-restaurar-gd" data-id="${b.id}" title="Restaurar" aria-label="Restaurar"><i data-lucide="rotate-ccw"></i></button>
           </div>
         `).join('')}
       </div>
@@ -468,7 +468,7 @@ export class ConfiguracoesView extends BaseView {
           <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 8px;background:var(--bg);border-radius:4px;margin-bottom:4px;border:1px solid var(--border);">
             <span style="font-size:0.75rem;color:var(--text);">${b.nome}</span>
             <span style="font-size:0.7rem;color:var(--text-muted);">${b.data || ''}</span>
-            <button class="btn-miniatura btn-restaurar-wd" data-nome="${b.nome}" title="Restaurar" aria-label="Restaurar">↩️</button>
+            <button class="btn-miniatura btn-restaurar-wd" data-nome="${b.nome}" title="Restaurar" aria-label="Restaurar"><i data-lucide="rotate-ccw"></i></button>
           </div>
         `).join('')}
       </div>
