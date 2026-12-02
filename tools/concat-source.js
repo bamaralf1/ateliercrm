@@ -40,6 +40,7 @@ const ORDER = [
   'views/consignacao-view.ts',
   'views/pipeline-view.ts',
   'views/analytics-view.ts',
+  'views/relatorios-fiscais-view.ts',
   'views/configuracoes-view.ts',
   'cloud-sync.ts',
   'remote-sync.ts',

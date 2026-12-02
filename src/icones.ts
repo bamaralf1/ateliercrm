@@ -21,6 +21,7 @@ const LUCIDE: Record<string, string> = {
   consignacao: 'building-2',
   pipeline: 'target',
   analytics: 'chart-bar',
+  relatoriosFiscais: 'file-text',
   portal: 'external-link',
   // Ações comuns
   novo: 'plus',

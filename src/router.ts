@@ -4,7 +4,7 @@ const SIDEBAR_GRUPOS = [
   { titulo: '', rotas: ['dashboard'] },
   { titulo: 'Gestão', rotas: ['catalogo', 'clientes', 'vendas', 'certificados', 'encomendas'] },
   { titulo: 'Criativo', rotas: ['diario', 'galeriaVirtual', 'referencias', 'exposicoes', 'comparador', 'misturador'] },
-  { titulo: 'Negócios', rotas: ['precificador', 'financeiro', 'consignacao', 'pipeline', 'analytics', 'rede', 'atelier'] },
+  { titulo: 'Negócios', rotas: ['precificador', 'financeiro', 'consignacao', 'pipeline', 'analytics', 'relatorios-fiscais', 'rede', 'atelier'] },
   { titulo: 'Sistema', rotas: ['configuracoes', 'exportar'] },
 ];
 
@@ -39,7 +39,8 @@ export class Router {
       exportar:     { rotulo: 'Exportar/Importar', icone: ICONES.exportar, render: () => exportImportView.render(), aposRender: () => exportImportView.aposRenderizar() },
       consignacao:  { rotulo: 'Consignações',   icone: ICONES.consignacao, render: () => consignacaoView.render(), aposRender: () => consignacaoView.aposRenderizar() },
       pipeline:     { rotulo: 'Pipeline',       icone: ICONES.pipeline, render: () => pipelineView.render(), aposRender: () => pipelineView.aposRenderizar() },
-      analytics:    { rotulo: 'Analytics',      icone: ICONES.analytics, render: () => analyticsView.render(), aposRender: () => analyticsView.aposRenderizar() }
+      analytics:    { rotulo: 'Analytics',      icone: ICONES.analytics, render: () => analyticsView.render(), aposRender: () => analyticsView.aposRenderizar() },
+      relatoriosFiscais: { rotulo: 'Relatórios Fiscais', icone: ICONES.relatoriosFiscais, render: () => relatoriosFiscaisView.render(), aposRender: () => relatoriosFiscaisView.aposRenderizar() }
     };
   }
 
