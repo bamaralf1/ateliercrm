@@ -154,6 +154,9 @@ export class ComparadorView extends BaseView {
     this._renderizarVisor();
     this._renderizarResultados();
     this._atualizarThumbs();
+
+    // PDF export listener
+    document.getElementById('cmpExportPDF')?.addEventListener('click', () => this.exportarRelatorioPDF());
   }
 
   // ---------- Upload ----------
@@ -434,6 +437,11 @@ export class ComparadorView extends BaseView {
   // ---------- Análise de cor ----------
   _hex(c) {
     return '#' + c.map((v) => Math.round(v).toString(16).padStart(2, '0')).join('');
+  }
+
+  _hexToRgb(hex) {
+    const m = hex.match(/^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i);
+    return m ? { r: parseInt(m[1], 16), g: parseInt(m[2], 16), b: parseInt(m[3], 16) } : null;
   }
 
   _lum(r, g, b) {
@@ -752,7 +760,10 @@ export class ComparadorView extends BaseView {
 
     el.innerHTML = `
       <div class="painel cmp-card">
-        <h3 class="cmp-card-titulo">Resultado geral</h3>
+        <div class="cmp-card-header">
+          <h3 class="cmp-card-titulo">Resultado geral</h3>
+          <button class="btn-miniatura cmp-export-pdf" id="cmpExportPDF" title="Exportar relatório PDF"><i data-lucide="file-text"></i> PDF</button>
+        </div>
         <div class="cmp-score">
           <div class="cmp-score-num">${a.tot}</div>
           <div class="cmp-score-texto">de 100.<br>${texto}</div>
@@ -805,5 +816,126 @@ export class ComparadorView extends BaseView {
       }
     };
     copiar();
+  }
+
+  exportarRelatorioPDF() {
+    if (!this.analise || !this.ref || !this.pai) {
+      mostrarToast('Carregue as duas imagens antes de exportar.', 'aviso');
+      return;
+    }
+    mostrarToast('Gerando relatório PDF...', 'info');
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+    const pageW = doc.internal.pageSize.getWidth();
+    const pageH = doc.internal.pageSize.getHeight();
+    const margin = 15;
+    let y = margin;
+
+    // Título
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(16);
+    doc.setTextColor(30, 24, 16);
+    doc.text('Relatório de Comparação — Referência × Tela', pageW / 2, y, { align: 'center' });
+    y += 8;
+    doc.setFontSize(10);
+    doc.setTextColor(100);
+    doc.text(`Gerado em ${new Date().toLocaleDateString('pt-BR')} · Atelier CRM`, pageW / 2, y, { align: 'center' });
+    y += 12;
+
+    // Score
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(22);
+    doc.setTextColor(this.analise.tot >= 85 ? 40 : this.analise.tot >= 65 ? 180 : 200, 40, 40);
+    doc.text(`${this.analise.tot} / 100`, pageW / 2, y, { align: 'center' });
+    y += 8;
+    doc.setFontSize(10);
+    doc.setTextColor(100);
+    const texto = this.analise.tot >= 85 ? 'Muito próxima da referência.' : this.analise.tot >= 65 ? 'Boa base, com ajustes pontuais.' : 'Há diferenças importantes a corrigir.';
+    doc.text(texto, pageW / 2, y, { align: 'center' });
+    y += 14;
+
+    // Métricas
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(12);
+    doc.setTextColor(30);
+    doc.text('Métricas', margin, y);
+    y += 6;
+    Object.entries(this.analise.sc).forEach(([k, v]) => {
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(10);
+      doc.setTextColor(60);
+      doc.text(`${k}: ${v}/100`, margin + 5, y);
+      y += 5;
+    });
+    y += 6;
+
+    // Paletas
+    const drawPaleta = (label, arr, startX) => {
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(11);
+      doc.setTextColor(30);
+      doc.text(label, startX, y);
+      y += 5;
+      arr.forEach((x, i) => {
+        const c = this._hex(x.c);
+        const rgb = this._hexToRgb(c);
+        if (rgb) {
+          doc.setFillColor(rgb.r, rgb.g, rgb.b);
+          doc.rect(startX + i * 22, y, 18, 8, 'F');
+          doc.setFontSize(8);
+          doc.setTextColor(0);
+          doc.text(c, startX + i * 22 + 1, y + 5);
+          doc.setFontSize(7);
+          doc.text(`${Math.round(x.p * 100)}%`, startX + i * 22 + 1, y + 12);
+        }
+      });
+      y += 18;
+    };
+    drawPaleta('Paleta — Referência', this.analise.kr, margin);
+    drawPaleta('Paleta — Sua pintura', this.analise.kp, margin);
+    y += 4;
+
+    // Histograma de valores (simplificado como tabela)
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(11);
+    doc.setTextColor(30);
+    doc.text('Distribuição de valores (bins 0-255)', margin, y);
+    y += 6;
+    doc.setFontSize(9);
+    this.analise.sr.h.forEach((v, i) => {
+      if (i % 16 === 0) {
+        if (i > 0) { y += 5; }
+        doc.setFont('helvetica', 'bold');
+        doc.text(`Bin ${i}-${i+15}:`, margin, y);
+        y += 4;
+        doc.setFont('helvetica', 'normal');
+      }
+    });
+    y += 8;
+
+    // Erros, acertos, dicas
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(11);
+    doc.setTextColor(30);
+    doc.text('Diagnóstico — Erros, Acentos, Dicas', margin, y);
+    y += 6;
+    this.analise.lista.forEach(([tipo, msg]) => {
+      const icons = { erro: '✗', acerto: '✓', dica: '→' };
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(9);
+      doc.setTextColor(tipo === 'erro' ? 200 : tipo === 'acerto' ? 60 : 120);
+      const lines = doc.splitTextToSize(`${icons[tipo] || '•'} ${msg}`, pageW - margin * 2 - 10);
+      lines.forEach(l => {
+        if (y > pageH - 15) { doc.addPage(); y = margin; }
+        doc.text(l, margin + 5, y);
+        y += 4.5;
+      });
+      y += 1;
+    });
+
+    // Salvar
+    const nome = `comparacao-${new Date().toISOString().slice(0,10)}.pdf`;
+    doc.save(nome);
+    mostrarToast('Relatório PDF exportado!', 'sucesso');
   }
 }
