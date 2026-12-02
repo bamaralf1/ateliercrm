@@ -235,9 +235,9 @@ export class PrecificadorView extends BaseView {
           <button class="kiosk-fechar" id="btnKioskFechar" title="Fechar (Esc)"><i data-lucide="x" aria-hidden="true"></i></button>
           <div class="kiosk-conteudo">
             <div class="kiosk-header">${this.config.nomeArtista || 'Atelier'} <span class="kiosk-sep">·</span> Proposta</div>
-            <div class="kiosk-nome">${sanitizarHTML(this.calc.nome || 'Orçamento sem nome')}</div>
+            <div class="kiosk-nome" id="kioskNome">${sanitizarHTML(this.calc.nome || 'Orçamento sem nome')}</div>
             <div class="kiosk-valor" id="kioskValor">${this.fmt(this.calcularPreco(this.calc))}</div>
-            <div class="kiosk-moeda">${this.moeda}${this.calc.tecnica ? ' · ' + capitalizarTexto(this.calc.tecnica) : ''}</div>
+            <div class="kiosk-moeda" id="kioskMoeda">${this.moeda}${this.calc.tecnica ? ' · ' + capitalizarTexto(this.calc.tecnica) : ''}</div>
             <div id="kioskBreakdown">${this.renderKioskBreakdown()}</div>
             <div class="kiosk-acoes">
               <button class="btn-primario" id="btnKioskSalvar"><i data-lucide="save"></i> Salvar Orçamento</button>
@@ -1549,13 +1549,83 @@ let classe, seta = 'check', recomendacao, dirTexto = 'do mercado';
       if (elValor) animarContador(elValor, preco, (v) => this.fmt(v));
       const elBreak = document.getElementById('kioskBreakdown');
       if (elBreak) elBreak.innerHTML = this.renderKioskBreakdown();
+      // Entrar em fullscreen nativo
+      if (el.requestFullscreen) {
+        el.requestFullscreen().catch(() => {});
+      }
     }
+    this._bindKioskKeys();
   }
 
   fecharKiosk() {
     this.kioskAtivo = false;
     const el = document.getElementById('kioskOverlay');
     if (el) el.style.display = 'none';
+    // Sair do fullscreen nativo
+    if (document.fullscreenElement && document.exitFullscreen) {
+      document.exitFullscreen().catch(() => {});
+    }
+    this._unbindKioskKeys();
+  }
+
+  _bindKioskKeys() {
+    this._kioskKeyHandler = (e) => {
+      if (!this.kioskAtivo) return;
+      switch (e.key) {
+        case 'Escape': this.fecharKiosk(); break;
+        case 'ArrowLeft': this._kioskNavigate(-1); break;
+        case 'ArrowRight': this._kioskNavigate(1); break;
+        case ' ': e.preventDefault(); this._toggleKioskAutoAdvance(); break;
+      }
+    };
+    window.addEventListener('keydown', this._kioskKeyHandler);
+  }
+
+  _unbindKioskKeys() {
+    if (this._kioskKeyHandler) {
+      window.removeEventListener('keydown', this._kioskKeyHandler);
+      this._kioskKeyHandler = null;
+    }
+    if (this._kioskAutoTimer) {
+      clearInterval(this._kioskAutoTimer);
+      this._kioskAutoTimer = null;
+    }
+  }
+
+  _kioskNavigate(dir) {
+    const orc = this.orcamentos;
+    if (orc.length === 0) return;
+    this._kioskIndex = Math.max(0, Math.min((this._kioskIndex || 0) + dir, orc.length - 1));
+    const o = orc[this._kioskIndex];
+    this.calc = { ...this.calc, ...o, nome: o.nome, clienteId: o.clienteId, tecnica: o.tecnica, materiais: o.materiais, horas: o.horas, valorHora: o.valorHora, largura: o.largura, altura: o.altura, profundidade: o.profundidade, complexidade: o.complexidade, multiplicador: o.multiplicador, arredondamento: o.arredondamento, comissaoGaleria: o.comissaoGaleria };
+    this._renderKioskOramento(o);
+  }
+
+  _renderKioskOramento(o) {
+    const el = document.getElementById('kioskOverlay');
+    if (!el) return;
+    const elValor = document.getElementById('kioskValor');
+    if (elValor) animarContador(elValor, this.calcularPreco(this.calc), (v) => this.fmt(v));
+    const elNome = document.getElementById('kioskNome');
+    if (elNome) elNome.textContent = o.nome || 'Orçamento sem nome';
+    const elMoeda = document.getElementById('kioskMoeda');
+    if (elMoeda) elMoeda.textContent = `${o.moeda || this.moeda}${o.tecnica ? ' · ' + capitalizarTexto(o.tecnica) : ''}`;
+    const elBreak = document.getElementById('kioskBreakdown');
+    if (elBreak) {
+      this.calc = { ...this.calc, ...o };
+      elBreak.innerHTML = this.renderKioskBreakdown();
+    }
+  }
+
+  _toggleKioskAutoAdvance() {
+    if (this._kioskAutoTimer) {
+      clearInterval(this._kioskAutoTimer);
+      this._kioskAutoTimer = null;
+      this._toast('Auto-advance pausado');
+    } else {
+      this._kioskAutoTimer = setInterval(() => this._kioskNavigate(1), 5000);
+      this._toast('Auto-advance: 5s por proposta');
+    }
   }
 
   renderKioskBreakdown() {
