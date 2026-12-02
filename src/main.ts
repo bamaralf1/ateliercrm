@@ -295,7 +295,9 @@ export function aplicarTransicaoView(container, chave) {
   requestAnimationFrame(() => {
     const filhos = container.querySelectorAll('.stagger-in > *');
     filhos.forEach((el, i) => {
-      el.style.animationDelay = `${i * 30}ms`;
+      const staggerIdx = el.style.getPropertyValue('--stagger-idx');
+      const delay = staggerIdx !== '' ? `${parseInt(staggerIdx) * 30}ms` : `${i * 30}ms`;
+      el.style.animationDelay = delay;
       el.style.animationDuration = '0.4s';
     });
   });

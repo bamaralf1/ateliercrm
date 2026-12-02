@@ -86,6 +86,7 @@ export class ConfiguracoesView extends BaseView {
       { id: 'dourado', label: 'Noir & Ouro', icone: '<i data-lucide="crown" aria-hidden="true"></i>', sidebar: '#080906', bg: '#0b0c08', accent: '#c7a25c', textBar: 'rgba(255,255,255,0.16)', contentBar: 'rgba(255,255,255,0.07)' },
       { id: 'escuro', label: 'Grafite & Platina', icone: '<i data-lucide="moon" aria-hidden="true"></i>', sidebar: '#0b0d0f', bg: '#111316', accent: '#c2c8c6', textBar: 'rgba(255,255,255,0.16)', contentBar: 'rgba(255,255,255,0.07)' },
       { id: 'clean', label: 'Ivoire & Bronze', icone: '<i data-lucide="circle" aria-hidden="true"></i>', sidebar: '#17110b', bg: '#f2ecdf', accent: '#8a5d32', textBar: 'rgba(0,0,0,0.16)', contentBar: 'rgba(0,0,0,0.08)' },
+      { id: 'terra', label: 'Terra Queimada & Cobre', icone: '<i data-lucide="mountain" aria-hidden="true"></i>', sidebar: '#1a100a', bg: '#2a1810', accent: '#b87333', textBar: 'rgba(255,255,255,0.16)', contentBar: 'rgba(255,255,255,0.07)' },
     ];
 
     return `

@@ -51,6 +51,18 @@ body[data-tema="clean"] {
   --info: #4d6f8a;
 }
 
+body[data-tema="terra"] {
+  --lux-surface: linear-gradient(168deg, #2f1c12 0%, var(--card) 54%, color-mix(in srgb, var(--card) 92%, #b87333 8%) 100%);
+  --lux-surface-deep: linear-gradient(168deg, #3a2518 0%, color-mix(in srgb, var(--card) 95%, #b87333 5%) 100%);
+  --lux-bevel: inset 0 1px 0 color-mix(in srgb, #fff 4%, transparent);
+  --lux-shadow: 0 1px 0 color-mix(in srgb, #fff 3%, transparent) inset, 0 2px 6px rgba(0, 0, 0, 0.22), 0 22px 46px -34px rgba(26, 15, 8, 0.4);
+  --lux-shadow-hover: 0 1px 0 color-mix(in srgb, #fff 5%, transparent) inset, 0 4px 12px rgba(0, 0, 0, 0.28), 0 30px 60px -36px rgba(26, 15, 8, 0.5);
+  --ok: #6aa87a;
+  --danger: #c95a4a;
+  --warn: #d4953a;
+  --info: #8aa3c8;
+}
+
 /* ══════════════════════════════════════════════════════════════════════
    PARTE 2 · ATMOSFERA E BASE
    ══════════════════════════════════════════════════════════════════════ */
@@ -1759,6 +1771,39 @@ body[data-tema] .chip-ponto {
 body[data-tema] .chip-filtro[data-filtro="disponiveis"] .chip-ponto { background: var(--ok); opacity: 1; }
 body[data-tema] .chip-filtro[data-filtro="vendidas"] .chip-ponto { background: var(--warn); opacity: 1; }
 body[data-tema] .ico-preenchido { fill: currentColor; }
+/* ══════════════════════════════════════════════════════════════════════
+   PARTE 16.7 · CATÁLOGO · LAZY-LOAD & STAGGER
+   ═══════════════════════════════════════════════════════════════════════ */
+body[data-view="catalogo"] .stagger-in > * {
+  opacity: 0;
+  animation: luxStaggerIn 0.55s var(--lux-ease) forwards;
+  animation-fill-mode: both;
+}
+body[data-view="catalogo"] .stagger-in > * {
+  animation-delay: calc(var(--stagger-idx, 0) * 30ms);
+}
+@keyframes luxStaggerIn {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-view="catalogo"] .stagger-in > * {
+    animation: none;
+    opacity: 1;
+  }
+}
+body[data-view="catalogo"] img.lazy-img {
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: color-mix(in srgb, var(--border) 40%, transparent);
+}
+body[data-view="catalogo"] img.lazy-img.carregado {
+  opacity: 1;
+}
+body[data-view="catalogo"] img.lazy-img.idb-placeholder {
+  background: repeating-linear-gradient(45deg, transparent, transparent 8px, color-mix(in srgb, var(--accent) 12%, transparent) 8px, color-mix(in srgb, var(--accent) 12%, transparent) 16px);
+}
+
 
 /* ══════════════════════════════════════════════════════════════════════
    PARTE 17 · RESPONSIVO

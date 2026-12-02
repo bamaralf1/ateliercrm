@@ -13,7 +13,16 @@ export class CatalogoView extends BaseView {
     this.modoComparacao = false;
     this.idsComparacao = [];
     this._skeletonAtivo = false;
+    this._lazyObserver = null;
     this._escutarEvento('abrir-nova-obra', () => this.abrirFormulario());
+  }
+
+  destruir() {
+    if (this._lazyObserver) {
+      this._lazyObserver.disconnect();
+      this._lazyObserver = null;
+    }
+    super.destruir();
   }
 
   obrasFiltradas() {
@@ -232,12 +241,17 @@ export class CatalogoView extends BaseView {
   _renderMolduraMuseu(o, idx) {
     const numAcervo = String(idx + 1).padStart(4, '0');
     const serie = o.serie ? `<div class="etiqueta-serie">${sanitizarHTML(o.serie)}</div>` : '';
+    const imgSrc = this.obterImagem(o);
+    const isIdb = imgSrc.startsWith('idb:');
+    const imgAttrs = isIdb
+      ? `data-src="${imgSrc}" data-img-idb="${imgSrc}" class="imagem-obra-museu lazy-img idb-placeholder"`
+      : `data-src="${imgSrc}" class="imagem-obra-museu lazy-img"`;
     return `
-      <div class="card-obra-museu">
+      <div class="card-obra-museu" style="--stagger-idx:${idx};">
         <div class="parede-museu">
           <div class="moldura">
             <div class="imagem-frame-container">
-              <img class="imagem-obra-museu lazy-img idb-placeholder" src="${this.obterImagem(o)}" alt="${sanitizarHTML(o.titulo)}" loading="lazy"${this.imgDataIdb(o)}>
+              <img ${imgAttrs} alt="${sanitizarHTML(o.titulo)}" loading="lazy">
             </div>
           </div>
           ${(o.imagens && o.imagens.length > 1) ? `<span class="badge-multiplas-imagens">+${o.imagens.length}</span>` : ''}
@@ -258,7 +272,7 @@ export class CatalogoView extends BaseView {
     return `
       <div class="grid-obras stagger-in">
         ${obras.map((o, idx) => `
-          <div class="card-obra ${o.favorita ? 'favorita' : ''} ${this.selecionados.has(o.id) ? 'selecionada' : ''}">
+          <div class="card-obra ${o.favorita ? 'favorita' : ''} ${this.selecionados.has(o.id) ? 'selecionada' : ''}" style="--stagger-idx:${idx};">
             <div class="checkbox-bulk">
               <input type="checkbox" class="checkbox-item" data-id="${o.id}" aria-label="Selecionar ${sanitizarHTML(o.titulo || 'obra')}" ${this.selecionados.has(o.id) ? 'checked' : ''}>
             </div>
@@ -279,13 +293,17 @@ export class CatalogoView extends BaseView {
   renderLista(obras) {
     return `
       <div class="lista-obras-wrapper stagger-in">
-        ${obras.map(o => `
-          <div class="linha-obra-lista ${o.favorita ? 'favorita' : ''} ${this.selecionados.has(o.id) ? 'selecionada' : ''}">
+        ${obras.map((o, idx) => `
+          <div class="linha-obra-lista ${o.favorita ? 'favorita' : ''} ${this.selecionados.has(o.id) ? 'selecionada' : ''}" style="--stagger-idx:${idx};">
             <div class="checkbox-bulk-lista">
               <input type="checkbox" class="checkbox-item" data-id="${o.id}" aria-label="Selecionar ${sanitizarHTML(o.titulo || 'obra')}" ${this.selecionados.has(o.id) ? 'checked' : ''}>
             </div>
             ${o.favorita ? '<span class="icone-favorita-lista"><i data-lucide="star"></i></span>' : ''}
-            <img class="thumb-lista lazy-img idb-placeholder" data-abrir-ficha="${o.id}" src="${this.obterImagem(o)}" alt="${sanitizarHTML(o.titulo)}" loading="lazy"${this.imgDataIdb(o)}>
+            ${(() => {
+              const imgSrc = this.obterImagem(o);
+              const isIdb = imgSrc.startsWith('idb:');
+              return `<img class="thumb-lista lazy-img ${isIdb ? 'idb-placeholder' : ''}" data-abrir-ficha="${o.id}" data-src="${imgSrc}"${isIdb ? ` data-img-idb="${imgSrc}"` : ''} alt="${sanitizarHTML(o.titulo)}" loading="lazy">`;
+            })()}
             <div class="info-lista" data-abrir-ficha="${o.id}">
               <div class="titulo-obra">${sanitizarHTML(o.titulo)}</div>
               <div class="meta-obra">${sanitizarHTML(capitalizarTexto(o.tecnica))} · ${this.formatarDimensoes(o.dimensoes)} · ${o.ano || '-'}</div>
@@ -479,6 +497,9 @@ export class CatalogoView extends BaseView {
     if (btnSalvarFiltro) btnSalvarFiltro.addEventListener('click', () => this.salvarFiltroAtual());
 
     resolverImagensIDB(container);
+
+    // Lazy-load images via IntersectionObserver (base64 data URLs)
+    this._iniciarLazyLoad(container);
   }
 
   aplicarFiltroRapido() {
@@ -1584,5 +1605,40 @@ export class CatalogoView extends BaseView {
     doc.save(nomeArquivo);
     esconderLoading();
     mostrarToast('PDF exportado com sucesso!', 'sucesso');
+  }
+
+  _iniciarLazyLoad(container) {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) {
+      container.querySelectorAll('img.lazy-img[data-src]').forEach(img => {
+        img.src = img.dataset.src;
+        img.removeAttribute('data-src');
+        img.classList.remove('lazy-img', 'idb-placeholder');
+        img.classList.add('carregado');
+      });
+      return;
+    }
+    if (!('IntersectionObserver' in window)) {
+      container.querySelectorAll('img.lazy-img[data-src]').forEach(img => {
+        img.src = img.dataset.src;
+        img.removeAttribute('data-src');
+        img.classList.remove('lazy-img', 'idb-placeholder');
+        img.classList.add('carregado');
+      });
+      return;
+    }
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const img = entry.target;
+        img.src = img.dataset.src;
+        img.removeAttribute('data-src');
+        img.classList.remove('lazy-img', 'idb-placeholder');
+        img.classList.add('carregado');
+        obs.unobserve(img);
+      });
+    }, { rootMargin: '200px', threshold: 0.01 });
+    container.querySelectorAll('img.lazy-img[data-src]').forEach(img => observer.observe(img));
+    this._lazyObserver = observer;
   }
 }

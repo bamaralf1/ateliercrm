@@ -89,6 +89,18 @@
   --v25-marmore: #e3d8c4;
 }
 
+[data-tema="terra"] {
+  --v25-ouro: #b87333;
+  --v25-ouro-esc: #8b5422;
+  --v25-ouro-clar: #d4955a;
+  --v25-laca: #8b3e2a;
+  --v25-laca-clar: #b85a3e;
+  --v25-madeira: #1a100a;
+  --v25-madeira-clar: #2a1a10;
+  --v25-gesso: #2a1810;
+  --v25-marmore: #3d2518;
+}
+
 /* ── 1. Dourado — Noir & Ouro ─────────────────────────────────────────── */
 [data-tema="dourado"] {
   --bg: #0b0c08;
@@ -195,4 +207,40 @@
   --v27-sanguine: #743029;
   --v27-frame-gold: #a87c46;
   --v27-frame-wood: #3a2c1d;
+}
+
+/* ── 4. Terra — Terra Queimada & Cobre ─────────────────────────────────── */
+[data-tema="terra"] {
+  --bg: #2a1810;
+  --text: #f5ebe0;
+  --text-muted: #c9b8a0;
+  --accent: #b87333;
+  --accent-strong: #8b5422;
+  --accent-soft: rgba(184, 115, 51, 0.10);
+  --accent-bright: #d4955a;
+  --accent-glow: rgba(184, 115, 51, 0.22);
+  --accent-contrast: #1a0f08;
+  --card: #341f14;
+  --card-border: rgba(184, 115, 51, 0.26);
+  --border: rgba(245, 235, 224, 0.10);
+  --bg-grad-1: #2f1c12;
+  --bg-grad-2: #1e120a;
+  --ambient: rgba(184, 115, 51, 0.05);
+  --sidebar-bg: #1a100a;
+  --sidebar-vignette: rgba(184, 115, 51, 0.10);
+  --sidebar-text: #b8a088;
+  --sidebar-text-active: #f0e5d8;
+  --font-principal: 'EB Garamond', 'Crimson Text', Georgia, serif;
+  --font-display: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-ui: 'EB Garamond', 'Crimson Text', Georgia, serif;
+  --font-caps: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+  --v27-frame-shadow: rgba(0, 0, 0, 0.55);
+  --v27-wall: #2a1810;
+  --v27-grain-opacity: 0.03;
+  --v27-parchment: #3a2518;
+  --v27-ink: #f5ebe0;
+  --v27-sanguine: #8b5422;
+  --v27-frame-gold: #b87333;
+  --v27-frame-wood: #3d2518;
 }
