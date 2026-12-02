@@ -47,6 +47,7 @@ interface DadosCRM {
   oportunidades: Oportunidade[];
   automacoes: AutomacaoEmail[];
   fidelidade: FidelidadeCliente[];
+  edicoes: Edicao[];
 }
 
 interface Obra {
@@ -117,6 +118,22 @@ interface Certificado {
   hashAutenticidade?: string;
   reemissoes?: number;
   ultimaReemissao?: string | null;
+}
+
+interface Edicao {
+  id: string;
+  obraId: string;
+  numeroSerie: string;
+  totalTiragem: number;
+  numeroAtual: number;
+  tipo: 'fine-art' | 'canvas' | 'paper' | 'metal' | 'outro';
+  papel: string;
+  assinatura: boolean;
+  certificadoPdf?: string;
+  proprietarioId?: string;
+  vendidaEm?: string;
+  precoVenda?: number;
+  criadoEm: string;
 }
 
 interface Referencia {
@@ -193,7 +210,7 @@ interface LogisticaEnvio {
   id: string;
   vendaId?: string;
   encomendaId?: string;
-  transportadora: string;
+  transportadora: 'correios' | 'melhor-envio' | 'jadlog' | 'sequoia' | 'manual';
   servico: string;
   codigoRastreio: string;
   valorFrete: number;
@@ -204,6 +221,7 @@ interface LogisticaEnvio {
   status: 'preparando' | 'coletado' | 'em_transito' | 'entregue' | 'devolvido' | 'extraviado';
   etiquetaPdf?: string;
   dimensoesEmbalagem?: { altura: number; largura: number; profundidade: number; peso: number };
+  webhookData?: any;
   criadoEm: string;
   atualizadoEm: string;
 }

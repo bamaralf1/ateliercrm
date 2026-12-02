@@ -85,6 +85,39 @@ export const MIGRACIONS: Migration[] = [
       // Clientes: add fidelidade reference
       if (dados.fidelidade === undefined) dados.fidelidade = [];
     }
+  },
+  {
+    version: 7,
+    up: (dados) => {
+      // Migração: Edições/Reproduções
+      if (!dados.edicoes) dados.edicoes = [];
+      // Certificados: adicionar campos edição
+      if (dados.certificados && dados.certificados.length > 0) {
+        dados.certificados.forEach((c: any) => {
+          c.edicaoId = c.edicaoId || null;
+          c.numeroEdicao = c.numeroEdicao || null;
+        });
+      }
+    }
+  },
+  {
+    version: 8,
+    up: (dados) => {
+      // Migração: Logística expandida
+      if (dados.logisticaEnvios && dados.logisticaEnvios.length > 0) {
+        dados.logisticaEnvios.forEach((l: any) => {
+          l.transportadora = l.transportadora || 'manual';
+          l.webhookData = l.webhookData || null;
+          l.atualizadoEm = l.atualizadoEm || l.criadoEm;
+        });
+      }
+      // Vendas: adicionar campo edicaoId
+      if (dados.vendas && dados.vendas.length > 0) {
+        dados.vendas.forEach((v: any) => {
+          v.edicaoId = v.edicaoId || null;
+        });
+      }
+    }
   }
 ];
 

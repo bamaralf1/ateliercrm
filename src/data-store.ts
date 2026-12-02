@@ -56,6 +56,7 @@ export class DataStore {
       oportunidades: [],
       automacoes: [],
       fidelidade: [],
+      edicoes: [],
       config: {
         artista: { nome: 'Meu Ateliê', email: '', telefone: '', assinatura: '' },
         tema: 'dourado',
@@ -245,7 +246,14 @@ export class DataStore {
 
     // --- NOVOS: Logística ---
     this.dados.logisticaEnvios = [
-      { id: 'log_ex_1', vendaId: 'venda_ex_1', transportadora: 'Correios', servico: 'Sedex 10', codigoRastreio: 'BR123456789BR', valorFrete: 85, valorSeguro: 42.5, dataEnvio: '2025-08-15', dataEntregaPrevista: '2025-08-18', dataEntregaReal: '2025-08-17', status: 'entregue', etiquetaPdf: '', dimensoesEmbalagem: { altura: 50, largura: 70, profundidade: 10, peso: 3.5 }, criadoEm: '2025-08-15T09:00:00.000Z', atualizadoEm: '2025-08-17T14:30:00.000Z' }
+      { id: 'log_ex_1', vendaId: 'venda_ex_1', transportadora: 'melhor-envio', servico: 'Sedex 10', codigoRastreio: 'BR123456789BR', valorFrete: 85, valorSeguro: 42.5, dataEnvio: '2025-08-15', dataEntregaPrevista: '2025-08-18', dataEntregaReal: '2025-08-17', status: 'entregue', etiquetaPdf: '', dimensoesEmbalagem: { altura: 50, largura: 70, profundidade: 10, peso: 3.5 }, webhookData: {}, criadoEm: '2025-08-15T09:00:00.000Z', atualizadoEm: '2025-08-17T14:30:00.000Z' }
+    ];
+
+    // --- NOVOS: Edições ---
+    this.dados.edicoes = [
+      { id: 'edicao_ex_1', obraId: 'obra_ex_1', numeroSerie: 'ART-2024-obra_ex_1-001', totalTiragem: 50, numeroAtual: 1, tipo: 'fine-art', papel: 'Hahnemühle Photo Rag 308g', assinatura: true, certificadoPdf: '', proprietarioId: '', vendidaEm: '', precoVenda: 1200, criadoEm: '2025-07-01T10:00:00.000Z' },
+      { id: 'edicao_ex_2', obraId: 'obra_ex_1', numeroSerie: 'ART-2024-obra_ex_1-002', totalTiragem: 50, numeroAtual: 2, tipo: 'fine-art', papel: 'Hahnemühle Photo Rag 308g', assinatura: true, certificadoPdf: '', proprietarioId: '', vendidaEm: '', precoVenda: 1200, criadoEm: '2025-07-01T10:00:00.000Z' },
+      { id: 'edicao_ex_3', obraId: 'obra_ex_3', numeroSerie: 'ART-2024-obra_ex_3-001', totalTiragem: 30, numeroAtual: 1, tipo: 'canvas', papel: 'Canvas Hahnemühle 395g', assinatura: true, certificadoPdf: '', proprietarioId: '', vendidaEm: '', precoVenda: 800, criadoEm: '2025-08-15T10:00:00.000Z' }
     ];
 
     // --- NOVOS: Leads ---

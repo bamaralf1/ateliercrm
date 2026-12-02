@@ -22,6 +22,7 @@ const LUCIDE: Record<string, string> = {
   pipeline: 'target',
   analytics: 'chart-bar',
   relatoriosFiscais: 'file-text',
+  edicao: 'copy',
   portal: 'external-link',
   // Ações comuns
   novo: 'plus',

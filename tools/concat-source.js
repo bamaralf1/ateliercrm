@@ -38,6 +38,7 @@ const ORDER = [
   'views/comparador-view.ts',
   'views/misturador-view.ts',
   'views/consignacao-view.ts',
+  'views/edicao-view.ts',
   'views/pipeline-view.ts',
   'views/analytics-view.ts',
   'views/relatorios-fiscais-view.ts',
