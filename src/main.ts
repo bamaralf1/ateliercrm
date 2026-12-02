@@ -498,6 +498,36 @@ document.getElementById('seletorTema')?.addEventListener('change', () => {
 router.inicializar();
 inicializarIconesLucide();
 registrarAtalhosTeclado();
+
+// Service Worker registration (PWA)
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js')
+      .then(reg => {
+        console.log('[SW] Registrado:', reg.scope);
+        // Check for updates periodically
+        setInterval(() => reg.update(), 60 * 60 * 1000);
+
+        // Listen for controller change (new SW activated)
+        let refreshing = false;
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+          if (refreshing) return;
+          refreshing = true;
+          window.location.reload();
+        });
+      })
+      .catch(err => console.warn('[SW] Falha no registro:', err));
+
+    // Listen for SW messages (update available)
+    navigator.serviceWorker.addEventListener('message', (event) => {
+      if (event.data?.type === 'SW_UPDATED') {
+        mostrarToast('Nova versão disponível! Atualizando...', 'info');
+        setTimeout(() => window.location.reload(), 1500);
+      }
+    });
+  });
+}
+
 setTimeout(() => iniciarMonitorInatividade(), 500);
 setTimeout(() => cloudSync.iniciarAutoBackup(), 2000);
 iniciarFab();

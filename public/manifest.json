@@ -1,0 +1,53 @@
+{
+  "name": "Atelier CRM",
+  "short_name": "Atelier",
+  "description": "CRM para artistas visuais — catálogo, clientes, vendas, encomendas, precificador, diário criativo",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b0c08",
+  "theme_color": "#c9a227",
+  "orientation": "portrait-primary",
+  "scope": "./",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "icons": [
+    {
+      "src": "icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["productivity", "business", "art"],
+  "screenshots": [],
+  "shortcuts": [
+    {
+      "name": "Nova Obra",
+      "short_name": "Nova Obra",
+      "description": "Cadastrar nova obra no catálogo",
+      "url": "./?shortcut=nova-obra#catalogo",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Nova Venda",
+      "short_name": "Nova Venda",
+      "description": "Registrar nova venda",
+      "url": "./?shortcut=nova-venda#vendas",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Precificador",
+      "short_name": "Precificador",
+      "description": "Calcular preço de obra",
+      "url": "./?shortcut=precificador#precificador",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
+    }
+  ],
+  "prefer_related_applications": false
+}

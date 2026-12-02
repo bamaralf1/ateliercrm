@@ -1,5 +1,5 @@
-const CACHE = 'atelier-crm-v6';
-const VERSION = 'v6';
+const CACHE = 'atelier-crm-v7';
+const VERSION = 'v7';
 const OFFLINE_URL = './offline.html';
 
 const STATIC_ASSETS = [
@@ -7,11 +7,9 @@ const STATIC_ASSETS = [
   './index.html',
   './assets/atelier-crm.js',
   './assets/style.css',
-  './assets/manifest.json',
-  './icon-192.png',
-  './icon-512.png',
-  './icon-maskable-192.png',
-  './icon-maskable-512.png',
+  './manifest.json',
+  './icon-192.svg',
+  './icon-512.svg',
   './offline.html',
 ];
 
@@ -36,6 +34,15 @@ self.addEventListener('message', (event) => {
   if (event.data?.type === 'SKIP_WAITING') self.skipWaiting();
   if (event.data?.type === 'CLEAR_CACHE') {
     caches.keys().then((keys) => Promise.all(keys.map((k) => caches.delete(k)))).then(() => self.skipWaiting());
+  }
+});
+
+// Notify clients when new SW is waiting
+self.addEventListener('controllerchange', () => {
+  if (navigator.serviceWorker.controller) {
+    self.clients.matchAll().then(clients => {
+      clients.forEach(client => client.postMessage({ type: 'SW_UPDATED' }));
+    });
   }
 });
 
