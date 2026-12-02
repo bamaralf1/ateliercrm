@@ -266,10 +266,9 @@ export class MisturadorView extends BaseView {
           <h2>Misturador de Tintas</h2>
           <p class="subtitulo">Escolha uma cor numa foto de referência e receba a receita de mistura com as tintas que você tem</p>
         </div>
-        <div class="mx-resumo">
-          <span><b id="mxNumPigmentos">${this.pigmentos.length}</b> pigmentos</span>
-          <span><b id="mxNumPaleta">${nSel}</b> na paleta</span>
-          <span><b id="mxNumReceitas">${this.salvas.length}</b> receitas salvas</span>
+        <div class="mx-cabecalho-acoes">
+          <button class="btn-secundario" id="mxExportarBib" title="Exportar biblioteca JSON"><i data-lucide="download"></i> Exportar biblioteca</button>
+          <button class="btn-secundario" id="mxImportarBib" title="Importar biblioteca JSON"><i data-lucide="upload"></i> Importar biblioteca</button>
         </div>
       </div>
 
@@ -500,6 +499,23 @@ export class MisturadorView extends BaseView {
       salvas.addEventListener('click', handler);
       this._bindCache['mxSalvas'] = { el: salvas, handler, type: 'click' };
     }
+
+    // Export/Import biblioteca
+    document.getElementById('mxExportarBib')?.addEventListener('click', () => this._exportarBiblioteca());
+    document.getElementById('mxImportarBib')?.addEventListener('click', () => {
+      const input = document.createElement('input');
+      input.type = 'file';
+      input.accept = '.json';
+      input.onchange = (e) => {
+        const file = e.target.files?.[0];
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = () => this._importarBiblioteca(reader.result);
+          reader.readAsText(file);
+        }
+      };
+      input.click();
+    });
 
     this._preencherCalibracao(0);
     this._desenharPaleta();
@@ -941,6 +957,66 @@ export class MisturadorView extends BaseView {
       }
     };
     copiar();
+  }
+
+  _exportarBiblioteca() {
+    const biblioteca = {
+      versao: 1,
+      exportadoEm: new Date().toISOString(),
+      tintasProprias: this.proprias,
+      receitas: this.salvas,
+      calibracao: this.overrides,
+      paleta: Array.from(this.selecionados),
+    };
+    const blob = new Blob([JSON.stringify(biblioteca, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `misturador-biblioteca-${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    mostrarToast('Biblioteca exportada!', 'sucesso');
+  }
+
+  _importarBiblioteca(texto) {
+    try {
+      const data = JSON.parse(texto);
+      if (!data || data.versao !== 1) throw new Error('Formato inválido');
+      if (Array.isArray(data.tintasProprias)) {
+        this.proprias = data.tintasProprias;
+        this._salvarLocal('misturador:proprias', this.proprias);
+      }
+      if (Array.isArray(data.receitas)) {
+        // Merge receitas, deduplicar por id
+        const existentes = new Map(this.salvas.map((r, i) => [r.id || `r${i}`, i]));
+        data.receitas.forEach(r => {
+          const key = r.id || `r${Date.now()}-${Math.random().toString(36).slice(2)}`;
+          if (!existentes.has(key)) {
+            this.salvas.push({ ...r, id: key });
+          } else {
+            this.salvas[existentes.get(key)] = { ...this.salvas[existentes.get(key)], ...r };
+          }
+        });
+        this._salvarLocal('misturador:receitas', this.salvas);
+      }
+      if (data.calibracao && typeof data.calibracao === 'object') {
+        this.overrides = { ...this.overrides, ...data.calibracao };
+        this._salvarLocal('misturador:calibracao', this.overrides);
+      }
+      if (Array.isArray(data.paleta)) {
+        this.selecionados = new Set(data.paleta);
+        this._salvarPaleta();
+      }
+      this._renderizarSalvas();
+      this._desenharPaleta();
+      this._atualizarResumo();
+      mostrarToast('Biblioteca importada com sucesso!', 'sucesso');
+    } catch (e) {
+      console.error(e);
+      mostrarToast('Erro ao importar: arquivo JSON inválido ou corrompido.', 'erro');
+    }
   }
 
   _removerReceita(i) {
