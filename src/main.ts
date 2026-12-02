@@ -372,6 +372,7 @@ const comparadorView = new ComparadorView(dataStore, router);
 const misturadorView = new MisturadorView(dataStore, router);
 const consignacaoView = new ConsignacaoView(dataStore, router);
 const pipelineView = new PipelineView(dataStore, router);
+const analyticsView = new AnalyticsView(dataStore, router);
 const configuracoesView = new ConfiguracoesView(dataStore, router);
 const exportImportView = new ExportImportView(dataStore, router);
 /* eslint-enable @typescript-eslint/no-unused-vars */
@@ -397,6 +398,7 @@ router.registrarInstancia('comparador', comparadorView);
 router.registrarInstancia('misturador', misturadorView);
 router.registrarInstancia('consignacao', consignacaoView);
 router.registrarInstancia('pipeline', pipelineView);
+router.registrarInstancia('analytics', analyticsView);
 router.registrarInstancia('configuracoes', configuracoesView);
 router.registrarInstancia('exportar', exportImportView);
 
